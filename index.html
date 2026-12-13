@@ -164,7 +164,7 @@ a.v{padding:10px 4px}
 .pitem.on1 b{background:#ffd23f}.pitem.on2 b{background:#e4e4e4}.pitem.on3 b{background:#f0b27a}
 .podium{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:8px;margin:8px 0 16px;max-width:520px}
 .pod{text-align:center;font-weight:700;font-size:14px;line-height:1.25}.pod .t{min-height:3.8em;display:flex;align-items:flex-end;justify-content:center;margin-bottom:6px}
-.pod .col{border:2px solid var(--line);border-radius:12px 12px 0 0;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:30px;color:#141414}
+.pod .pc{width:70%;max-width:110px;aspect-ratio:2/3;object-fit:cover;border:2px solid var(--line);border-radius:10px;display:block;margin:0 auto 6px}.pod .col{border:2px solid var(--line);border-radius:12px 12px 0 0;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:30px;color:#141414}
 .p1 .col{height:120px;background:#ffd23f}.p2 .col{height:90px;background:#e4e4e4}.p3 .col{height:68px;background:#f0b27a}
 .btn.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff}
 .storyprev{margin-top:20px;display:grid;gap:12px;justify-items:start}.storyprev img{width:min(260px,70vw);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line)}
@@ -728,7 +728,7 @@ function newQS(zi){const z=QUIZ[zi];let dom=z.dom;if(z.pesca){dom=[...dom].sort(
 function podioDraw(){
   const z=QUIZ[QS.z],sel=QS.sel,done=sel.length===3;
   const items=z.items.map((t,k)=>{const p=sel.indexOf(k)+1,c=cover(z.cat,t);return `<button class="pitem${p?" on"+p:""}" type="button" data-pi="${k}" aria-pressed="${p?"true":"false"}">${p?`<b>${p}</b>`:""}${c?`<img src="${c}" alt="" loading="lazy">`:`<span class="ph" aria-hidden="true">${z.cat==="libri"?"📖":"🎮"}</span>`}${esc(t)}</button>`}).join("");
-  const pod=done?`<div class="podium">${[1,0,2].map(i=>`<div class="pod p${i+1}"><div class="t">${esc(z.items[sel[i]])}</div><div class="col">${i+1}</div></div>`).join("")}</div>`:"";
+  const pod=done?`<div class="podium">${[1,0,2].map(i=>`<div class="pod p${i+1}">${cover(z.cat,z.items[sel[i]])?`<img class="pc" src="${cover(z.cat,z.items[sel[i]])}" alt="">`:""}<div class="t">${esc(z.items[sel[i]])}</div><div class="col">${i+1}</div></div>`).join("")}</div>`:"";
   $("quizArea").innerHTML=`${BACK}<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p>${done?`<h3>Ecco il tuo podio!</h3>${pod}<div class="btns"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il podio</button><button class="btn" type="button" id="qAgain">Rifai il podio</button><button class="btn" type="button" id="qOther">Altri giochi</button></div><div id="storyBox"></div>`:`<h3>Tocca i tuoi 3 preferiti, in ordine</h3><p style="margin:0 0 6px">${sel.length?`Scelti ${sel.length} su 3. Tocca di nuovo un titolo per toglierlo.`:"Il primo che tocchi va sul gradino più alto."}</p><div class="pgrid">${items}</div>`}</div>`;
   if(done){QS.share=`Il mio podio "${z.n.replace("Il tuo podio: ","")}": 1. ${z.items[sel[0]]}, 2. ${z.items[sel[1]]}, 3. ${z.items[sel[2]]}. E il tuo?`;QS.url=null;const qs=QS;podioImage(z,sel).then(u=>{qs.url=u}).catch(()=>{})}
 }
@@ -742,8 +742,11 @@ async function podioImage(z,sel){
   txt("IL MIO PODIO",W/2,230,92,true,"#141414",960);
   txt(z.n.replace("Il tuo podio: ",""),W/2,330,52,false,"#ff2e7e",960);
   const cols=[{i:1,cx:200,h:660,f:"#e4e4e4"},{i:0,cx:540,h:840,f:"#ffd23f"},{i:2,cx:880,h:500,f:"#f0b27a"}],base=1520;
+  const loadImg=src=>new Promise(r=>{if(!src)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
+  const imgs=await Promise.all(sel.map(i=>loadImg(cover(z.cat,z.items[i]))));
   for(const k of cols){const t=z.items[sel[k.i]],top=base-k.h;
     box(k.cx-150,top,300,k.h,24,k.f);txt(String(k.i+1),k.cx,top+130,120,true,"#141414",280);
+    const im=imgs[k.i];if(im){const mw=240,mh=k.h-190,sc=Math.min(mw/im.width,mh/im.height),w=im.width*sc,h=im.height*sc,ix=k.cx-w/2,iy=top+165;x.save();x.beginPath();x.roundRect(ix,iy,w,h,14);x.clip();x.drawImage(im,ix,iy,w,h);x.restore();x.beginPath();x.roundRect(ix,iy,w,h,14);x.lineWidth=5;x.strokeStyle="#141414";x.stroke()}
     x.font='700 46px Archivo,sans-serif';let n=0;{const ws=t.split(" ");let line="",ls=[];for(const w of ws){const tt=line?line+" "+w:w;if(x.measureText(tt).width>300&&line){ls.push(line);line=w}else line=tt}ls.push(line);n=ls.length}
     txt(t,k.cx,top-34-(n-1)*53,46,false,"#141414",300)}
   box(190,1610,700,130,65,"#ff2e7e");txt("@mrmontagner.tv",W/2,1698,62,true,"#fff",660);
