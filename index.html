@@ -182,6 +182,7 @@ a.v{padding:10px 4px}
 @media(max-width:760px){.hero .wrap,.about .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;order:-1}nav .links a[href="#top"],nav .links a[href="#collabora"],nav .links a[href="#giochiamo"],nav .links a[href="#consigliami"]{display:none}nav .links a{padding:10px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .band h2::after{content:" ✦";color:var(--gold);font-size:.7em;vertical-align:.15em}nav .logo::before{content:"✦ ";color:var(--gold)}.sub{font-family:Jost,sans-serif}::selection{background:var(--lilac)}#toast{background:var(--ink)!important;color:var(--bg)!important}.pix{font-family:Silkscreen,monospace;font-size:12px;letter-spacing:.04em}
+.bollino{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--gold);color:#3b1f3a;font:600 12px Jost,sans-serif;vertical-align:middle;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -415,6 +416,7 @@ const DATI = {
       {t:"Barbie",a:2023,fatto:false,voto:0},
       {t:"Wonka",a:2023,fatto:false,voto:0}
     ],
+    musical: [],
     libri: [
       {t:"Ti aspetto a Central Park",a:"Felicia Kingsley",fatto:false,ora:true,voto:0},
       {t:"Wicked",d:"2026-07",a:"Gregory Maguire",fatto:true,voto:4.5},
@@ -682,7 +684,7 @@ const QUIZ=[
     {q:"Un impostore si nasconde tra l'equipaggio di un'astronave.",r:["Among Us","Fall Guys","Lethal Company"],c:0}],
    esiti:[[0,"Gioco da rifare!","Guarda la mia lista di videogiochi e riprova."],[3,"Bravo!","Riconosci un bel po' di giochi."],[5,"Gamer esperto!","Quasi tutti indovinati! Aggiungimi e giochiamo insieme."],[6,"Leggenda dei videogiochi!","Tutti indovinati! Fai uno screenshot e taggami."]]}
 ];
-const L={film:{n:"Film",si:"visti",no:"da vedere"},libri:{n:"Libri",si:"letti",no:"da leggere",ora:"In lettura ora"},giochi:{n:"Videogiochi",si:"giocati",no:"da giocare",ora:"In gioco ora"}};
+const L={film:{n:"Film",si:"visti",no:"da vedere"},libri:{n:"Libri",si:"letti",no:"da leggere",ora:"In lettura ora"},giochi:{n:"Videogiochi",si:"giocati",no:"da giocare",ora:"In gioco ora"},musical:{n:"Musical",si:"visti",no:"da vedere"}};
 let cur="film",filt="tutti";
 const stelle=v=>v?"★".repeat(Math.floor(v))+(v%1?"½":""):"";
 function drawList(){
@@ -702,7 +704,7 @@ function drawList(){
   const og=k.ora?all.filter(i=>i.ora):[],pa=k.ora?all.filter(i=>i.pausa):[];
   $("ongoing").innerHTML=og.length||pa.length?`<div class="ogrow">${og.length?`<div><h3 class="oghead">${k.ora}</h3><ul class="list ogl">${og.map(card).join("")}</ul></div>`:""}${pa.length?`<div><h3 class="oghead">In pausa</h3><ul class="list ogl">${pa.map(card).join("")}</ul></div>`:""}</div>`:"";
   const rows=all.filter(i=>!i.ora&&!i.pausa&&(filt==="tutti"||(filt==="si")===!!i.fatto)&&(!q||String(i.t).toLowerCase().includes(q))).map((i,n)=>[i,n]).sort((x,y)=>(y[0].d||"").localeCompare(x[0].d||"")||x[1]-y[1]).map(x=>x[0]);
-  $("list").innerHTML=rows.length?rows.map(i=>{const ck=`<span class="chk" aria-label="${i.fatto?k.si:k.no}">${i.fatto?'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span>`,cv=cover(cur,i.t);return `<li class="item${i.fatto?" done":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy">${ck}</span>`:ck}<span><span class="t">${esc(i.t)}</span><span class="m">${i.ora?`<b style="color:var(--pink)">${cur==="giochi"?"Ci sto giocando ora":"In lettura ora"}</b> · `:""}${esc(i.a??"")}${i.d?(i.d.length===7?` · letto a ${new Date(i.d+"-15T12:00").toLocaleDateString("it-IT",{month:"long",year:"numeric"})}`:` · visto il ${new Date(i.d+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}`):""}</span></span>${i.voto?`<span class="v" aria-label="voto ${i.voto} su 5">${stelle(i.voto)}</span>`:""}</li>`}).join(""):'<li class="empty">Nessun titolo trovato.</li>';
+  $("list").innerHTML=rows.length?rows.map(i=>{const ck=`<span class="chk" aria-label="${i.fatto?k.si:k.no}">${i.fatto?'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span>`,cv=cover(cur,i.t);return `<li class="item${i.fatto?" done":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy">${ck}</span>`:ck}<span><span class="t">${esc(i.t)}${i.top?'<span class="bollino" title="Uno dei miei preferiti">✦ Preferito</span>':""}</span><span class="m">${i.ora?`<b style="color:var(--pink)">${cur==="giochi"?"Ci sto giocando ora":"In lettura ora"}</b> · `:""}${esc(i.a??"")}${i.d?(i.d.length===7?` · letto a ${new Date(i.d+"-15T12:00").toLocaleDateString("it-IT",{month:"long",year:"numeric"})}`:` · visto il ${new Date(i.d+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}`):""}</span></span>${i.voto?`<span class="v" aria-label="voto ${i.voto} su 5">${stelle(i.voto)}</span>`:""}</li>`}).join(""):`<li class="empty">${!all.length&&cur==="musical"?"La lista dei musical sta arrivando: torna presto!":"Nessun titolo trovato."}</li>`;
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){location.hash=b.dataset.t}});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;drawList()}});
