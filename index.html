@@ -784,8 +784,10 @@ const QUIZ=[
     {q:"«Seasons of Love»",r:["Rent","Hamilton","Matilda"],c:0},
     {q:"«For Good»",r:["Frozen","Wicked","Into the Woods"],c:1}
    ]},
-  {id:"podio-ace",n:"Il tuo podio: Ace Attorney e Layton",d:"I tuoi 3 giochi preferiti tra avvocati e misteri.",tipo:"podio",cat:"giochi",
-   items:["Ace Attorney: Phoenix Wright","Ace Attorney: Justice for All","Ace Attorney: Trials and Tribulations","Apollo Justice: Ace Attorney","Il professor Layton e il paese dei misteri","Il professor Layton e lo scrigno di Pandora","Il professor Layton e il futuro perduto","Il professor Layton e il richiamo dello spettro","Professor Layton vs. Phoenix Wright: Ace Attorney"]},
+  {id:"podio-ace",n:"Il tuo podio: Ace Attorney",d:"I tuoi 3 giochi preferiti di Ace Attorney. Obiezione!",tipo:"podio",cat:"giochi",
+   items:["Ace Attorney: Phoenix Wright","Ace Attorney: Justice for All","Ace Attorney: Trials and Tribulations","Apollo Justice: Ace Attorney","Professor Layton vs. Phoenix Wright: Ace Attorney"]},
+  {id:"podio-layton",n:"Il tuo podio: Professor Layton",d:"I tuoi 3 giochi preferiti del Professor Layton.",tipo:"podio",cat:"giochi",
+   items:["Il professor Layton e il paese dei misteri","Il professor Layton e lo scrigno di Pandora","Il professor Layton e il futuro perduto","Il professor Layton e il richiamo dello spettro","Professor Layton vs. Phoenix Wright: Ace Attorney"]},
   {id:"podio-switch",n:"Il tuo podio: Nintendo Switch",d:"I tuoi 3 giochi Switch del cuore.",tipo:"podio",cat:"giochi",
    items:["Animal Crossing: New Horizons","Mario Kart 8 Deluxe","Super Smash Bros. Ultimate","The Legend of Zelda: Breath of the Wild","Super Mario Odyssey","Splatoon 3","Mario + Rabbids Sparks of Hope","Tomodachi Life: Una vita da sogno","Ring Fit Adventure","Tetris 99"]},
   {id:"cultura",n:"Quiz di cultura nerd",d:"6 domande a caso tra libri, videogiochi e classici. Ogni partita è diversa!",tipo:"punti",pesca:6,
@@ -886,7 +888,7 @@ const TEMI={
   "podio-ac":{bg:["#1a1a1a","#3d2b1f"],sym:"🦅⚔️🗡️",acc:"#e63946",btxt:"#fff",ink:"#f5e6c8",line:"#000",hi:"#c8102e"},
   "podio-hp":{bg:["#2a1a0e","#5c3a1a"],sym:"⚡🦉🧹🪄",acc:"#d4af37",btxt:"#1a0f06",ink:"#fff3d6",line:"#1a0f06",hi:"#7f0909"},
   "podio-switch":{bg:["#e60012","#ff4d5a"],sym:"🍄⭐🎮🏁",acc:"#2b2b2b",btxt:"#fff",ink:"#fff",line:"#2b2b2b",hi:"#e60012"}};
-TEMI["podio-felicia"]=TEMI.feliciaverso;TEMI.canzone=TEMI.chemusical;TEMI.aceattorney={bg:["#0d2b5c","#1c4e9e"],sym:"⚖️🎩🔍🧩❗",acc:"#e63946",btxt:"#fff",ink:"#fff",line:"#081a38",hi:"#1c4e9e"};TEMI.layton={bg:["#3b2414","#7a4a22"],sym:"🎩🧩🫖🔍✨",acc:"#e9c46a",btxt:"#2a160a",ink:"#fff3d6",line:"#1e1108",hi:"#7a4a22"};TEMI["podio-ace"]={bg:["#0d2b5c","#1c4e9e"],sym:"⚖️🎩🔍🧩❗",acc:"#e63946",btxt:"#fff",ink:"#fff",line:"#081a38",hi:"#1c4e9e"};TEMI["podio-musical"]=TEMI.chemusical;
+TEMI["podio-felicia"]=TEMI.feliciaverso;TEMI.canzone=TEMI.chemusical;TEMI.aceattorney={bg:["#0d2b5c","#1c4e9e"],sym:"⚖️🎩🔍🧩❗",acc:"#e63946",btxt:"#fff",ink:"#fff",line:"#081a38",hi:"#1c4e9e"};TEMI.layton={bg:["#3b2414","#7a4a22"],sym:"🎩🧩🫖🔍✨",acc:"#e9c46a",btxt:"#2a160a",ink:"#fff3d6",line:"#1e1108",hi:"#7a4a22"};TEMI["podio-layton"]=TEMI.layton;TEMI["podio-ace"]={bg:["#0d2b5c","#1c4e9e"],sym:"⚖️🎩🔍🧩❗",acc:"#e63946",btxt:"#fff",ink:"#fff",line:"#081a38",hi:"#1c4e9e"};TEMI["podio-musical"]=TEMI.chemusical;
 const temaImg=id=>TEMI[id]||TEMI.def;
 function sfondo(x,W,H,t){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
   const ss=[...t.sym].filter(c=>!/\ufe0f/.test(c));x.save();x.globalAlpha=.28;x.textAlign="center";x.textBaseline="middle";
