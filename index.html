@@ -618,23 +618,40 @@ const QUIZ=[
     N:{t:"Nicole Clark",d:"Deputata con ideali chiari e la lingua tagliente. Da \"First Lady per caso\"."},
     M:{t:"Nick Montecristo",d:"Ladro d'arte colto e affascinante, sempre un passo avanti. Da \"Prima regola: non innamorarsi\" e \"L'amante perduta di Shakespeare\"."},
     K:{t:"Blake Avery",d:"Scrittore ribelle e caotico, autore di bestseller con un caratterino. Da \"Due cuori in affitto\", \"Innamorati pazzi\" e \"Lo Spezzacuori\"."}}},
-  {id:"cultura",n:"Quiz di cultura nerd",d:"6 domande tra libri, videogiochi e classici. Quante ne indovini?",tipo:"punti",
+  {id:"cultura",n:"Quiz di cultura nerd",d:"6 domande a caso tra libri, videogiochi e classici. Ogni partita è diversa!",tipo:"punti",pesca:6,
    dom:[
     {q:"Chi ha scritto Il Signore degli Anelli?",r:["J.R.R. Tolkien","C.S. Lewis","J.K. Rowling"],c:0},
     {q:"Come si chiama l'eroe con la tunica verde di The Legend of Zelda?",r:["Zelda","Link","Ganon"],c:1},
     {q:"In quale città è ambientato Romeo e Giulietta?",r:["Venezia","Firenze","Verona"],c:2},
     {q:"Quale azienda ha creato Super Mario?",r:["Sega","Nintendo","Sony"],c:1},
     {q:"In che anno è uscita la prima PlayStation in Giappone?",r:["1994","1998","2000"],c:0},
-    {q:"Chi ha scritto Heartstopper?",r:["John Green","Alice Oseman","Rick Riordan"],c:1}],
+    {q:"Chi ha scritto Heartstopper?",r:["John Green","Alice Oseman","Rick Riordan"],c:1},
+    {q:"Quale azienda ha creato la PlayStation?",r:["Sony","Microsoft","Nintendo"],c:0},
+    {q:"Chi ha scritto Orgoglio e pregiudizio?",r:["Charlotte Brontë","Jane Austen","Virginia Woolf"],c:1},
+    {q:"Come si chiama il fratello di Mario?",r:["Wario","Toad","Luigi"],c:2},
+    {q:"In quale casa viene smistato Harry Potter?",r:["Serpeverde","Grifondoro","Corvonero"],c:1},
+    {q:"Chi ha scritto Frankenstein?",r:["Mary Shelley","Bram Stoker","Edgar Allan Poe"],c:0},
+    {q:"In che anno è uscita la Nintendo Switch?",r:["2015","2017","2019"],c:1},
+    {q:"Qual è il Pokémon numero 25 del Pokédex?",r:["Pikachu","Bulbasaur","Eevee"],c:0},
+    {q:"Chi porta l'Anello fino a Mordor ne Il Signore degli Anelli?",r:["Aragorn","Gandalf","Frodo"],c:2}],
    esiti:[[0,"Si ricomincia!","Niente paura: dai un'occhiata alle mie liste e riprova."],[3,"Niente male!","Hai una buona base nerd. Ancora un po' di allenamento!"],[5,"Nerd vero!","Quasi tutte giuste, complimenti!"],[6,"Leggenda nerd!","Tutte giuste! Fai uno screenshot e taggami."]]},
-  {id:"indovina",n:"Indovina il gioco",d:"5 indizi, 5 videogiochi. Riconosci quelli che ho giocato?",tipo:"punti",
+  {id:"indovina",n:"Indovina il gioco",d:"6 indizi, 6 videogiochi. Ogni partita è diversa: quanti ne riconosci?",tipo:"punti",pesca:6,
    dom:[
     {q:"Un'isola deserta da sistemare e un tanuki a cui ripagare un debito.",r:["Animal Crossing: New Horizons","Minecraft","Palia"],c:0},
     {q:"Assassini e samurai nel Giappone feudale.",r:["Ghost of Tsushima","Assassin's Creed Shadows","Sekiro"],c:1},
     {q:"Blocchi che cadono e 98 avversari da battere.",r:["Puyo Puyo","Tetris 99","Fall Guys"],c:1},
     {q:"Un idraulico baffuto e dei conigli pazzi in missione tra le galassie.",r:["Mario + Rabbids Sparks of Hope","Super Mario Galaxy","Rayman Legends"],c:0},
-    {q:"Un assassino fiorentino nell'Italia del Rinascimento.",r:["Assassin's Creed II","Dante's Inferno","Assassin's Creed Unity"],c:0}],
-   esiti:[[0,"Gioco da rifare!","Guarda la mia lista di videogiochi e riprova."],[3,"Bravo!","Riconosci un bel po' di giochi."],[5,"Gamer esperto!","Tutti indovinati! Aggiungimi e giochiamo insieme."]]}
+    {q:"Un assassino fiorentino nell'Italia del Rinascimento.",r:["Assassin's Creed II","Dante's Inferno","Assassin's Creed Unity"],c:0},
+    {q:"Un cacciatore di mostri dai capelli bianchi cerca la sua figlia adottiva.",r:["Dragon Age: Inquisition","The Witcher 3: Wild Hunt","Skyrim"],c:1},
+    {q:"Luigi, un aspirapolvere e un albergo pieno di fantasmi.",r:["Luigi's Mansion 3","Super Mario Odyssey","Ghostbusters"],c:0},
+    {q:"Un piccolo cavaliere esplora un regno sotterraneo di insetti.",r:["Ori and the Blind Forest","Celeste","Hollow Knight"],c:2},
+    {q:"Una ragazza scala una montagna e affronta le sue paure.",r:["Celeste","Journey","Gris"],c:0},
+    {q:"Blocchi da costruire e Creeper che esplodono.",r:["Terraria","Minecraft","Roblox"],c:1},
+    {q:"Un fuorilegge della banda di Dutch van der Linde nel selvaggio West.",r:["Red Dead Redemption 2","Call of Juarez","Gun"],c:0},
+    {q:"Un cacciatore affronta bestie e incubi nella città gotica di Yharnam.",r:["Dark Souls","Bloodborne","Lies of P"],c:1},
+    {q:"Una gara di kart tra Mario, Bowser e i gusci blu.",r:["Crash Team Racing","Sonic Racing","Mario Kart 8 Deluxe"],c:2},
+    {q:"Un impostore si nasconde tra l'equipaggio di un'astronave.",r:["Among Us","Fall Guys","Lethal Company"],c:0}],
+   esiti:[[0,"Gioco da rifare!","Guarda la mia lista di videogiochi e riprova."],[3,"Bravo!","Riconosci un bel po' di giochi."],[5,"Gamer esperto!","Quasi tutti indovinati! Aggiungimi e giochiamo insieme."],[6,"Leggenda dei videogiochi!","Tutti indovinati! Fai uno screenshot e taggami."]]}
 ];
 const L={film:{n:"Film",si:"visti",no:"da vedere"},libri:{n:"Libri",si:"letti",no:"da leggere",ora:"In lettura ora"},giochi:{n:"Videogiochi",si:"giocati",no:"da giocare",ora:"In gioco ora"}};
 let cur="film",filt="tutti";
@@ -672,11 +689,12 @@ showQuote();$("qNext").addEventListener("click",()=>{qi=(qi+1+Math.floor(Math.ra
 /* ---- quiz ---- */
 let QS=null;
 function quizHome(){QS=null;$("quizArea").innerHTML=`<div class="qlist">${QUIZ.map((z,i)=>`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n)}</h3><p>${esc(z.d)}</p></button>`).join("")}</div>`}
+function newQS(zi){const z=QUIZ[zi];let dom=z.dom;if(z.pesca){dom=[...dom].sort(()=>Math.random()-.5).slice(0,z.pesca)}return {z:zi,i:0,ans:[],punti:0,dom}}
 function quizDraw(){
-  const z=QUIZ[QS.z],n=z.dom.length;
+  const z=QUIZ[QS.z],n=QS.dom.length;
   if(QS.i>=n)return quizEnd();
-  const d=z.dom[QS.i];
-  const opts=z.tipo==="profilo"?d.r.map((r,k)=>`<button class="qopt" type="button" data-qa="${k}">${esc(r[0])}</button>`):d.r.map((r,k)=>`<button class="qopt" type="button" data-qa="${k}">${esc(r)}</button>`);
+  const d=QS.dom[QS.i];
+  const opts=z.tipo==="profilo"?d.r.map((r,k)=>`<button class="qopt" type="button" data-qa="${k}">${esc(r[0])}</button>`):d.r.map((r,k)=>[k,r]).sort(()=>Math.random()-.5).map(([k,r])=>`<button class="qopt" type="button" data-qa="${k}">${esc(r)}</button>`);
   $("quizArea").innerHTML=`<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)} · domanda ${QS.i+1} di ${n}</p><div class="qbar"><i style="width:${QS.i/n*100}%"></i></div><h3>${esc(d.q)}</h3><div class="qopts">${opts.join("")}</div><p class="qfeed" id="qfeed"></p></div>`;
 }
 function quizEnd(){
@@ -688,7 +706,7 @@ function quizEnd(){
     azione=!e.h?`<a class="btn main" href="#libri">Vedi i miei libri</a>`:e.h==="tiktok"?`<a class="btn main" href="${esc(DATI.tiktok)}" target="_blank" rel="noopener">${esc(e.b)}</a>`:`<a class="btn main" href="${e.h}">${esc(e.b)}</a>`;
     QS.share=`Ho fatto il quiz di Michael "${z.n}" e sono: ${titolo}! Provalo anche tu:`;QS.img=["Sono…",titolo];
   }else{
-    const p=QS.punti,n=z.dom.length,e=[...z.esiti].reverse().find(x=>p>=x[0]);
+    const p=QS.punti,n=QS.dom.length,e=[...z.esiti].reverse().find(x=>p>=x[0]);
     titolo=`${p} su ${n}. ${e[1]}`;testo=e[2];
     QS.share=`Ho fatto ${p} su ${n} al quiz "${z.n}"! Riesci a fare meglio?`;QS.img=[`${p} su ${n}`,e[1]];
   }
@@ -696,14 +714,14 @@ function quizEnd(){
   QS.url=null;const zq=QS.z,iq=QS.img,qs=QS;storyImage(zq,iq).then(u=>{qs.url=u}).catch(()=>{});
 }
 $("quizArea").addEventListener("click",async e=>{
-  const pk=e.target.closest("[data-qz]");if(pk){QS={z:+pk.dataset.qz,i:0,ans:[],punti:0};quizDraw();return}
+  const pk=e.target.closest("[data-qz]");if(pk){QS=newQS(+pk.dataset.qz);quizDraw();return}
   const a=e.target.closest("[data-qa]");
-  if(a&&!a.disabled){const z=QUIZ[QS.z],d=z.dom[QS.i],k=+a.dataset.qa;
+  if(a&&!a.disabled){const z=QUIZ[QS.z],d=QS.dom[QS.i],k=+a.dataset.qa;
     if(z.tipo==="profilo"){QS.ans.push(...d.r[k][1]);QS.i++;quizDraw();return}
     const bs=[...document.querySelectorAll("#quizArea .qopt")];bs.forEach(b=>b.disabled=true);
-    bs[d.c].classList.add("ok");if(k===d.c){QS.punti++;$("qfeed").textContent="Giusto!"}else{a.classList.add("ko");$("qfeed").textContent="Sbagliato! La risposta era: "+d.r[d.c]}
+    bs.find(b=>+b.dataset.qa===d.c).classList.add("ok");if(k===d.c){QS.punti++;$("qfeed").textContent="Giusto!"}else{a.classList.add("ko");$("qfeed").textContent="Sbagliato! La risposta era: "+d.r[d.c]}
     setTimeout(()=>{QS.i++;quizDraw()},1300);return}
-  if(e.target.closest("#qAgain")){QS={z:QS.z,i:0,ans:[],punti:0};quizDraw();return}
+  if(e.target.closest("#qAgain")){QS=newQS(QS.z);quizDraw();return}
   if(e.target.closest("#qOther")){quizHome();return}
   if(e.target.closest("#qShare")){copy(QS.share+" "+PAGE_URL+" @mrmontagner.tv","Risultato copiato: incollalo dove vuoi");return}
   if(e.target.closest("#qStory")){
