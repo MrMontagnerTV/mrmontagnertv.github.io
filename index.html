@@ -621,19 +621,27 @@ const CITAZIONI=[
   {f:"«Questa è la casa di tutti: sia di chi lì, in quella mangiatoia, vede il figlio di Dio, sia di chi vede il figlio di una mamma single».",l:"Il mio regalo inaspettato",a:"Felicia Kingsley"}
 ]
 const QUIZ=[
-  {id:"nerd",n:"Che tipo di nerd sei?",d:"5 domande per scoprire che nerd si nasconde in te.",tipo:"profilo",
+  {id:"nerd",n:"Che tipo di nerd sei?",d:"12 domande per scoprire che nerd si nasconde in te.",tipo:"profilo",
    dom:[
     {q:"È sabato sera e piove. Cosa fai?",r:[["Mi butto sul divano con un libro","L"],["Accendo la console","G"],["Maratona di film","C"],["Prove per uno spettacolo con gli amici","A"]]},
     {q:"Il regalo perfetto per te è…",r:[["Un'edizione speciale del mio libro preferito","L"],["Un gioco nuovo appena uscito","G"],["Un abbonamento al cinema","C"],["I biglietti per un musical","A"]]},
     {q:"Un personaggio ti colpisce quando…",r:[["Ha una storia che mi fa piangere","L"],["Ha mosse e poteri fortissimi","G"],["Ha una scena che resta nella storia","C"],["Lo vorrei interpretare io","A"]]},
     {q:"Il tuo posto ideale è…",r:[["Una libreria piena di scaffali","L"],["La mia postazione da gioco","G"],["L'ultima fila al cinema","C"],["Il palco, sotto le luci","A"]]},
-    {q:"Cosa ti fa dire \"ancora 5 minuti\"?",r:[["Ancora un capitolo","L"],["Ancora una partita","G"],["Ancora un episodio","C"],["Ancora una prova della scena","A"]]}],
+    {q:"Cosa ti fa dire \"ancora 5 minuti\"?",r:[["Ancora un capitolo","L"],["Ancora una partita","G"],["Ancora un episodio","C"],["Ancora una prova della scena","A"]]},
+    {q:"Il tuo posto preferito in città?",r:[["La libreria","L"],["Il negozio di videogiochi","G"],["Il cinema multisala","C"],["Il teatro","A"]]},
+    {q:"Cosa non manca mai nel tuo zaino?",r:[["Un libro e un segnalibro","L"],["La console portatile","G"],["Le cuffie per vedere serie in treno","C"],["Il copione da ripassare","A"]]},
+    {q:"Il tuo superpotere ideale?",r:[["Leggere un libro in un minuto","L"],["Avere vite infinite","G"],["Entrare nei film","C"],["Imparare qualsiasi parte a memoria","A"]]},
+    {q:"Una notte in bianco per…",r:[["Finire un libro","L"],["Battere un boss","G"],["Una saga intera","C"],["Le prove generali","A"]]},
+    {q:"Il tuo look da fiera del fumetto?",r:[["Maglietta di una saga di libri","L"],["Cosplay di un personaggio dei videogiochi","G"],["Felpa del mio film preferito","C"],["Un costume fatto da me, curato nei dettagli","A"]]},
+    {q:"Come scegli cosa fare stasera?",r:[["Seguo la mia pila di libri da leggere","L"],["Guardo cosa è uscito su Steam","G"],["Scorro le recensioni su Letterboxd","C"],["Controllo il programma del teatro","A"]]},
+    {q:"La tua frase da nerd?",r:[["«Ancora un capitolo e poi dormo»","L"],["«Ultima partita, giuro»","G"],["«Aspetta, c'è la scena dopo i titoli»","C"],["«Lo so a memoria, anche le parti degli altri»","A"]]}
+   ],
    esiti:{
     L:{t:"Il Topo di Biblioteca",d:"Per te una storia vale più di mille notifiche. Dai un'occhiata ai libri che ho letto: magari trovi il prossimo!",h:"#libri",b:"Vedi i miei libri"},
     G:{t:"Il Gamer Leggendario",d:"Controller in mano e via! Aggiungimi su PlayStation, Switch o Steam e giochiamo insieme.",h:"#giochiamo",b:"I miei codici amico"},
     C:{t:"Il Cinefilo da Divano",d:"Popcorn pronti e luci spente. Guarda i film che ho visto e quelli che voglio vedere.",h:"#film",b:"Vedi i miei film"},
     A:{t:"L'Artista da Palcoscenico",d:"Hai il teatro nel sangue, proprio come me! Seguimi su TikTok per vedermi recitare.",h:"tiktok",b:"Seguimi su TikTok"}}},
-  {id:"feliciaverso",n:"Quale protagonista del Feliciaverso sei?",d:"12 domande per scoprire chi saresti in un romanzo di Felicia Kingsley.",tipo:"profilo",
+  {id:"feliciaverso",n:"Quale protagonista del Feliciaverso sei?",d:"15 domande per scoprire chi saresti in un romanzo di Felicia Kingsley.",tipo:"profilo",
    dom:[
     {q:"Il tuo lavoro dei sogni?",r:[["Qualcosa di creativo: scrivere, truccare, inventare storie","JRSK"],["Fare carriera e arrivare in cima","WNAU"],["Scoprire la verità e i segreti degli altri","OXM"],["Qualcosa di concreto, con le mani e con la gente","EFU"]]},
     {q:"Il tuo difetto più grande?",r:[["Sono testarda e devo sempre avere l'ultima parola","NSKW"],["Ogni tanto dico qualche bugia di troppo","CYM"],["Mi sento sempre la seconda scelta","ARC"],["Vivo con la testa in un altro secolo","BJE"]]},
@@ -646,7 +654,11 @@ const QUIZ=[
     {q:"Come reagisci a un imprevisto?",r:[["Improvviso e trovo un piano B","YMJ"],["Mi rimbocco le maniche","AFUE"],["Sbuffo, poi rispondo a tono","KSX"],["Indago finché non capisco cosa succede","ON"],["Sogno a occhi aperti un finale migliore","RB"]]},
     {q:"La tua festa preferita?",r:[["Natale, tra neve e regali","FA"],["Un ballo in costume","BJ"],["Una vendemmia con gli amici","EU"],["Una prima di gala sul red carpet","OX"],["Una festa in spiaggia negli Hamptons","SK"]]},
     {q:"Il tuo cibo del cuore?",r:[["La pasta fatta in casa","UE"],["Un brunch a New York","RWX"],["Un dolce di Natale","FA"],["Carboidrati? Mai!","Y"],["Qualcosa al volo tra un impegno e l'altro","NOW"]]},
-    {q:"Il tuo motto?",r:[["Chi la dura la vince","ANU"],["Le regole sono fatte per essere infrante","MYK"],["La verità prima di tutto","OEX"],["Sii te stessa, sempre","CRS"],["Il passato ha sempre qualcosa da insegnare","BJ"]]}],
+    {q:"Il tuo motto?",r:[["Chi la dura la vince","ANU"],["Le regole sono fatte per essere infrante","MYK"],["La verità prima di tutto","OEX"],["Sii te stessa, sempre","CRS"],["Il passato ha sempre qualcosa da insegnare","BJ"]]},
+    {q:"Il tuo animale ideale?",r:[["Un gatto indipendente","YMX"],["Un cane fedele","AEU"],["Un cavallo, da vera lady","BJ"],["Nessuno, ho già abbastanza caos","KSW"]]},
+    {q:"Che libro porti in vacanza?",r:[["Un romance, ovviamente","RAF"],["Un giallo pieno di colpi di scena","OMY"],["Un classico dell'Ottocento","BJ"],["Una biografia di chi ce l'ha fatta","NWUX"]]},
+    {q:"Il tuo primo appuntamento ideale?",r:[["Una cena elegante in centro","XNS"],["Una passeggiata sotto la neve","FJ"],["Un picnic in campagna","EU"],["Un evento mondano, per farsi notare","CYK"]]}
+   ],
    esiti:{
     J:{t:"Jemma Pears",d:"Truccatrice teatrale piena di fantasia, pronta a un matrimonio di convenienza pur di non perdere l'eredità. Da \"Matrimonio di convenienza\"."},
     A:{t:"Allegra Hill",d:"Brillante, onesta e altruista, ma sempre la seconda. Finché non arriva la sua occasione. Da \"Stronze si nasce\"."},
@@ -664,7 +676,7 @@ const QUIZ=[
     N:{t:"Nicole Clark",d:"Deputata con ideali chiari e la lingua tagliente. Da \"First Lady per caso\"."},
     M:{t:"Nick Montecristo",d:"Ladro d'arte colto e affascinante, sempre un passo avanti. Da \"Prima regola: non innamorarsi\" e \"L'amante perduta di Shakespeare\"."},
     K:{t:"Blake Avery",d:"Scrittore ribelle e caotico, autore di bestseller con un caratterino. Da \"Due cuori in affitto\", \"Innamorati pazzi\" e \"Lo Spezzacuori\"."}}},
-  {id:"wicked",n:"Quale personaggio di Wicked sei?",d:"10 domande per scoprire chi saresti a Oz.",tipo:"profilo",
+  {id:"wicked",n:"Quale personaggio di Wicked sei?",d:"14 domande per scoprire chi saresti a Oz.",tipo:"profilo",
    dom:[
     {q:"Il primo giorno a Shiz, tu…",r:[["Mi siedo in prima fila e studio più di tutti","ED"],["Mi presento a tutti: devono sapere chi sono","GM"],["Arrivo in ritardo e senza aver aperto un libro","F"],["Cerco con lo sguardo la persona che mi piace","BN"]]},
     {q:"Il tuo colore?",r:[["Verde, ovviamente","E"],["Rosa, sempre rosa","G"],["Bianco, elegante e semplice","FW"],["Nero, misterioso","MN"]]},
@@ -676,6 +688,11 @@ const QUIZ=[
     {q:"Il tuo posto preferito a Oz?",r:[["La foresta, lontano da tutti","EF"],["La Città di Smeraldo, tra luci e feste","GW"],["L'aula di storia del professore","DB"],["La residenza del governatore","NM"]]},
     {q:"Cosa vorresti di più al mondo?",r:[["Essere accettata per quello che sono","EN"],["Essere amata da tutti","GW"],["Vivere libero e senza pensieri","F"],["Il potere di decidere","M"]]},
     {q:"Il tuo motto?",r:[["Nessuno mi farà cadere","E"],["Diventerai po-po-polare!","G"],["Prendila con leggerezza","FB"],["Gli animali vanno visti e anche ascoltati","D"]]}
+   ,
+    {q:"Il tuo animale preferito a Oz?",r:[["Una capra che insegna storia","DE"],["Le scimmie volanti","E"],["Un leoncino in gabbia","F"],["Nessuno, preferisco i vestiti","GN"]]},
+    {q:"Cosa porti in valigia per Shiz?",r:[["Libri, tanti libri","ED"],["Il guardaroba intero","G"],["Poco, mi arrangio","FB"],["Le scarpe più belle che ho","N"]]},
+    {q:"Il tuo ruolo in una recita scolastica?",r:[["La protagonista incompresa","E"],["La star che tutti applaudono","GW"],["Quello che improvvisa","F"],["Chi scrive il copione dietro le quinte","MD"]]},
+    {q:"Un tuo sogno segreto?",r:[["Incontrare il Mago","E"],["Diventare una strega buona","G"],["Viaggiare senza meta","F"],["Avere qualcuno che si prenda cura di me","NB"]]}
    ],
    esiti:{
     E:{t:"Elphaba",d:"Testarda, brillante e con un cuore enorme. Non ti pieghi alle ingiustizie, anche se tutti ti guardano storto. Sei nata per sfidare la gravità!"},
@@ -686,7 +703,7 @@ const QUIZ=[
     M:{t:"Madame Morrible",d:"Carismatica e strategica, vedi il talento negli altri prima di loro. Peccato che tu abbia sempre un piano segreto…"},
     W:{t:"Il Mago di Oz",d:"Sai incantare il pubblico e raccontare la storia che la gente vuole sentire. Ma quanto c'è di vero dietro la tenda?"},
     D:{t:"Dottor Dillamond",d:"Saggio, giusto e coraggioso. Difendi chi non ha voce, anche quando costa caro."}}},
-  {id:"chemusical",n:"Che musical sei?",d:"10 domande per scoprire quale musical racconta la tua storia.",tipo:"profilo",
+  {id:"chemusical",n:"Che musical sei?",d:"14 domande per scoprire quale musical racconta la tua storia.",tipo:"profilo",
    dom:[
     {q:"Il tuo sabato sera ideale?",r:[["Karaoke con gli amici fino a tardi","MSP"],["Un dibattito acceso su storia e politica","HD"],["Una serata a teatro, elegante","WD"],["Un pigiama party con film e coperte","FKT"]]},
     {q:"Che tipo di protagonista saresti?",r:[["Chi parte dal basso e arriva in cima","HS"],["Chi è diverso e lo rivendica","WKP"],["Chi combatte le ingiustizie fin da piccolo","T"],["Chi cerca il suo lieto fine","IMF"]]},
@@ -698,6 +715,11 @@ const QUIZ=[
     {q:"Il tuo stile?",r:[["Glitter e zampe d'elefante","M"],["Capelli cotonati e colori pop","S"],["Abiti d'epoca","HD"],["Mantello e cappello a punta","WI"]]},
     {q:"Un desiderio da esprimere?",r:[["Lasciare il segno nella storia","HD"],["Essere libera di essere me stessa","WFP"],["Che i miei sogni diventino realtà","IS"],["Una vita tranquilla, lontano dal caos","KM"]]},
     {q:"Il tuo finale perfetto?",r:[["Un matrimonio, anzi due","M"],["Un ballo dove tutti sono invitati","PS"],["Un abbraccio tra sorelle","F"],["Un libro tutto per me","T"]]}
+   ,
+    {q:"Il tuo cast ideale per una serata?",r:[["Le amiche di sempre","MP"],["Una famiglia allargata e rumorosa","FI"],["Rivali che diventano alleati","HW"],["Un gruppo di strani personaggi da favola","KT"]]},
+    {q:"Il tuo numero musicale?",r:[["Un rap a tre voci","H"],["Un assolo potente sotto le luci","WFD"],["Un ballo di gruppo","SMP"],["Un coro di bambini ribelli","T"]]},
+    {q:"La tua epoca preferita?",r:[["Il Settecento delle rivoluzioni","H"],["Gli anni '60","S"],["Gli anni '70 e '80","MD"],["Un tempo fuori dal tempo","IKW"]]},
+    {q:"Il tuo cattivo preferito?",r:[["Una direttrice terribile","T"],["Una strega con una lezione da dare","I"],["Un lord bassissimo e permaloso","K"],["Una regina dei ghiacci incompresa","F"]]}
    ],
    esiti:{
     H:{t:"Hamilton",d:"Ambiziosa, instancabile e con mille idee: non butti via la tua occasione. Scrivi la tua storia come se il tempo stesse per finire."},
@@ -718,7 +740,7 @@ const QUIZ=[
    items:["Harry Potter e la pietra filosofale","Harry Potter e la camera dei segreti","Harry Potter e il prigioniero di Azkaban","Harry Potter e il calice di fuoco","Harry Potter e l'Ordine della Fenice","Harry Potter e il Principe Mezzosangue","Harry Potter e i Doni della Morte"]},
   {id:"podio-musical",n:"Il tuo podio: musical",d:"Metti in ordine i tuoi 3 musical preferiti.",tipo:"podio",cat:"musical",
    items:["Wicked", "Wicked: For Good", "Hamilton", "Mamma Mia!", "Mamma Mia! Here We Go Again", "Hairspray", "Into the Woods", "Shrek the Musical", "Diana: The Musical", "Matilda the Musical", "The Prom", "Frozen: The Musical", "Trevor: The Musical"]},
-  {id:"aceattorney",n:"Che personaggio di Ace Attorney sei?",d:"10 domande per scoprire chi saresti in aula.",tipo:"profilo",
+  {id:"aceattorney",n:"Che personaggio di Ace Attorney sei?",d:"14 domande per scoprire chi saresti in aula.",tipo:"profilo",
    dom:[
     {q:"Il tuo ruolo ideale in un processo?",r:[["Difendere chi tutti credono colpevole","PA"],["Accusare, con eleganza","EF"],["Indagare sul campo con la mia attrezzatura","MEG"],["Commentare dal pubblico con i popcorn","LT"]]},
     {q:"La tua frase tipica?",r:[["Obiezione!","P"],["Che sciocchezza…","E"],["Lo sapevo! Te l'avevo detto!","M"],["Hold it!","AT"]]},
@@ -730,6 +752,11 @@ const QUIZ=[
     {q:"Il tuo passatempo?",r:[["Guardare cartoni con gli amici","PM"],["Leggere sentenze vecchie","EF"],["Allenare la voce cantando","A"],["Fare magie sul palco","T"]]},
     {q:"Il tuo collega ideale?",r:[["Una spalla allegra e un po' svampita","P"],["Un rivale che mi sfidi","EF"],["Qualcuno da proteggere","M"],["Chi sa ascoltare","AG"]]},
     {q:"Il tuo motto?",r:[["Finché non ci sono prove, c'è speranza","P"],["La verità prima di tutto","E"],["Fai una pausa e mangia qualcosa","ML"],["Le regole si possono piegare","FGT"]]}
+   ,
+    {q:"Il tuo cibo preferito?",r:[["Ramen, sempre","PM"],["Tè e dolcetti eleganti","E"],["Hamburger del fast food","ML"],["Caffè nero, e basta","G"]]},
+    {q:"Come entri in aula?",r:[["Agitato ma pronto","PA"],["Con un inchino perfetto","EF"],["Saltellando","MT"],["Con stile e una battuta","GL"]]},
+    {q:"Il tuo ruolo nel gruppo di amici?",r:[["Quello che difende tutti","PA"],["Quello che ha sempre ragione","EF"],["L'anima della festa","MLT"],["Il misterioso","G"]]},
+    {q:"Il tuo talento nascosto?",r:[["Trovare la contraddizione","PE"],["Notare i tic nervosi","A"],["Parlare con gli spiriti","M"],["Far sparire le cose","T"]]}
    ],
    esiti:{
     P:{t:"Phoenix Wright",d:"Testardo, leale e mai rassegnato. Ti butti anche quando non hai prove, ma trovi sempre la verità all'ultimo secondo. Obiezione!"},
@@ -740,7 +767,7 @@ const QUIZ=[
     G:{t:"Godot",d:"Misterioso, ironico e con una tazza di caffè sempre in mano. Hai un passato complicato e un codice tutto tuo."},
     L:{t:"Larry Butz",d:"Simpatico, sfortunato e sempre nei guai. Ma porti allegria ovunque, e a volte risolvi tutto per caso!"},
     T:{t:"Trucy Wright",d:"Maga di talento, sorridente e piena di sorprese. Sai leggere le persone meglio di chiunque."}}},
-  {id:"layton",n:"Che personaggio del Professor Layton sei?",d:"10 domande per scoprire chi saresti in un enigma.",tipo:"profilo",
+  {id:"layton",n:"Che personaggio del Professor Layton sei?",d:"14 domande per scoprire chi saresti in un enigma.",tipo:"profilo",
    dom:[
     {q:"Davanti a un enigma, tu…",r:[["Mi siedo con calma e lo risolvo","LD"],["Provo subito, anche sbagliando","LU"],["Chiedo aiuto agli amici","EF"],["Ne invento uno ancora più difficile","DS"]]},
     {q:"La tua bevanda preferita?",r:[["Tè, rigorosamente","L"],["Una cioccolata calda","LF"],["Il caffè di Emmy","EC"],["Qualcosa di misterioso","DS"]]},
@@ -752,6 +779,11 @@ const QUIZ=[
     {q:"Il tuo peggior difetto?",r:[["Non so rinunciare a un mistero","L"],["Sono un po' impulsivo","LU"],["Non so stare ferma","EF"],["Voglio sempre vincere","DS"]]},
     {q:"Il tuo mezzo di trasporto?",r:[["Un'auto d'epoca","L"],["A piedi, correndo","LU"],["Un motorino","E"],["Un dirigibile o una macchina volante","DSC"]]},
     {q:"Il tuo motto?",r:[["Ogni enigma ha una soluzione","L"],["Un vero gentiluomo non si arrende!","LU"],["Ci penso io!","EF"],["Il genio non si ferma davanti a nulla","DSC"]]}
+   ,
+    {q:"Il tuo enigma preferito?",r:[["Logica pura","LD"],["Fiammiferi e forme","LU"],["Labirinti","EF"],["Macchine e ingranaggi","DC"]]},
+    {q:"Il tuo posto ideale?",r:[["Lo studio pieno di libri","L"],["Un villaggio misterioso","LU"],["Le strade di Londra","EC"],["Un laboratorio segreto","DS"]]},
+    {q:"Cosa fai quando qualcuno è nei guai?",r:[["Arrivo con calma e una soluzione","L"],["Corro ad aiutarlo","UE"],["Gli preparo qualcosa da mangiare","F"],["Dipende… cosa ci guadagno?","DS"]]},
+    {q:"Il tuo cappello ideale?",r:[["Un cilindro","L"],["Un berretto","U"],["Nessun cappello, solo grinta","EF"],["Una maschera","SC"]]}
    ],
    esiti:{
     L:{t:"Professor Hershel Layton",d:"Calmo, elegante e gentiluomo fino al midollo. Per te ogni enigma ha una soluzione, e una tazza di tè aiuta sempre."},
@@ -761,7 +793,7 @@ const QUIZ=[
     D:{t:"Don Paolo",d:"Genio delle invenzioni e maestro dei travestimenti. Ti presenti come il cattivo, ma sotto sotto non lo sei poi tanto."},
     S:{t:"Descole",d:"Misterioso e teatrale, ami le entrate in scena spettacolari. Ogni tuo piano è un enigma da decifrare."},
     C:{t:"Clive Dove",d:"Intelligente e tormentato, capace di grandi gesti. Il tuo passato ti ha reso complicato, ma il tuo cuore è sincero."}}},
-  {id:"canzone",n:"Indovina il musical dalla canzone",d:"6 canzoni, 6 musical. Ogni partita è diversa: quanti ne riconosci?",tipo:"punti",pesca:6,
+  {id:"canzone",n:"Indovina il musical dalla canzone",d:"8 canzoni, 8 musical. Ogni partita è diversa: quanti ne riconosci?",tipo:"punti",pesca:8,
    dom:[
     {q:"«Defying Gravity»",r:["Hamilton","Wicked","Matilda"],c:1},
     {q:"«My Shot»",r:["Hamilton","Hairspray","Rent"],c:0},
@@ -783,14 +815,26 @@ const QUIZ=[
     {q:"«City of Stars»",r:["The Greatest Showman","La La Land","The Prom"],c:1},
     {q:"«Seasons of Love»",r:["Rent","Hamilton","Matilda"],c:0},
     {q:"«For Good»",r:["Frozen","Wicked","Into the Woods"],c:1}
-   ]},
+   ,
+    {q:"«Wait for It»",r:["Les Misérables","Hamilton","Rent"],c:1},
+    {q:"«Mamma Mia»",r:["Mamma Mia!","Grease","Hairspray"],c:0},
+    {q:"«No One Mourns the Wicked»",r:["Into the Woods","Frozen","Wicked"],c:2},
+    {q:"«Do You Want to Build a Snowman?»",r:["Frozen","Matilda","Shrek The Musical"],c:0},
+    {q:"«When I Grow Up»",r:["Hairspray","Matilda","The Prom"],c:1},
+    {q:"«Welcome to the 60's»",r:["Grease","Mamma Mia!","Hairspray"],c:2},
+    {q:"«This Is Me»",r:["The Greatest Showman","La La Land","Rent"],c:0},
+    {q:"«One Day More»",r:["Il fantasma dell'Opera","Les Misérables","Cats"],c:1},
+    {q:"«The Winner Takes It All»",r:["Diana: The Musical","Hamilton","Mamma Mia!"],c:2},
+    {q:"«Ozdust Duet»",r:["Wicked","Into the Woods","Frozen"],c:0}
+   ],
+   esiti:[[0,"Sipario!","Ripassa un po' di colonne sonore e riprova."],[4,"Buon orecchio!","Conosci un bel po' di musical."],[6,"Star di Broadway!","Quasi tutte giuste, bravissimo!"],[8,"Leggenda del musical!","Tutte giuste! Condividi il risultato e taggami."]]},
   {id:"podio-ace",n:"Il tuo podio: Ace Attorney",d:"I tuoi 3 giochi preferiti di Ace Attorney. Obiezione!",tipo:"podio",cat:"giochi",
    items:["Ace Attorney: Phoenix Wright", "Ace Attorney: Justice for All", "Ace Attorney: Trials and Tribulations", "Apollo Justice: Ace Attorney", "Phoenix Wright: Ace Attorney – Dual Destinies", "Phoenix Wright: Ace Attorney – Spirit of Justice", "Ace Attorney Investigations: Miles Edgeworth", "Ace Attorney Investigations 2: Prosecutor's Gambit", "The Great Ace Attorney: Adventures", "The Great Ace Attorney 2: Resolve", "Professor Layton vs. Phoenix Wright: Ace Attorney"]},
   {id:"podio-layton",n:"Il tuo podio: Professor Layton",d:"I tuoi 3 giochi preferiti del Professor Layton.",tipo:"podio",cat:"giochi",
    items:["Il professor Layton e il paese dei misteri", "Il professor Layton e lo scrigno di Pandora", "Il professor Layton e il futuro perduto", "Il professor Layton e il richiamo dello spettro", "Il professor Layton e la maschera dei miracoli", "Il professor Layton e l'eredità degli Aslant", "Layton's Mystery Journey: Katrielle e il complotto dei milionari", "Professor Layton vs. Phoenix Wright: Ace Attorney"]},
   {id:"podio-switch",n:"Il tuo podio: Nintendo Switch",d:"I tuoi 3 giochi Switch del cuore.",tipo:"podio",cat:"giochi",
    items:["Animal Crossing: New Horizons","Mario Kart 8 Deluxe","Super Smash Bros. Ultimate","The Legend of Zelda: Breath of the Wild","Super Mario Odyssey","Splatoon 3","Mario + Rabbids Sparks of Hope","Tomodachi Life: Una vita da sogno","Ring Fit Adventure","Tetris 99"]},
-  {id:"cultura",n:"Quiz di cultura nerd",d:"6 domande a caso tra libri, videogiochi e classici. Ogni partita è diversa!",tipo:"punti",pesca:6,
+  {id:"cultura",n:"Quiz di cultura nerd",d:"8 domande a caso tra libri, videogiochi e classici. Ogni partita è diversa!",tipo:"punti",pesca:8,
    dom:[
     {q:"Chi ha scritto Il Signore degli Anelli?",r:["J.R.R. Tolkien","C.S. Lewis","J.K. Rowling"],c:0},
     {q:"Come si chiama l'eroe con la tunica verde di The Legend of Zelda?",r:["Zelda","Link","Ganon"],c:1},
@@ -805,9 +849,20 @@ const QUIZ=[
     {q:"Chi ha scritto Frankenstein?",r:["Mary Shelley","Bram Stoker","Edgar Allan Poe"],c:0},
     {q:"In che anno è uscita la Nintendo Switch?",r:["2015","2017","2019"],c:1},
     {q:"Qual è il Pokémon numero 25 del Pokédex?",r:["Pikachu","Bulbasaur","Eevee"],c:0},
-    {q:"Chi porta l'Anello fino a Mordor ne Il Signore degli Anelli?",r:["Aragorn","Gandalf","Frodo"],c:2}],
-   esiti:[[0,"Si ricomincia!","Niente paura: dai un'occhiata alle mie liste e riprova."],[3,"Niente male!","Hai una buona base nerd. Ancora un po' di allenamento!"],[5,"Nerd vero!","Quasi tutte giuste, complimenti!"],[6,"Leggenda nerd!","Tutte giuste! Fai uno screenshot e taggami."]]},
-  {id:"indovina",n:"Indovina il gioco",d:"6 indizi, 6 videogiochi. Ogni partita è diversa: quanti ne riconosci?",tipo:"punti",pesca:6,
+    {q:"Chi porta l'Anello fino a Mordor ne Il Signore degli Anelli?",r:["Aragorn","Gandalf","Frodo"],c:2},
+    {q:"Chi ha scritto «Il Piccolo Principe»?",r:["Antoine de Saint-Exupéry","Jules Verne","Victor Hugo"],c:0},
+    {q:"Come si chiama la principessa della saga di Zelda?",r:["Peach","Zelda","Daisy"],c:1},
+    {q:"In che casata finisce Harry Potter?",r:["Serpeverde","Corvonero","Grifondoro"],c:2},
+    {q:"Chi ha scritto «Canto di Natale»?",r:["Charles Dickens","Oscar Wilde","Jane Austen"],c:0},
+    {q:"Come si chiama il porcospino blu di SEGA?",r:["Knuckles","Sonic","Shadow"],c:1},
+    {q:"In quale città vive Sherlock Holmes?",r:["Parigi","Edimburgo","Londra"],c:2},
+    {q:"Quanti libri ha la saga principale di Harry Potter?",r:["Sette","Otto","Sei"],c:0},
+    {q:"Come si chiama il fratello di Mario?",r:["Wario","Luigi","Toad"],c:1},
+    {q:"Chi ha scritto «Romeo e Giulietta»?",r:["Christopher Marlowe","Dante Alighieri","William Shakespeare"],c:2},
+    {q:"In «Il Signore degli Anelli», chi porta l'Anello a Mordor?",r:["Frodo","Aragorn","Legolas"],c:0}
+   ],
+   esiti:[[0,"Si ricomincia!","Niente paura: dai un'occhiata alle mie liste e riprova."],[4,"Niente male!","Hai una buona base nerd. Ancora un po' di allenamento!"],[6,"Nerd vero!","Quasi tutte giuste, complimenti!"],[8,"Leggenda nerd!","Tutte giuste! Fai uno screenshot e taggami."]]},
+  {id:"indovina",n:"Indovina il gioco",d:"8 indizi, 8 videogiochi. Ogni partita è diversa: quanti ne riconosci?",tipo:"punti",pesca:8,
    dom:[
     {q:"Un'isola deserta da sistemare e un tanuki a cui ripagare un debito.",r:["Animal Crossing: New Horizons","Minecraft","Palia"],c:0},
     {q:"Assassini e samurai nel Giappone feudale.",r:["Ghost of Tsushima","Assassin's Creed Shadows","Sekiro"],c:1},
@@ -822,8 +877,19 @@ const QUIZ=[
     {q:"Un fuorilegge della banda di Dutch van der Linde nel selvaggio West.",r:["Red Dead Redemption 2","Call of Juarez","Gun"],c:0},
     {q:"Un cacciatore affronta bestie e incubi nella città gotica di Yharnam.",r:["Dark Souls","Bloodborne","Lies of P"],c:1},
     {q:"Una gara di kart tra Mario, Bowser e i gusci blu.",r:["Crash Team Racing","Sonic Racing","Mario Kart 8 Deluxe"],c:2},
-    {q:"Un impostore si nasconde tra l'equipaggio di un'astronave.",r:["Among Us","Fall Guys","Lethal Company"],c:0}],
-   esiti:[[0,"Gioco da rifare!","Guarda la mia lista di videogiochi e riprova."],[3,"Bravo!","Riconosci un bel po' di giochi."],[5,"Gamer esperto!","Quasi tutti indovinati! Aggiungimi e giochiamo insieme."],[6,"Leggenda dei videogiochi!","Tutti indovinati! Fai uno screenshot e taggami."]]}
+    {q:"Un impostore si nasconde tra l'equipaggio di un'astronave.",r:["Among Us","Fall Guys","Lethal Company"],c:0},
+    {q:"Un avvocato con i capelli a punta che grida «Obiezione!».",r:["Danganronpa","Ace Attorney","Persona 5"],c:1},
+    {q:"Un professore con il cilindro e un apprendista con il berretto blu.",r:["Professor Layton","Sherlock Holmes","Inspector Gadget"],c:0},
+    {q:"Un mondo fatto di blocchi dove scavare e costruire.",r:["Terraria","Roblox","Minecraft"],c:2},
+    {q:"Un gruppo di astronauti e un impostore tra loro.",r:["Among Us","Fall Guys","Lethal Company"],c:0},
+    {q:"Un'avventura con Sora, Paperino e Pippo.",r:["Final Fantasy X","Kingdom Hearts","Dragon Quest"],c:1},
+    {q:"Un ragazzo di South Park diventa un eroe fantasy.",r:["Il Bastone della Verità","Fable","Divinity"],c:0},
+    {q:"Un'aquila, un salto della fede e un covone di fieno.",r:["Prince of Persia","Uncharted","Assassin's Creed"],c:2},
+    {q:"Un eroe senza parole che salva Hyrule.",r:["The Legend of Zelda","Okami","Ys"],c:0},
+    {q:"Pupazzi di pezza che corrono a ostacoli.",r:["Fall Guys","Mario Party","Stumble Guys"],c:0},
+    {q:"Un uomo baffuto in salopette che salta sui funghi.",r:["Wario","Mario","Luigi"],c:1}
+   ],
+   esiti:[[0,"Gioco da rifare!","Guarda la mia lista di videogiochi e riprova."],[4,"Bravo!","Riconosci un bel po' di giochi."],[6,"Gamer esperto!","Quasi tutti indovinati! Aggiungimi e giochiamo insieme."],[8,"Leggenda dei videogiochi!","Tutti indovinati! Fai uno screenshot e taggami."]]}
 ];
 const L={film:{n:"Film",si:"visti",no:"da vedere"},libri:{n:"Libri",si:"letti",no:"da leggere",ora:"In lettura ora"},giochi:{n:"Videogiochi",si:"giocati",no:"da giocare",ora:"In gioco ora"},musical:{n:"Musical",si:"visti",no:"da vedere"}};
 let cur="film",filt="tutti";
