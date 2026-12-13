@@ -797,25 +797,41 @@ function podioDraw(){
   $("quizArea").innerHTML=`${BACK}<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p>${done?`<h3>Ecco il tuo podio!</h3>${pod}<div class="btns"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il podio</button><button class="btn" type="button" id="qAgain">Rifai il podio</button><button class="btn" type="button" id="qOther">Altri giochi</button></div><div id="storyBox"></div>`:`<h3>Tocca i tuoi 3 preferiti, in ordine</h3><p style="margin:0 0 6px">${sel.length?`Scelti ${sel.length} su 3. Tocca di nuovo un titolo per toglierlo.`:"Il primo che tocchi va sul gradino più alto."}</p><div class="pgrid">${items}</div>`}</div>`;
   if(done){QS.share=`Il mio podio "${z.n.replace("Il tuo podio: ","")}": 1. ${z.items[sel[0]]}, 2. ${z.items[sel[1]]}, 3. ${z.items[sel[2]]}. E il tuo?`;QS.url=null;const qs=QS;podioImage(z,sel).then(u=>{qs.url=u}).catch(()=>{})}
 }
-async function podioImage(z,sel){
+const TEMI={
+  def:{bg:["#fbeef3","#f7dbe7"],sym:"✦💖📚🎮🎭",acc:"#c94b84",btxt:"#fff",ink:"#3b1f3a",line:"#3b1f3a",hi:"#c94b84"},
+  nerd:{bg:["#1e1538","#3a2466"],sym:"🎮👾🕹️⭐📚",acc:"#ff5fa2",btxt:"#fff",ink:"#fff",line:"#120c24",hi:"#7b2cbf"},
+  feliciaverso:{bg:["#ffe3ec","#ffc2d6"],sym:"💌📖💕☕✨",acc:"#d6336c",btxt:"#fff",ink:"#4a1631",line:"#4a1631",hi:"#d6336c"},
+  wicked:{bg:["#0f3d2a","#1f6b45"],sym:"🫧✨🧹💚🩷",acc:"#ff8fc7",btxt:"#0a2418",ink:"#fff",line:"#0a2418",hi:"#1f8a4c"},
+  chemusical:{bg:["#3a0d1a","#7a1531"],sym:"🎭🎶🌟🎤",acc:"#e9c46a",btxt:"#220610",ink:"#fff4e0",line:"#220610",hi:"#9b1b30"},
+  cultura:{bg:["#1b2a4a","#2f4a80"],sym:"🧠📚🎮🎬⭐",acc:"#ffd166",btxt:"#0d1526",ink:"#fff",line:"#0d1526",hi:"#2f4a80"},
+  indovina:{bg:["#14213d","#3a0ca3"],sym:"🕹️👾🎮⭐",acc:"#4cc9f0",btxt:"#0a1020",ink:"#fff",line:"#0a1020",hi:"#3a0ca3"},
+  "podio-ac":{bg:["#1a1a1a","#3d2b1f"],sym:"🦅⚔️🗡️",acc:"#e63946",btxt:"#fff",ink:"#f5e6c8",line:"#000",hi:"#c8102e"},
+  "podio-hp":{bg:["#2a1a0e","#5c3a1a"],sym:"⚡🦉🧹🪄",acc:"#d4af37",btxt:"#1a0f06",ink:"#fff3d6",line:"#1a0f06",hi:"#7f0909"},
+  "podio-switch":{bg:["#e60012","#ff4d5a"],sym:"🍄⭐🎮🏁",acc:"#2b2b2b",btxt:"#fff",ink:"#fff",line:"#2b2b2b",hi:"#e60012"}};
+TEMI["podio-felicia"]=TEMI.feliciaverso;TEMI["podio-musical"]=TEMI.chemusical;
+const temaImg=id=>TEMI[id]||TEMI.def;
+function sfondo(x,W,H,t){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  const ss=[...t.sym].filter(c=>!/\ufe0f/.test(c));x.save();x.globalAlpha=.28;x.textAlign="center";x.textBaseline="middle";
+  for(let i=0;i<22;i++){const sz=56+(i%4)*22;x.font=`${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.fillText(ss[i%ss.length],(i*197+60)%W,(i*331+90)%H)}x.restore()}
+async function podioImage(z,sel){const T=temaImg(z.id);
   try{await document.fonts.load('80px "Playfair Display"');await document.fonts.load('700 40px Jost')}catch(e){}
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   if(!x.roundRect)x.roundRect=function(a,b,w,h,r){this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
-  x.fillStyle="#fbeef3";x.fillRect(0,0,W,H);x.fillStyle="#c94b84";for(let i=0;i<14;i++){x.beginPath();x.arc((i*173)%W,(i*311)%H,18+(i%4)*10,0,7);x.fill()}
-  const box=(bx,by,w,h,r,fill)=>{x.beginPath();x.roundRect(bx+16,by+16,w,h,r);x.fillStyle="#3b1f3a";x.fill();x.beginPath();x.roundRect(bx,by,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=8;x.strokeStyle="#3b1f3a";x.stroke()};
+  sfondo(x,W,H,T);
+  const box=(bx,by,w,h,r,fill)=>{x.beginPath();x.roundRect(bx+16,by+16,w,h,r);x.fillStyle=T.line;x.fill();x.beginPath();x.roundRect(bx,by,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=8;x.strokeStyle=T.line;x.stroke()};
   const txt=(t,cx,y,size,black,col,max)=>{x.font=`${black?"":"700 "}${size}px ${black?'"Playfair Display"':"Jost"},sans-serif`;x.fillStyle=col;x.textAlign="center";const ws=String(t).split(" ");let line="",ls=[];for(const w of ws){const tt=line?line+" "+w:w;if(x.measureText(tt).width>max&&line){ls.push(line);line=w}else line=tt}ls.push(line);ls.forEach((l,i)=>x.fillText(l,cx,y+i*size*1.15));return ls.length};
-  txt("IL MIO PODIO",W/2,230,92,true,"#3b1f3a",960);
-  txt(z.n.replace("Il tuo podio: ",""),W/2,330,52,false,"#c94b84",960);
+  txt("IL MIO PODIO",W/2,230,92,true,T.ink,960);
+  txt(z.n.replace("Il tuo podio: ",""),W/2,330,52,false,T.acc==="#2b2b2b"?T.ink:T.acc,960);
   const cols=[{i:1,cx:200,h:660,f:"#e4e4e4"},{i:0,cx:540,h:840,f:"#e9c46a"},{i:2,cx:880,h:500,f:"#f0b27a"}],base=1520;
   const loadImg=src=>new Promise(r=>{if(!src)return r(null);const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
   const imgs=await Promise.all(sel.map(i=>loadImg(cover(z.cat,z.items[i]))));
   for(const k of cols){const t=z.items[sel[k.i]],top=base-k.h;
     box(k.cx-150,top,300,k.h,24,k.f);txt(String(k.i+1),k.cx,top+130,120,true,"#3b1f3a",280);
-    const im=imgs[k.i];if(im){const mw=240,mh=k.h-190,sc=Math.min(mw/im.width,mh/im.height),w=im.width*sc,h=im.height*sc,ix=k.cx-w/2,iy=top+165;x.save();x.beginPath();x.roundRect(ix,iy,w,h,14);x.clip();x.drawImage(im,ix,iy,w,h);x.restore();x.beginPath();x.roundRect(ix,iy,w,h,14);x.lineWidth=5;x.strokeStyle="#3b1f3a";x.stroke()}
+    const im=imgs[k.i];if(im){const mw=240,mh=k.h-190,sc=Math.min(mw/im.width,mh/im.height),w=im.width*sc,h=im.height*sc,ix=k.cx-w/2,iy=top+165;x.save();x.beginPath();x.roundRect(ix,iy,w,h,14);x.clip();x.drawImage(im,ix,iy,w,h);x.restore();x.beginPath();x.roundRect(ix,iy,w,h,14);x.lineWidth=5;x.strokeStyle=T.line;x.stroke()}
     x.font='700 46px Jost,sans-serif';let n=0;{const ws=t.split(" ");let line="",ls=[];for(const w of ws){const tt=line?line+" "+w:w;if(x.measureText(tt).width>300&&line){ls.push(line);line=w}else line=tt}ls.push(line);n=ls.length}
-    txt(t,k.cx,top-34-(n-1)*53,46,false,"#3b1f3a",300)}
-  box(190,1610,700,130,65,"#c94b84");txt("@mrmontagner.tv",W/2,1698,62,true,"#fff",660);
-  txt("Fai anche tu il tuo podio!",W/2,1820,42,false,"#3b1f3a",900);
+    txt(t,k.cx,top-34-(n-1)*53,46,false,T.ink,300)}
+  box(190,1610,700,130,65,T.acc);txt("@mrmontagner.tv",W/2,1698,62,true,T.btxt,660);
+  txt("Fai anche tu il tuo podio!",W/2,1820,42,false,T.ink,900);
   return c.toDataURL("image/png");
 }
 function quizDraw(){
@@ -864,23 +880,22 @@ $("quizArea").addEventListener("click",async e=>{
   if(e.target.closest("#qTag")){copy("@mrmontagner.tv","Tag copiato")}
 });
 
-async function storyImage(zi,img){
+async function storyImage(zi,img){const T=temaImg(QUIZ[zi].id);
   try{await document.fonts.load('80px "Playfair Display"');await document.fonts.load('700 40px Jost')}catch(e){}
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");if(!x.roundRect)x.roundRect=function(a,b,w,h,r){this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
-  x.fillStyle="#fbeef3";x.fillRect(0,0,W,H);
-  x.fillStyle="#c94b84";for(let i=0;i<14;i++){x.beginPath();x.arc((i*173)%W,(i*311)%H,18+(i%4)*10,0,7);x.fill()}
-  const card=(cx,cy,w,h,r,fill)=>{x.beginPath();x.roundRect(cx,cy,w,h,r);x.fillStyle="#3b1f3a";x.save();x.translate(18,18);x.fill();x.restore();x.beginPath();x.roundRect(cx,cy,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=8;x.strokeStyle="#3b1f3a";x.stroke()};
+  sfondo(x,W,H,T);
+  const card=(cx,cy,w,h,r,fill)=>{x.beginPath();x.roundRect(cx,cy,w,h,r);x.fillStyle=T.line;x.save();x.translate(18,18);x.fill();x.restore();x.beginPath();x.roundRect(cx,cy,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=8;x.strokeStyle=T.line;x.stroke()};
   card(90,420,900,1000,60,"#fff");
   x.textAlign="center";x.fillStyle="#3b1f3a";
   const wrap=(t,y,size,font,max,col)=>{x.font=`${font} ${size}px ${font.includes("900")?'"Playfair Display"':"Jost"},sans-serif`;x.fillStyle=col||"#3b1f3a";const ws=t.split(" ");let line="",lines=[];for(const w of ws){const tt=line?line+" "+w:w;if(x.measureText(tt).width>max&&line){lines.push(line);line=w}else line=tt}lines.push(line);lines.forEach((l,i)=>x.fillText(l,W/2,y+i*size*1.15));return y+lines.length*size*1.15};
-  let y=wrap("IL MIO RISULTATO",590,44,"700",780,"#c94b84");
+  let y=wrap("IL MIO RISULTATO",590,44,"700",780,T.hi);
   y=wrap(QUIZ[zi].n,y+30,50,"700",780);
   y=wrap(img[0],y+170,84,"900",800,"#3b1f3a");
-  y=wrap(img[1],y+30,img[1].length>18?92:110,"900",800,"#c94b84");
+  y=wrap(img[1],y+30,img[1].length>18?92:110,"900",800,T.hi);
   wrap("Fai il quiz anche tu!",1320,46,"700",780);
-  card(190,1530,700,140,70,"#c94b84");
-  wrap("@mrmontagner.tv",1625,64,"900",660,"#fff");
-  wrap("TikTok @mr.montagner",1780,42,"700",900);
+  card(190,1530,700,140,70,T.acc);
+  wrap("@mrmontagner.tv",1625,64,"900",660,T.btxt);
+  wrap("TikTok @mr.montagner",1780,42,"700",900,T.ink);
   return c.toDataURL("image/png");
 }
 
