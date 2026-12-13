@@ -154,6 +154,7 @@ a.v{padding:10px 4px}
 .qopt:hover{background:var(--bg)}.qopt.ok{background:#18b37e;color:#fff}.qopt.ko{background:var(--pink);color:#fff}.qopt:disabled{cursor:default}
 .qres .big{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,5vw,48px);color:var(--pink);margin:0 0 8px;line-height:1.1}
 .qfeed{min-height:1.4em;font-weight:700;margin:12px 0 0}
+.qback{font:inherit;font-weight:700;font-size:16px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:10px 18px;margin:0 0 18px;cursor:pointer;box-shadow:3px 3px 0 var(--line)}.qback:hover{background:var(--soft)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;margin-top:8px}
 .pitem{position:relative;border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);padding:8px;font:inherit;font-weight:600;font-size:13px;line-height:1.25;cursor:pointer;text-align:center}
 .pitem img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px;border:1px solid var(--line)}
@@ -178,12 +179,12 @@ a.v{padding:10px 4px}
 .cerr{margin:0;color:#c4155c;font-weight:700;min-height:1em}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#141414;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
-@media(max-width:760px){.hero .wrap,.about .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;order:-1}nav .links a[href="#top"],nav .links a[href="#collabora"],nav .links a[href="#giochiamo"],nav .links a[href="#podi"],nav .links a[href="#consigliami"]{display:none}nav .links a{padding:10px 10px}}
+@media(max-width:760px){.hero .wrap,.about .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;order:-1}nav .links a[href="#top"],nav .links a[href="#collabora"],nav .links a[href="#giochiamo"],nav .links a[href="#consigliami"]{display:none}nav .links a{padding:10px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav class="band"><div class="wrap"><a class="logo" href="#top" id="logo">@mr.montagner</a><div class="links"><a href="#top">Home</a><a href="#codici">Codici sconto</a><a href="#film">Le mie liste</a><a href="#quiz">Quiz</a><a href="#podi">Podi</a><a href="#consigliami">Consigliami</a><a href="#giochiamo">Giochiamo</a><a href="#collabora">Collabora</a></div><div class="tools"><button class="ibtn" id="shareBtn" type="button" aria-label="Condividi la pagina" title="Condividi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="ibtn" id="themeBtn" type="button" aria-label="Cambia tema" title="Tema chiaro/scuro"></button></div></div></nav>
+<nav class="band"><div class="wrap"><a class="logo" href="#top" id="logo">@mr.montagner</a><div class="links"><a href="#top">Home</a><a href="#codici">Codici sconto</a><a href="#film">Le mie liste</a><a href="#quiz">Giochi</a><a href="#consigliami">Consigliami</a><a href="#giochiamo">Codici amico</a><a href="#collabora">Collabora</a></div><div class="tools"><button class="ibtn" id="shareBtn" type="button" aria-label="Condividi la pagina" title="Condividi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="ibtn" id="themeBtn" type="button" aria-label="Cambia tema" title="Tema chiaro/scuro"></button></div></div></nav>
 
 <main class="view" id="v-home">
 <header class="band hero" id="top"><div class="wrap">
@@ -247,8 +248,7 @@ a.v{padding:10px 4px}
   <a href="https://www.amazon.it/hz/wishlist/ls/YP37H44SZG37?ref_=wl_share" target="_blank" rel="noopener" id="wishCard"><h3>La mia wishlist</h3><p>Le cose che desidero, su Amazon. Se vuoi farmi un regalo, parti da qui.</p></a>
   <a href="https://store.steampowered.com/wishlist/id/simplyash/" target="_blank" rel="noopener"><h3>Wishlist videogiochi</h3><p>I giochi che vorrei: apri la mia lista dei desideri su Steam.</p></a>
   <a href="https://ko-fi.com/mrmontagner" target="_blank" rel="noopener" id="kofiCard"><h3>Offrimi un caffè</h3><p>Se ti piacciono i miei contenuti puoi supportarmi su Ko-fi. Ogni caffè mi aiuta a crearne di nuovi!</p></a>
-  <a href="#quiz" id="quizCard"><h3>Quiz</h3><p>Che tipo di nerd sei? Quale protagonista del Feliciaverso? Mettiti alla prova!</p></a>
-  <a href="#podi" id="podiCard"><h3>Il tuo podio</h3><p>I tuoi 3 Assassin's Creed, libri di Felicia o giochi Switch preferiti: crea il podio e condividilo!</p></a>
+  <a href="#quiz" id="quizCard"><h3>Giochi</h3><p>Quiz e podi: che nerd sei, quale protagonista del Feliciaverso, i tuoi 3 Assassin's Creed preferiti e altro!</p></a>
   <a href="https://t.me/mrmontagnernews" target="_blank" rel="noopener" id="tgCard"><h3>News e avvisi</h3><p>Il mio canale Telegram con tutte le novità su TikTok, Twitch e altro.</p></a>
 </div></section>
 
@@ -300,7 +300,7 @@ a.v{padding:10px 4px}
 </div></section>
 
 <section class="band" id="giochiamo"><div class="wrap">
-  <h2>Giochiamo insieme</h2>
+  <h2>I miei codici amico</h2>
   <p class="sub">Aggiungimi come amico e facciamo una partita.</p>
   <div class="gam" id="gam"></div>
 </div></section>
@@ -337,7 +337,7 @@ a.v{padding:10px 4px}
 
 <main class="view" id="v-quiz" hidden>
 <section class="band pagehead"><div class="wrap">
-  <h1 id="qTitle">Quiz</h1>
+  <h1 id="qTitle">Giochi</h1>
   <p id="qSub">Scegli un quiz e mettiti alla prova. Alla fine puoi condividere il risultato!</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap" id="quizArea"></div></section>
@@ -575,7 +575,7 @@ if(cod.length)$("codes").innerHTML=cod.map((c,i)=>`<article class="code${c.old?"
 $("codes").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copy(cod[b.dataset.copy].codice,"Codice copiato")});
 
 /* ---- liste ---- */
-const COVERS=new Set(/*COVERS*/["film-barbie","film-diana-the-musical","film-inside-out-2","film-mary-shelley","film-no-place-to-be-single","film-nuremberg","film-ponyo","film-project-hail-mary","film-the-devil-wears-prada-2","film-the-greatest-showman","film-the-voice-of-hind-rajab","film-where-is-anne-frank","film-wonka","giochi-among-us","giochi-animal-crossing-new-horizons","giochi-assassin-s-creed-brotherhood","giochi-assassin-s-creed-ii","giochi-assassin-s-creed-mirage","giochi-assassin-s-creed-revelations","giochi-assassin-s-creed-shadows","giochi-bloodborne","giochi-brawlhalla","giochi-dragon-age-inquisition","giochi-dreamworks-all-star-kart-racing","giochi-grand-theft-auto-v","giochi-heavy-rain","giochi-just-dance-2021","giochi-king-s-quest","giochi-kingdom-hearts-hd-1-5-2-5-remix","giochi-kingdom-hearts-iii","giochi-mario-rabbids-sparks-of-hope","giochi-marvel-s-spider-man-2","giochi-palia","giochi-rayman-legends","giochi-ring-fit-adventure","giochi-south-park-il-bastone-della-verita","giochi-spyro-reignited-trilogy","giochi-super-smash-bros-ultimate","giochi-tetris-99","giochi-the-last-of-us-remastered","giochi-tomb-raider-definitive-edition","giochi-tomodachi-life-una-vita-da-sogno","giochi-two-point-campus","giochi-unpacking","giochi-watch-dogs","giochi-wipeout-omega-collection","giochi-yakuza-3","libri-ai-confini-del-fiume-stige","libri-alice-nel-paese-delle-meraviglie-e-attraverso-lo-specchio","libri-appuntamento-in-terrazzo","libri-brotherhood-assassin-s-creed-2","libri-bugiarde-si-diventa","libri-canto-di-natale","libri-chiamami-col-tuo-nome","libri-cosa-si-prova","libri-david-copperfield","libri-due-cuori-in-affitto","libri-frankenstein-ovvero-il-moderno-prometeo","libri-gente-di-dublino","libri-giulio-cesare","libri-harry-potter-and-the-philosophers-stone","libri-harry-potter-e-i-doni-della-morte","libri-harry-potter-e-l-ordine-della-fenice","libri-harry-potter-e-la-camera-dei-segreti","libri-harry-potter-e-la-pietra-filosofale","libri-heartstopper-4","libri-heartstopper-5","libri-heartstopper-volume-3","libri-hunger-games","libri-i-dolori-del-giovane-werther","libri-i-was-born-for-this","libri-il-canto-della-rivolta","libri-il-castello-di-otranto","libri-il-cavaliere-inesistente","libri-il-giardino-segreto","libri-il-giro-del-mondo-in-80-giorni","libri-il-lavoro-dell-attore-sul-personaggio","libri-il-libro-che-la-tua-chiesa-non-ti-farebbe-mai-leggere","libri-il-mio-regalo-inaspettato","libri-il-piccolo-principe","libri-il-principe-e-la-sarta","libri-il-ritratto-di-dorian-gray","libri-jeremy-e-la-farfalla-che-volava-in-inverno","libri-l-arciere-di-azincourt","libri-l-interpretazione-dei-sogni","libri-la-caccia-alle-streghe-in-europa","libri-la-casa-sul-mare-celeste","libri-la-coscienza-di-zeno","libri-la-fabbrica-di-cioccolato","libri-la-lettera-perduta","libri-la-mia-ciclotimia-ha-la-coda-rossa","libri-la-morte-dei-re","libri-la-ragazza-di-fuoco","libri-la-signora-delle-camelie","libri-la-societa-segreta-degli-eretici","libri-la-verita-e-che-non-ti-odio-abbastanza","libri-le-avventure-di-norvy","libri-matrimonio-di-convenienza","libri-milena-insegnami-la-felicita","libri-miss-bee-e-il-cadavere-in-biblioteca","libri-miss-bee-e-il-principe-d-inverno","libri-nick-e-charlie","libri-non-e-un-paese-per-single","libri-orgoglio-e-pregiudizio","libri-paperdante","libri-prima-regola-non-innamorarsi","libri-ragione-e-sentimento","libri-romeo-e-giulietta","libri-sei-personaggi-in-cerca-d-autore-enrico-iv","libri-solitaire-senza-nuvole","libri-storia-di-una-gabbianella-e-del-gatto-che-le-insegno-a-volar","libri-storia-segreta-della-santa-inquisizione","libri-stronze-si-nasce","libri-the-borgia-ring","libri-the-danish-girl","libri-the-hunchback-of-notre-dame","libri-ti-aspetto-a-central-park","libri-una-cenerentola-a-manhattan","libri-uno-nessuno-e-centomila","libri-wicked"]);
+const COVERS=new Set(/*COVERS*/["film-barbie", "film-diana-the-musical", "film-inside-out-2", "film-mary-shelley", "film-no-place-to-be-single", "film-nuremberg", "film-ponyo", "film-project-hail-mary", "film-the-devil-wears-prada-2", "film-the-greatest-showman", "film-the-voice-of-hind-rajab", "film-where-is-anne-frank", "film-wonka", "giochi-among-us", "giochi-animal-crossing-new-horizons", "giochi-assassin-s-creed-brotherhood", "giochi-assassin-s-creed-ii", "giochi-assassin-s-creed-iii", "giochi-assassin-s-creed-iv-black-flag", "giochi-assassin-s-creed-mirage", "giochi-assassin-s-creed-origins", "giochi-assassin-s-creed-revelations", "giochi-assassin-s-creed-shadows", "giochi-assassin-s-creed-syndicate", "giochi-assassin-s-creed-unity", "giochi-bloodborne", "giochi-brawlhalla", "giochi-dragon-age-inquisition", "giochi-dreamworks-all-star-kart-racing", "giochi-grand-theft-auto-v", "giochi-heavy-rain", "giochi-just-dance-2021", "giochi-king-s-quest", "giochi-kingdom-hearts-hd-1-5-2-5-remix", "giochi-kingdom-hearts-iii", "giochi-mario-kart-8-deluxe", "giochi-mario-rabbids-sparks-of-hope", "giochi-marvel-s-spider-man-2", "giochi-palia", "giochi-rayman-legends", "giochi-ring-fit-adventure", "giochi-south-park-il-bastone-della-verita", "giochi-splatoon-3", "giochi-spyro-reignited-trilogy", "giochi-super-mario-odyssey", "giochi-super-smash-bros-ultimate", "giochi-tetris-99", "giochi-the-last-of-us-remastered", "giochi-the-legend-of-zelda-breath-of-the-wild", "giochi-tomb-raider-definitive-edition", "giochi-tomodachi-life-una-vita-da-sogno", "giochi-two-point-campus", "giochi-unpacking", "giochi-watch-dogs", "giochi-wipeout-omega-collection", "giochi-yakuza-3", "libri-ai-confini-del-fiume-stige", "libri-alice-nel-paese-delle-meraviglie-e-attraverso-lo-specchio", "libri-appuntamento-in-terrazzo", "libri-brotherhood-assassin-s-creed-2", "libri-bugiarde-si-diventa", "libri-canto-di-natale", "libri-chiamami-col-tuo-nome", "libri-cosa-si-prova", "libri-david-copperfield", "libri-due-cuori-in-affitto", "libri-frankenstein-ovvero-il-moderno-prometeo", "libri-gente-di-dublino", "libri-giulio-cesare", "libri-harry-potter-and-the-philosophers-stone", "libri-harry-potter-e-i-doni-della-morte", "libri-harry-potter-e-il-calice-di-fuoco", "libri-harry-potter-e-il-prigioniero-di-azkaban", "libri-harry-potter-e-il-principe-mezzosangue", "libri-harry-potter-e-l-ordine-della-fenice", "libri-harry-potter-e-la-camera-dei-segreti", "libri-harry-potter-e-la-pietra-filosofale", "libri-heartstopper-4", "libri-heartstopper-5", "libri-heartstopper-volume-3", "libri-hunger-games", "libri-i-dolori-del-giovane-werther", "libri-i-was-born-for-this", "libri-il-canto-della-rivolta", "libri-il-castello-di-otranto", "libri-il-cavaliere-inesistente", "libri-il-giardino-segreto", "libri-il-giro-del-mondo-in-80-giorni", "libri-il-lavoro-dell-attore-sul-personaggio", "libri-il-libro-che-la-tua-chiesa-non-ti-farebbe-mai-leggere", "libri-il-mio-regalo-inaspettato", "libri-il-piccolo-principe", "libri-il-principe-e-la-sarta", "libri-il-ritratto-di-dorian-gray", "libri-jeremy-e-la-farfalla-che-volava-in-inverno", "libri-l-arciere-di-azincourt", "libri-l-interpretazione-dei-sogni", "libri-la-caccia-alle-streghe-in-europa", "libri-la-casa-sul-mare-celeste", "libri-la-coscienza-di-zeno", "libri-la-fabbrica-di-cioccolato", "libri-la-lettera-perduta", "libri-la-mia-ciclotimia-ha-la-coda-rossa", "libri-la-morte-dei-re", "libri-la-ragazza-di-fuoco", "libri-la-signora-delle-camelie", "libri-la-societa-segreta-degli-eretici", "libri-la-verita-e-che-non-ti-odio-abbastanza", "libri-le-avventure-di-norvy", "libri-matrimonio-di-convenienza", "libri-milena-insegnami-la-felicita", "libri-miss-bee-e-il-cadavere-in-biblioteca", "libri-miss-bee-e-il-principe-d-inverno", "libri-nick-e-charlie", "libri-non-e-un-paese-per-single", "libri-orgoglio-e-pregiudizio", "libri-paperdante", "libri-prima-regola-non-innamorarsi", "libri-ragione-e-sentimento", "libri-romeo-e-giulietta", "libri-sei-personaggi-in-cerca-d-autore-enrico-iv", "libri-solitaire-senza-nuvole", "libri-storia-di-una-gabbianella-e-del-gatto-che-le-insegno-a-volar", "libri-storia-segreta-della-santa-inquisizione", "libri-stronze-si-nasce", "libri-the-borgia-ring", "libri-the-danish-girl", "libri-the-hunchback-of-notre-dame", "libri-ti-aspetto-a-central-park", "libri-una-cenerentola-a-manhattan", "libri-uno-nessuno-e-centomila", "libri-wicked"]);
 const slug=(c,t)=>c+"-"+String(t).normalize("NFKD").replace(/[^\x00-\x7f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
 const cover=(c,t)=>{const k=slug(c,t);return COVERS.has(k)?"covers/"+k+".jpg":""};
 const CITAZIONI=[
@@ -602,7 +602,7 @@ const QUIZ=[
     {q:"Cosa ti fa dire \"ancora 5 minuti\"?",r:[["Ancora un capitolo","L"],["Ancora una partita","G"],["Ancora un episodio","C"],["Ancora una prova della scena","A"]]}],
    esiti:{
     L:{t:"Il Topo di Biblioteca",d:"Per te una storia vale più di mille notifiche. Dai un'occhiata ai libri che ho letto: magari trovi il prossimo!",h:"#libri",b:"Vedi i miei libri"},
-    G:{t:"Il Gamer Leggendario",d:"Controller in mano e via! Aggiungimi su PlayStation, Switch o Steam e giochiamo insieme.",h:"#giochiamo",b:"Giochiamo insieme"},
+    G:{t:"Il Gamer Leggendario",d:"Controller in mano e via! Aggiungimi su PlayStation, Switch o Steam e giochiamo insieme.",h:"#giochiamo",b:"I miei codici amico"},
     C:{t:"Il Cinefilo da Divano",d:"Popcorn pronti e luci spente. Guarda i film che ho visto e quelli che voglio vedere.",h:"#film",b:"Vedi i miei film"},
     A:{t:"L'Artista da Palcoscenico",d:"Hai il teatro nel sangue, proprio come me! Seguimi su TikTok per vedermi recitare.",h:"tiktok",b:"Seguimi su TikTok"}}},
   {id:"feliciaverso",n:"Quale protagonista del Feliciaverso sei?",d:"12 domande per scoprire chi saresti in un romanzo di Felicia Kingsley.",tipo:"profilo",
@@ -714,17 +714,20 @@ showQuote();$("qNext").addEventListener("click",()=>{qi=(qi+1+Math.floor(Math.ra
 
 /* ---- quiz ---- */
 let QS=null;
-let MODE="quiz";
-function quizHome(){QS=null;const podi=MODE==="podi";
-  $("qTitle").textContent=podi?"Il tuo podio":"Quiz";
-  $("qSub").textContent=podi?"Scegli una categoria, metti in ordine i tuoi 3 preferiti e condividi il podio nelle storie!":"Scegli un quiz e mettiti alla prova. Alla fine puoi condividere il risultato!";
-  $("quizArea").innerHTML=`<div class="qlist">${QUIZ.map((z,i)=>(z.tipo==="podio")!==podi?"":`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n.replace("Il tuo podio: ",""))}</h3><p>${esc(z.d)}</p></button>`).join("")}</div>`}
+let MODE="quiz";const BACK=`<button class="qback" type="button" data-back>← Tutti i giochi</button>`;
+function quizHome(){QS=null;
+  $("qTitle").textContent="Giochi";
+  $("qSub").textContent="Quiz e podi da fare in un minuto. Alla fine condividi il risultato nelle storie e taggami!";
+  const card=(z,i)=>`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n.replace("Il tuo podio: ",""))}</h3><p>${esc(z.d)}</p></button>`;
+  const grp=pod=>QUIZ.map((z,i)=>(z.tipo==="podio")===pod?card(z,i):"").join("");
+  $("quizArea").innerHTML=`<h2 id="g-quiz" style="margin:0 0 16px">Quiz</h2><div class="qlist">${grp(false)}</div><h2 id="g-podi" style="margin:40px 0 8px">Il tuo podio</h2><p class="sub" style="margin:0 0 16px">Metti in ordine i tuoi 3 preferiti e condividi il podio.</p><div class="qlist">${grp(true)}</div>`;
+  if(MODE==="podi")setTimeout(()=>$("g-podi").scrollIntoView({block:"start"}),0)}
 function newQS(zi){const z=QUIZ[zi];let dom=z.dom;if(z.pesca){dom=[...dom].sort(()=>Math.random()-.5).slice(0,z.pesca)}return {z:zi,i:0,ans:[],punti:0,dom,sel:[]}}
 function podioDraw(){
   const z=QUIZ[QS.z],sel=QS.sel,done=sel.length===3;
   const items=z.items.map((t,k)=>{const p=sel.indexOf(k)+1,c=cover(z.cat,t);return `<button class="pitem${p?" on"+p:""}" type="button" data-pi="${k}" aria-pressed="${p?"true":"false"}">${p?`<b>${p}</b>`:""}${c?`<img src="${c}" alt="" loading="lazy">`:`<span class="ph" aria-hidden="true">${z.cat==="libri"?"📖":"🎮"}</span>`}${esc(t)}</button>`}).join("");
   const pod=done?`<div class="podium">${[1,0,2].map(i=>`<div class="pod p${i+1}"><div class="t">${esc(z.items[sel[i]])}</div><div class="col">${i+1}</div></div>`).join("")}</div>`:"";
-  $("quizArea").innerHTML=`<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p>${done?`<h3>Ecco il tuo podio!</h3>${pod}<div class="btns"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il podio</button><button class="btn" type="button" id="qAgain">Rifai il podio</button><button class="btn" type="button" id="qOther">Altri podi</button></div><div id="storyBox"></div>`:`<h3>Tocca i tuoi 3 preferiti, in ordine</h3><p style="margin:0 0 6px">${sel.length?`Scelti ${sel.length} su 3. Tocca di nuovo un titolo per toglierlo.`:"Il primo che tocchi va sul gradino più alto."}</p><div class="pgrid">${items}</div>`}</div>`;
+  $("quizArea").innerHTML=`${BACK}<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p>${done?`<h3>Ecco il tuo podio!</h3>${pod}<div class="btns"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il podio</button><button class="btn" type="button" id="qAgain">Rifai il podio</button><button class="btn" type="button" id="qOther">Altri giochi</button></div><div id="storyBox"></div>`:`<h3>Tocca i tuoi 3 preferiti, in ordine</h3><p style="margin:0 0 6px">${sel.length?`Scelti ${sel.length} su 3. Tocca di nuovo un titolo per toglierlo.`:"Il primo che tocchi va sul gradino più alto."}</p><div class="pgrid">${items}</div>`}</div>`;
   if(done){QS.share=`Il mio podio "${z.n.replace("Il tuo podio: ","")}": 1. ${z.items[sel[0]]}, 2. ${z.items[sel[1]]}, 3. ${z.items[sel[2]]}. E il tuo?`;QS.url=null;const qs=QS;podioImage(z,sel).then(u=>{qs.url=u}).catch(()=>{})}
 }
 async function podioImage(z,sel){
@@ -751,7 +754,7 @@ function quizDraw(){
   if(QS.i>=n)return quizEnd();
   const d=QS.dom[QS.i];
   const opts=z.tipo==="profilo"?d.r.map((r,k)=>`<button class="qopt" type="button" data-qa="${k}">${esc(r[0])}</button>`):d.r.map((r,k)=>[k,r]).sort(()=>Math.random()-.5).map(([k,r])=>`<button class="qopt" type="button" data-qa="${k}">${esc(r)}</button>`);
-  $("quizArea").innerHTML=`<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)} · domanda ${QS.i+1} di ${n}</p><div class="qbar"><i style="width:${QS.i/n*100}%"></i></div><h3>${esc(d.q)}</h3><div class="qopts">${opts.join("")}</div><p class="qfeed" id="qfeed"></p></div>`;
+  $("quizArea").innerHTML=`${BACK}<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)} · domanda ${QS.i+1} di ${n}</p><div class="qbar"><i style="width:${QS.i/n*100}%"></i></div><h3>${esc(d.q)}</h3><div class="qopts">${opts.join("")}</div><p class="qfeed" id="qfeed"></p></div>`;
 }
 function quizEnd(){
   const z=QUIZ[QS.z];let titolo,testo,azione="";
@@ -766,11 +769,12 @@ function quizEnd(){
     titolo=`${p} su ${n}. ${e[1]}`;testo=e[2];
     QS.share=`Ho fatto ${p} su ${n} al quiz "${z.n}"! Riesci a fare meglio?`;QS.img=[`${p} su ${n}`,e[1]];
   }
-  $("quizArea").innerHTML=`<div class="qbox qres"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p><p class="big">${esc(titolo)}</p><p>${esc(testo)}</p><div class="btns" style="margin-top:18px"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il risultato</button><button class="btn" type="button" id="qAgain">Rifai il quiz</button><button class="btn" type="button" id="qOther">Altri quiz</button>${azione}</div><div id="storyBox"></div></div>`;
+  $("quizArea").innerHTML=`${BACK}<div class="qbox qres"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p><p class="big">${esc(titolo)}</p><p>${esc(testo)}</p><div class="btns" style="margin-top:18px"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il risultato</button><button class="btn" type="button" id="qAgain">Rifai il quiz</button><button class="btn" type="button" id="qOther">Altri giochi</button>${azione}</div><div id="storyBox"></div></div>`;
   QS.url=null;const zq=QS.z,iq=QS.img,qs=QS;storyImage(zq,iq).then(u=>{qs.url=u}).catch(()=>{});
 }
 $("quizArea").addEventListener("click",async e=>{
   const pk=e.target.closest("[data-qz]");if(pk){QS=newQS(+pk.dataset.qz);quizDraw();return}
+  if(e.target.closest("[data-back]")){quizHome();window.scrollTo(0,0);return}
   const pi=e.target.closest("[data-pi]");if(pi){const k=+pi.dataset.pi,j=QS.sel.indexOf(k);if(j>=0)QS.sel.splice(j,1);else if(QS.sel.length<3)QS.sel.push(k);podioDraw();if(QS.sel.length===3)$("quizArea").scrollIntoView({behavior:"smooth",block:"start"});return}
   const a=e.target.closest("[data-qa]");
   if(a&&!a.disabled){const z=QUIZ[QS.z],d=QS.dom[QS.i],k=+a.dataset.qa;
