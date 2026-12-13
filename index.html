@@ -849,7 +849,7 @@ function quizEnd(){
     const cnt={};QS.ans.forEach(k=>cnt[k]=(cnt[k]||0)+1);
     const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],e=z.esiti[best];
     titolo=e.t;testo=e.d;
-    azione=!e.h?`<a class="btn main" href="#libri">Vedi i miei libri</a>`:e.h==="tiktok"?`<a class="btn main" href="${esc(DATI.tiktok)}" target="_blank" rel="noopener">${esc(e.b)}</a>`:`<a class="btn main" href="${e.h}">${esc(e.b)}</a>`;
+    azione=!e.h?"":e.h==="tiktok"?`<a class="btn main" href="${esc(DATI.tiktok)}" target="_blank" rel="noopener">${esc(e.b)}</a>`:`<a class="btn main" href="${e.h}">${esc(e.b)}</a>`;
     QS.share=`Ho fatto il quiz di Michael "${z.n}" e sono: ${titolo}! Provalo anche tu:`;QS.img=["Sono…",titolo];
   }else{
     const p=QS.punti,n=QS.dom.length,e=[...z.esiti].reverse().find(x=>p>=x[0]);
