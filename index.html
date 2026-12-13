@@ -795,8 +795,9 @@ function podioDraw(){
   const items=z.items.map((t,k)=>{const p=sel.indexOf(k)+1,c=cover(z.cat,t);return `<button class="pitem${p?" on"+p:""}" type="button" data-pi="${k}" aria-pressed="${p?"true":"false"}">${p?`<b>${p}</b>`:""}${c?`<img src="${c}" alt="" loading="lazy">`:`<span class="ph" aria-hidden="true">${z.cat==="libri"?"📖":"🎮"}</span>`}${esc(t)}</button>`}).join("");
   const pod=done?`<div class="podium">${[1,0,2].map(i=>`<div class="pod p${i+1}">${cover(z.cat,z.items[sel[i]])?`<img class="pc" src="${cover(z.cat,z.items[sel[i]])}" alt="">`:""}<div class="t">${esc(z.items[sel[i]])}</div><div class="col">${i+1}</div></div>`).join("")}</div>`:"";
   $("quizArea").innerHTML=`${BACK}<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p>${done?`<h3>Ecco il tuo podio!</h3>${pod}<div class="btns"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il podio</button><button class="btn" type="button" id="qAgain">Rifai il podio</button><button class="btn" type="button" id="qOther">Altri giochi</button></div><div id="storyBox"></div>`:`<h3>Tocca i tuoi 3 preferiti, in ordine</h3><p style="margin:0 0 6px">${sel.length?`Scelti ${sel.length} su 3. Tocca di nuovo un titolo per toglierlo.`:"Il primo che tocchi va sul gradino più alto."}</p><div class="pgrid">${items}</div>`}</div>`;
-  if(done){QS.share=`Il mio podio "${z.n.replace("Il tuo podio: ","")}": 1. ${z.items[sel[0]]}, 2. ${z.items[sel[1]]}, 3. ${z.items[sel[2]]}. E il tuo?`;QS.url=null;const qs=QS;podioImage(z,sel).then(u=>{qs.url=u}).catch(()=>{})}
+  if(done){QS.file=null;QS.share=`Il mio podio "${z.n.replace("Il tuo podio: ","")}": 1. ${z.items[sel[0]]}, 2. ${z.items[sel[1]]}, 3. ${z.items[sel[2]]}. E il tuo?`;QS.url=null;const qs=QS;podioImage(z,sel).then(u=>{qs.url=u;qs.file=toFile(u)}).catch(()=>{})}
 }
+const toFile=u=>{try{const b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);return new File([a],"risultato-michael.jpg",{type:"image/jpeg"})}catch(e){return null}};
 const TEMI={
   def:{bg:["#fbeef3","#f7dbe7"],sym:"✦💖📚🎮🎭",acc:"#c94b84",btxt:"#fff",ink:"#3b1f3a",line:"#3b1f3a",hi:"#c94b84"},
   nerd:{bg:["#1e1538","#3a2466"],sym:"🎮👾🕹️⭐📚",acc:"#ff5fa2",btxt:"#fff",ink:"#fff",line:"#120c24",hi:"#7b2cbf"},
@@ -832,7 +833,7 @@ async function podioImage(z,sel){const T=temaImg(z.id);
     txt(t,k.cx,top-34-(n-1)*53,46,false,T.ink,300)}
   box(190,1610,700,130,65,T.acc);txt("@mrmontagner.tv",W/2,1698,62,true,T.btxt,660);
   txt("Fai anche tu il tuo podio!",W/2,1820,42,false,T.ink,900);
-  return c.toDataURL("image/png");
+  return c.toDataURL("image/jpeg",.9);
 }
 function quizDraw(){
   if(QUIZ[QS.z].tipo==="podio")return podioDraw();
@@ -856,7 +857,7 @@ function quizEnd(){
     QS.share=`Ho fatto ${p} su ${n} al quiz "${z.n}"! Riesci a fare meglio?`;QS.img=[`${p} su ${n}`,e[1]];
   }
   $("quizArea").innerHTML=`${BACK}<div class="qbox qres"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p><p class="big">${esc(titolo)}</p><p>${esc(testo)}</p><div class="btns" style="margin-top:18px"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il risultato</button><button class="btn" type="button" id="qAgain">Rifai il quiz</button><button class="btn" type="button" id="qOther">Altri giochi</button>${azione}</div><div id="storyBox"></div></div>`;
-  QS.url=null;const zq=QS.z,iq=QS.img,qs=QS;storyImage(zq,iq).then(u=>{qs.url=u}).catch(()=>{});
+  QS.url=null;QS.file=null;const zq=QS.z,iq=QS.img,qs=QS;storyImage(zq,iq).then(u=>{qs.url=u;qs.file=toFile(u)}).catch(()=>{});
 }
 $("quizArea").addEventListener("click",async e=>{
   const pk=e.target.closest("[data-qz]");if(pk){QS=newQS(+pk.dataset.qz);quizDraw();return}
@@ -874,7 +875,7 @@ $("quizArea").addEventListener("click",async e=>{
   if(e.target.closest("#qStory")){
     const showPrev=()=>{if(!QS.url)return;$("storyBox").innerHTML=`<div class="storyprev"><img src="${QS.url}" alt="Immagine del risultato per le storie"><p style="margin:0"><b>Come fare:</b> tieni premuto sull'immagine (dal PC: tasto destro) e salvala, poi caricala nelle storie di Instagram e tagga <b>@mrmontagner.tv</b>.</p><button class="btn" type="button" id="qTag">Copia il tag @mrmontagner.tv</button></div>`;$("storyBox").scrollIntoView({behavior:"smooth",block:"nearest"})};
     if(!QS.url){try{QS.url=QUIZ[QS.z].tipo==="podio"?await podioImage(QUIZ[QS.z],QS.sel):await storyImage(QS.z,QS.img)}catch(err){toast("Non riesco a creare l'immagine");return}}
-    let file=null;try{const b=atob(QS.url.split(",")[1]),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);file=new File([u],"risultato-quiz-michael.png",{type:"image/png"})}catch(err){}
+    const file=QS.file||(QS.file=toFile(QS.url));
     try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});copy("@mrmontagner.tv","Ricordati di taggare @mrmontagner.tv");return}}catch(err){if(err&&err.name==="AbortError")return}
     showPrev();return}
   if(e.target.closest("#qTag")){copy("@mrmontagner.tv","Tag copiato")}
@@ -896,7 +897,7 @@ async function storyImage(zi,img){const T=temaImg(QUIZ[zi].id);
   card(190,1530,700,140,70,T.acc);
   wrap("@mrmontagner.tv",1625,64,"900",660,T.btxt);
   wrap("TikTok @mr.montagner",1780,42,"700",900,T.ink);
-  return c.toDataURL("image/png");
+  return c.toDataURL("image/jpeg",.9);
 }
 
 /* ---- pagine ---- */
