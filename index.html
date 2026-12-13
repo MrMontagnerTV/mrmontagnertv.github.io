@@ -401,16 +401,16 @@ const DATI = {
   /* Importati il 12/12/2026: film da Letterboxd, libri da Fable (letti, in lettura con ora:true, da leggere), giochi da Nintendo Switch (attività di gioco, screenshot 13/12) e Steam (solo attività recente). Liste: fatto true = visto/letto/giocato, false = da fare. voto da 1 a 5, 0 se non c'è */
   liste: {
     film: [
-      {t:"Nuremberg",a:2025,fatto:true,voto:4.5},
-      {t:"No Place to Be Single",a:2026,fatto:true,voto:2},
-      {t:"The Devil Wears Prada 2",a:2026,fatto:true,voto:3.5},
-      {t:"Project Hail Mary",a:2026,fatto:true,voto:4.5},
-      {t:"The Voice of Hind Rajab",a:2025,fatto:true,voto:5},
-      {t:"Inside Out 2",a:2024,fatto:true,voto:4.5},
-      {t:"Diana: The Musical",a:2021,fatto:true,voto:4},
-      {t:"Where Is Anne Frank",a:2021,fatto:true,voto:5},
-      {t:"Mary Shelley",a:2017,fatto:true,voto:5},
-      {t:"Ponyo",a:2008,fatto:true,voto:4.5},
+      {t:"Nuremberg",d:"2026-08-21",a:2025,fatto:true,voto:4.5},
+      {t:"No Place to Be Single",d:"2026-06-11",a:2026,fatto:true,voto:2},
+      {t:"The Devil Wears Prada 2",d:"2026-08-19",a:2026,fatto:true,voto:3.5},
+      {t:"Project Hail Mary",d:"2026-03-21",a:2026,fatto:true,voto:4.5},
+      {t:"The Voice of Hind Rajab",d:"2025-10-22",a:2025,fatto:true,voto:5},
+      {t:"Inside Out 2",d:"2024-06-20",a:2024,fatto:true,voto:4.5},
+      {t:"Diana: The Musical",d:"2024-01-04",a:2021,fatto:true,voto:4},
+      {t:"Where Is Anne Frank",d:"2024-01-14",a:2021,fatto:true,voto:5},
+      {t:"Mary Shelley",d:"2025-10-08",a:2017,fatto:true,voto:5},
+      {t:"Ponyo",d:"2025-07-20",a:2008,fatto:true,voto:4.5},
       {t:"The Greatest Showman",a:2017,fatto:false,voto:0},
       {t:"Barbie",a:2023,fatto:false,voto:0},
       {t:"Wonka",a:2023,fatto:false,voto:0}
@@ -702,7 +702,7 @@ function drawList(){
   const og=k.ora?all.filter(i=>i.ora):[],pa=k.ora?all.filter(i=>i.pausa):[];
   $("ongoing").innerHTML=og.length||pa.length?`<div class="ogrow">${og.length?`<div><h3 class="oghead">${k.ora}</h3><ul class="list ogl">${og.map(card).join("")}</ul></div>`:""}${pa.length?`<div><h3 class="oghead">In pausa</h3><ul class="list ogl">${pa.map(card).join("")}</ul></div>`:""}</div>`:"";
   const rows=all.filter(i=>!i.ora&&!i.pausa&&(filt==="tutti"||(filt==="si")===!!i.fatto)&&(!q||String(i.t).toLowerCase().includes(q)));
-  $("list").innerHTML=rows.length?rows.map(i=>{const ck=`<span class="chk" aria-label="${i.fatto?k.si:k.no}">${i.fatto?'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span>`,cv=cover(cur,i.t);return `<li class="item${i.fatto?" done":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy">${ck}</span>`:ck}<span><span class="t">${esc(i.t)}</span><span class="m">${i.ora?`<b style="color:var(--pink)">${cur==="giochi"?"Ci sto giocando ora":"In lettura ora"}</b> · `:""}${esc(i.a??"")}</span></span>${i.voto?`<span class="v" aria-label="voto ${i.voto} su 5">${stelle(i.voto)}</span>`:""}</li>`}).join(""):'<li class="empty">Nessun titolo trovato.</li>';
+  $("list").innerHTML=rows.length?rows.map(i=>{const ck=`<span class="chk" aria-label="${i.fatto?k.si:k.no}">${i.fatto?'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span>`,cv=cover(cur,i.t);return `<li class="item${i.fatto?" done":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy">${ck}</span>`:ck}<span><span class="t">${esc(i.t)}</span><span class="m">${i.ora?`<b style="color:var(--pink)">${cur==="giochi"?"Ci sto giocando ora":"In lettura ora"}</b> · `:""}${esc(i.a??"")}${i.d?` · visto il ${new Date(i.d+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}`:""}</span></span>${i.voto?`<span class="v" aria-label="voto ${i.voto} su 5">${stelle(i.voto)}</span>`:""}</li>`}).join(""):'<li class="empty">Nessun titolo trovato.</li>';
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){location.hash=b.dataset.t}});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;drawList()}});
