@@ -197,6 +197,15 @@ a.v{padding:10px 4px}
 .wkrow{display:flex;gap:5px;justify-content:center}
 .wkey{flex:1;min-width:0;max-width:46px;height:52px;border:2px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:700 16px "Jost",sans-serif;cursor:pointer;padding:0}
 .wkey.wwide{max-width:72px;flex:1.6;font-size:12px}
+.dglist{display:grid;gap:14px;margin:0 0 34px}.dglist .wdcard{margin:0}
+.wdico{flex:none;width:54px;height:54px;display:grid;place-items:center;font-size:34px;border-radius:14px;background:var(--soft);border:2px solid var(--line)}
+.dgemo{font-size:clamp(56px,16vw,84px);text-align:center;margin:8px 0 18px;letter-spacing:.08em}
+.dgemo-list p{margin:0 0 10px;font-size:18px}.dgemo-s{font-size:26px;margin-right:6px}
+.dghints{max-width:560px;margin:0 auto;padding:0;list-style:none;display:grid;gap:10px}
+.dghints li{border:2px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card)}.dghints li.new{box-shadow:4px 4px 0 var(--gold)}
+.dgno{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.dgform{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin:16px auto 0}.dgform input{flex:1 1 200px;font:inherit;font-size:17px;padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.dgcv{display:block;width:min(220px,60vw);height:auto;aspect-ratio:2/3;margin:0 auto 18px;border:2px solid var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--lilac);background:var(--soft)}
 </style>
 </head>
 <body>
@@ -970,7 +979,7 @@ function wdSave(){try{localStorage.setItem("parola-"+oggiRoma(),JSON.stringify({
 function wdEval(g,w){const r=Array(5).fill("n"),left={};
   for(let i=0;i<5;i++){if(g[i]===w[i])r[i]="v";else left[w[i]]=(left[w[i]]||0)+1}
   for(let i=0;i<5;i++){if(r[i]!=="v"&&left[g[i]]){r[i]="g";left[g[i]]--}}return r}
-function wdStart(){const p=wdParola();WD.on=true;WD.p=p;WD.g=wdLoad().g;WD.cur="";WD.url=null;WD.file=null;wdDraw()}
+function wdStart(){DG.on=null;const p=wdParola();WD.on=true;WD.p=p;WD.g=wdLoad().g;WD.cur="";WD.url=null;WD.file=null;wdDraw()}
 function wdFine(){return WD.g.includes(WD.p.w)||WD.g.length>=WD.max}
 function wdDraw(){const p=WD.p,fine=wdFine(),vinto=WD.g.includes(p.w);
   $("qTitle").textContent="Parola del giorno";
@@ -1022,14 +1031,101 @@ $("quizArea").addEventListener("click",async e=>{
     try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});copy("@mrmontagner.tv","Ricordati di taggare @mrmontagner.tv");return}}catch(err){if(err&&err.name==="AbortError")return}
     $("wBox").innerHTML=`<div class="storyprev"><img src="${WD.url}" alt="Immagine del risultato per le storie"><p style="margin:0"><b>Come fare:</b> tieni premuto sull'immagine (dal PC: tasto destro) e salvala, poi caricala nelle storie di Instagram e tagga @mrmontagner.tv.</p></div>`}
 });
+/* ===== Giochi del giorno: emoji, personaggio, copertina ===== */
+const DG_DATA={"emo": [{"t": "Wicked", "e": "🧙‍♀️💚🧹"}, {"t": "Harry Potter", "e": "⚡👓🧙‍♂️"}, {"t": "Frozen", "e": "❄️👸⛄"}, {"t": "Il re leone", "e": "🦁👑🌅"}, {"t": "Shrek", "e": "🟢👹🏰"}, {"t": "Mamma Mia!", "e": "🇬🇷💃🎶"}, {"t": "Il fantasma dell'Opera", "e": "👻🎭🎹"}, {"t": "Cats", "e": "🐱🌙🎶"}, {"t": "Super Mario", "e": "🍄👨‍🔧⭐"}, {"t": "The Legend of Zelda", "e": "🗡️🛡️🧝"}, {"t": "Pokémon", "e": "⚡🐭🔴"}, {"t": "Minecraft", "e": "⛏️🧱🐷"}, {"t": "Animal Crossing", "e": "🏝️🦝🍑"}, {"t": "Assassin's Creed", "e": "🗡️🦅🏛️"}, {"t": "Ace Attorney", "e": "👨‍⚖️👉❗"}, {"t": "Professor Layton", "e": "🎩🧩☕"}, {"t": "Il Piccolo Principe", "e": "👦🌹🪐"}, {"t": "Canto di Natale", "e": "👻🎄💰"}, {"t": "Titanic", "e": "🚢🧊💔"}, {"t": "La La Land", "e": "🎹🌃💃"}, {"t": "Barbie", "e": "👱‍♀️💖🏖️"}, {"t": "Inside Out", "e": "🧠😊😢"}, {"t": "Aladdin", "e": "🧞🪔🐒"}, {"t": "La Bella e la Bestia", "e": "🌹🐻📚"}, {"t": "Grease", "e": "🚗🕶️💇"}, {"t": "Matilda", "e": "📚🧠🎂"}, {"t": "Les Misérables", "e": "🍞⛓️🇫🇷"}, {"t": "Il Signore degli Anelli", "e": "💍🌋🧙"}, {"t": "Star Wars", "e": "⚔️🌌👨‍👦"}, {"t": "Spider-Man", "e": "🕷️🕸️🏙️"}, {"t": "Toy Story", "e": "🤠🚀🧸"}, {"t": "Mean Girls", "e": "👑💅🩷"}, {"t": "The Greatest Showman", "e": "🎪🐘🎩"}, {"t": "Hairspray", "e": "💇‍♀️🎤📺"}, {"t": "Into the Woods", "e": "🌲🐺👠"}, {"t": "Romeo e Giulietta", "e": "💑☠️🌹"}, {"t": "Pinocchio", "e": "🤥🪵🐋"}, {"t": "Alice nel paese delle meraviglie", "e": "🐇🫖🃏"}, {"t": "Il mago di Oz", "e": "👠🌪️🦁"}, {"t": "Sonic", "e": "🦔💨💍"}, {"t": "Tetris", "e": "🧱⬇️🎵"}, {"t": "Pac-Man", "e": "🟡👻🍒"}, {"t": "Biancaneve", "e": "🍎👸⛏️"}, {"t": "Cenerentola", "e": "👠🎃🕛"}, {"t": "Jurassic Park", "e": "🦖🏝️🧬"}, {"t": "Ritorno al futuro", "e": "🚗⚡⏰"}, {"t": "Il diavolo veste Prada", "e": "👠👗☕"}, {"t": "Mamma ho perso l'aereo", "e": "🏠👦🎄"}, {"t": "Hamilton", "e": "🎩🇺🇸✍️"}, {"t": "Kirby", "e": "🩷⭐😋"}, {"t": "Mario Kart", "e": "🏎️🍌🐢"}, {"t": "Rocky Horror", "e": "💋👠🧪"}, {"t": "Moulin Rouge!", "e": "💃🔴🍾"}, {"t": "Il Grinch", "e": "💚🎄🎁"}, {"t": "Up", "e": "🎈🏠👴"}], "pers": [{"n": "Sonic", "a": ["sonic", "sonic the hedgehog"], "i": ["Vengo da un videogioco.", "Il mio migliore amico ha due code.", "Raccolgo anelli d'oro.", "Sono blu.", "Sono il porcospino più veloce del mondo."]}, {"n": "Link", "a": ["link"], "i": ["Vengo da un videogioco.", "Mi sveglio spesso dopo un lunghissimo sonno.", "Parlo pochissimo.", "Uso la Spada Suprema.", "Tutti pensano che io mi chiami Zelda."]}, {"n": "Donna Sheridan", "a": ["donna", "donna sheridan"], "i": ["Vengo da un musical.", "Ho un albergo su un'isola greca.", "Da giovane cantavo in un gruppo.", "Mia figlia ha invitato tre possibili padri.", "Sono la mamma di Sophie in Mamma Mia!."]}, {"n": "Gandalf", "a": ["gandalf", "gandalf il grigio", "gandalf il bianco"], "i": ["Vengo da un libro.", "Ho un cappello a punta.", "Sono stato grigio, poi bianco.", "Fuoco d'artificio è la mia specialità.", "«Tu non puoi passare!»"]}, {"n": "Steve", "a": ["steve"], "i": ["Vengo da un videogioco.", "Ho la testa quadrata.", "Scavo e costruisco tutto il giorno.", "Ho paura dei Creeper.", "Sono il protagonista di Minecraft."]}, {"n": "Hermione Granger", "a": ["hermione", "hermione granger"], "i": ["Vengo da una saga di libri.", "I miei genitori sono dentisti.", "Ho usato una Giratempo per seguire più lezioni.", "Ho fondato il C.R.E.P.A. per gli elfi domestici.", "Sono la strega più brillante della mia età."]}, {"n": "Mario", "a": ["mario", "super mario"], "i": ["Vengo da un videogioco.", "Ho un fratello più alto di me.", "Sono diventato famoso saltando sui barili di un gorilla.", "Mangio funghi per diventare più grande.", "Sono un idraulico con il cappello rosso."]}, {"n": "Maya Fey", "a": ["maya", "maya fey"], "i": ["Vengo da un videogioco.", "Adoro i burger.", "Mia sorella Mia era avvocata.", "Sono una medium in allenamento.", "Sono l'assistente di Phoenix Wright."]}, {"n": "Phoenix Wright", "a": ["phoenix", "phoenix wright", "wright"], "i": ["Vengo da un videogioco.", "Lavoro in un tribunale.", "Ho i capelli a punta.", "La mia migliore amica è una medium di nome Maya.", "La mia frase più famosa è «Obiezione!»."]}, {"n": "Ezio Auditore", "a": ["ezio", "ezio auditore", "ezio auditore da firenze"], "i": ["Vengo da un videogioco.", "Sono nato a Firenze nel 1459.", "Il mio amico Leonardo mi costruisce le armi.", "Mi tuffo nel fieno dall'alto delle torri.", "«Requiescat in pace.»"]}, {"n": "Luigi", "a": ["luigi"], "i": ["Vengo da un videogioco.", "Ho paura dei fantasmi, ma ho una villa da ripulire.", "Salto più in alto di mio fratello.", "Vesto di verde.", "Sono il fratello di Mario."]}, {"n": "Elsa", "a": ["elsa"], "i": ["Vengo da un film Disney.", "Sono la sorella maggiore.", "Ho costruito un palazzo in una notte.", "Ho imparato a lasciarmi andare.", "Sono la regina delle nevi di Arendelle."]}, {"n": "Luke Triton", "a": ["luke", "luke triton"], "i": ["Vengo da un videogioco.", "So parlare con gli animali.", "Porto sempre un cappello blu.", "Dico di essere l'apprendista numero 1.", "Aiuto il Professor Layton."]}, {"n": "Miles Edgeworth", "a": ["edgeworth", "miles edgeworth", "miles"], "i": ["Vengo da un videogioco.", "Ho paura dei terremoti.", "Indosso un jabot al collo.", "Sono un procuratore.", "Sono il rivale di Phoenix Wright."]}, {"n": "Tracy Turnblad", "a": ["tracy", "tracy turnblad"], "i": ["Vengo da un musical.", "Vivo a Baltimora negli anni '60.", "Ho una capigliatura enorme.", "Sogno di ballare al Corny Collins Show.", "Sono la protagonista di Hairspray."]}, {"n": "Pikachu", "a": ["pikachu"], "i": ["Vengo da un videogioco e da un cartone.", "Non mi piace stare nella Poké Ball.", "Ho le guance rosse.", "Dico solo il mio nome.", "Sono un topo elettrico giallo."]}, {"n": "Il Piccolo Principe", "a": ["piccolo principe", "il piccolo principe"], "i": ["Vengo da un libro.", "Ho incontrato un aviatore nel deserto.", "Ho addomesticato una volpe.", "Mi prendo cura di una rosa.", "Vivo sull'asteroide B 612."]}, {"n": "Simba", "a": ["simba"], "i": ["Vengo da un film e da un musical.", "Hakuna matata è la mia filosofia.", "Mio zio si chiama Scar.", "Ero il futuro re.", "Sono un leoncino."]}, {"n": "Severus Piton", "a": ["piton", "severus piton", "snape", "severus snape"], "i": ["Vengo da una saga di libri.", "Sono il Principe Mezzosangue.", "Il mio Patronus è una cerva.", "Insegno Pozioni a Hogwarts.", "«Sempre.»"]}, {"n": "Olaf", "a": ["olaf"], "i": ["Vengo da un film Disney.", "Sogno l'estate.", "Amo gli abbracci caldi.", "Il mio naso è una carota.", "Sono un pupazzo di neve."]}, {"n": "Ebenezer Scrooge", "a": ["scrooge", "ebenezer scrooge", "ebenezer"], "i": ["Vengo da un libro.", "Vivo a Londra.", "Il mio socio era Jacob Marley.", "Tre fantasmi mi visitano in una notte.", "Odio il Natale... all'inizio."]}, {"n": "Matilda", "a": ["matilda", "matilda wormwood"], "i": ["Vengo da un libro di Roald Dahl.", "Ho letto tutta la biblioteca da bambina.", "La mia preside si chiama Trinciabue.", "La signorina Dolcemiele è la mia maestra.", "Muovo le cose con la mente."]}, {"n": "Principessa Peach", "a": ["peach", "principessa peach", "princess peach"], "i": ["Vengo da un videogioco.", "Vivo in un castello.", "Galleggio nell'aria con la gonna.", "Bowser mi rapisce di continuo.", "Sono la principessa del Regno dei Funghi."]}, {"n": "Glinda", "a": ["glinda", "galinda", "glinda upland"], "i": ["Vengo da un musical.", "Sono la ragazza più popolare della scuola.", "All'inizio mi chiamavo con una lettera in più.", "Viaggio dentro una bolla.", "Sono la Strega Buona di Oz."]}, {"n": "Shrek", "a": ["shrek"], "i": ["Vengo da un film e da un musical.", "Vivo in una palude.", "Il mio migliore amico è un asino.", "Gli orchi sono come le cipolle.", "Sono un orco verde."]}, {"n": "Elphaba", "a": ["elphaba", "elphaba thropp"], "i": ["Vengo da un musical.", "A scuola nessuno mi capiva.", "Mia sorella si chiama Nessarose.", "Ho deciso di sfidare la gravità.", "La mia pelle è verde."]}, {"n": "Professor Layton", "a": ["layton", "hershel layton", "professor layton", "professore layton", "prof layton"], "i": ["Vengo da un videogioco.", "Insegno archeologia all'università.", "Non mi tolgo mai il cilindro.", "Il mio assistente si chiama Luke.", "Adoro risolvere enigmi bevendo tè."]}, {"n": "Alexander Hamilton", "a": ["hamilton", "alexander hamilton", "alexander"], "i": ["Vengo da un musical.", "Sono arrivato in America da un'isola dei Caraibi.", "Scrivo come se il tempo stesse finendo.", "Sono sulla banconota da 10 dollari.", "Sono morto in duello contro Aaron Burr."]}, {"n": "Kirby", "a": ["kirby"], "i": ["Vengo da un videogioco.", "Vivo a Dream Land.", "Posso volare gonfiandomi.", "Copio i poteri di chi inghiotto.", "Sono una pallina rosa."]}, {"n": "Harry Potter", "a": ["harry", "harry potter"], "i": ["Vengo da una saga di libri.", "Sono cresciuto in un sottoscala dagli zii.", "Gioco a Quidditch come Cercatore.", "Il mio gufo si chiama Edvige.", "Ho una cicatrice a forma di saetta."]}, {"n": "Principessa Zelda", "a": ["zelda", "principessa zelda", "princess zelda"], "i": ["Vengo da un videogioco.", "Possiedo la Triforza della Saggezza.", "Per un periodo mi sono travestita da Sheik.", "Sono la principessa di Hyrule.", "La saga porta il mio nome, ma non sono io l'eroe."]}]};
+const DG={on:null};const dgT=t=>String(t).replace(/\s*\([^)]*\)\s*$/,"");
+const dgDay=()=>Math.round((Date.parse(oggiRoma())-Date.parse("2026-12-13"))/864e5);
+const dgRng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const dgShuffle=(arr,r)=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const dgNorm=s=>String(s).normalize("NFKD").replace(/[^\x00-\x7f]/g,"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+function dgLoad(id){try{return JSON.parse(localStorage.getItem("gd-"+id+"-"+oggiRoma()))||null}catch(e){return null}}
+function dgSave(){try{localStorage.setItem("gd-"+DG.on+"-"+oggiRoma(),JSON.stringify(DG.st))}catch(e){}}
+const DG_INFO={
+  emoji:{n:"Emoji del giorno",d:"5 titoli raccontati con le emoji: film, libri, giochi e musical."},
+  pers:{n:"Personaggio del giorno",d:"Indovina il personaggio con meno indizi possibile."},
+  cover:{n:"Copertina del giorno",d:"La copertina diventa nitida poco alla volta: indovina il titolo prima che si veda tutto."}};
+function dgPuzzle(id){const g=dgDay(),r=dgRng(9973*g+(id==="emoji"?1:id==="pers"?2:3));
+  if(id==="emoji"){const pool=DG_DATA.emo;return dgShuffle(pool,r).slice(0,5).map(q=>{const opts=dgShuffle([q,...dgShuffle(pool.filter(x=>x!==q),r).slice(0,3)],r);return {e:q.e,t:q.t,o:opts.map(x=>x.t)}})}
+  if(id==="pers"){const n=DG_DATA.pers.length;return DG_DATA.pers[((g%n)+n)%n]}
+  const pool=[];["film","libri","giochi","musical"].forEach(c=>(DATI.liste[c]||[]).forEach(it=>{const u=cover(c,it.t);if(u&&!pool.some(p=>p.t===it.t))pool.push({c,t:it.t,u})}));
+  const q=pool[Math.floor(dgRng(4111*g+77)()*pool.length)];
+  const others=dgShuffle(pool.filter(p=>p.c===q.c&&p.t!==q.t),r).slice(0,5);
+  return {...q,o:dgShuffle([q,...others],r).map(x=>x.t)}}
+function dgStart(id){DG.on=id;WD.on=false;DG.q=dgPuzzle(id);DG.st=dgLoad(id)||(id==="emoji"?{a:[]}:{g:[]});DG.url=null;DG.file=null;DG.lock=false;dgDraw()}
+function dgDone(){const q=DG.q,s=DG.st;
+  if(DG.on==="emoji")return s.a.length>=5;
+  if(DG.on==="pers")return s.g.some(x=>dgOk(x))||s.g.length>=5;
+  return s.g.includes(q.t)||s.g.length>=q.o.length-1}
+function dgOk(x){return !!x&&DG.q.a.includes(dgNorm(x))}
+function dgRes(){const q=DG.q,s=DG.st;
+  if(DG.on==="emoji"){const p=s.a.filter((x,i)=>x===q[i].t).length;return {big:`${p}/5`,win:p>=3,riga:s.a.map((x,i)=>x===q[i].t?"✅":"❌").join(""),tit:["Mai visto niente?","Così così!","Non male!","Bravo!","Quasi perfetto!","Perfetto!"][p]}}
+  if(DG.on==="pers"){const k=s.g.findIndex(x=>dgOk(x));return k<0?{big:"X/5",win:false,riga:"🔍".repeat(5),tit:"Peccato!"}:{big:`${k+1}/5`,win:true,riga:"🔍".repeat(k)+"🎯",tit:["Incredibile!","Bravissimo!","Ottimo!","Ce l'hai fatta!","Per un pelo!"][k]}}
+  const k=s.g.indexOf(q.t);return k<0?{big:"X/5",win:false,riga:"⬛".repeat(5),tit:"Peccato!"}:{big:`${k+1}/5`,win:true,riga:"⬛".repeat(k)+"🖼️",tit:["Occhio di falco!","Bravissimo!","Ottimo!","Ce l'hai fatta!","Per un pelo!"][k]}}
+function dgDraw(){const id=DG.on,q=DG.q,s=DG.st,fine=dgDone(),I=DG_INFO[id];
+  $("qTitle").textContent=I.n;$("qSub").textContent=I.d+" Ogni giorno ce n'è uno nuovo!";
+  let body="";
+  if(id==="emoji"){const i=Math.min(s.a.length,4),cur=q[i];
+    body=fine?`<div class="dgemo-list">${q.map((x,k)=>`<p><span class="dgemo-s">${x.e}</span> ${s.a[k]===x.t?"✅":"❌"} <b>${esc(x.t)}</b></p>`).join("")}</div>`:
+      `<p class="whint">Titolo ${i+1} di 5</p><div class="dgemo">${cur.e}</div><div class="qopts">${cur.o.map((t,k)=>`<button class="qopt" type="button" data-dge="${k}">${esc(t)}</button>`).join("")}</div><p id="dgmsg" class="whint" aria-live="polite"></p>`}
+  if(id==="pers"){const vis=fine?5:Math.min(5,s.g.length+1);
+    body=`<ol class="dghints">${q.i.slice(0,vis).map((h,k)=>`<li${k===vis-1&&!fine?' class="new"':""}><b>Indizio ${k+1}.</b> ${esc(h)}${s.g[k]!==undefined&&!dgOk(s.g[k])?` <span class="dgno">${s.g[k]?"✗ "+esc(s.g[k]):"saltato"}</span>`:""}</li>`).join("")}</ol>`+
+      (fine?"":`<form id="dgForm" class="dgform" autocomplete="off"><input id="dgIn" list="dgList" placeholder="Chi sono?" aria-label="Il tuo tentativo"><button class="btn ig" type="submit">Prova</button><button class="btn" type="button" id="dgSkip">${s.g.length>=4?"Mi arrendo":"Altro indizio"}</button></form><datalist id="dgList">${DG_DATA.pers.map(p=>`<option value="${esc(p.n)}">`).join("")}</datalist><p id="dgmsg" class="whint" aria-live="polite"></p>`)}
+  if(id==="cover"){body=`<p class="whint">Tentativo ${Math.min(s.g.length+1,5)} di 5 · Categoria: <b>${{film:"Film",libri:"Libri",giochi:"Videogiochi",musical:"Musical"}[q.c]}</b></p><canvas id="dgCv" class="dgcv" width="240" height="360" aria-label="Copertina misteriosa"></canvas>`+
+      (fine?"":`<div class="qopts">${q.o.map((t,k)=>`<button class="qopt${s.g.includes(t)?" ko":""}" type="button" data-dgc="${k}"${s.g.includes(t)?" disabled":""}>${esc(dgT(t))}</button>`).join("")}</div>`)}
+  let fondo="";
+  if(fine){const R=dgRes(),sol=id==="emoji"?"":id==="pers"?`Era <b>${esc(q.n)}</b>.`:`Era <b>${esc(dgT(q.t))}</b>.`;
+    DG.share=`${I.n} di Michael n.${dgDay()+1}: ${R.big}\n${R.riga}\n`;
+    fondo=`<div class="qbox qres" style="margin-top:22px"><p class="note" style="margin:0 0 8px">${I.n} n.${dgDay()+1}</p><p class="big">${R.tit} ${R.big}</p><p>${sol} Torna domani per una nuova sfida.</p><div class="btns" style="margin-top:18px"><button class="btn ig" type="button" id="dgStory">Condividi nelle storie</button><button class="btn" type="button" id="dgShare">Copia il risultato</button><button class="btn" type="button" data-back>Altri giochi</button></div><div id="dgBox"></div></div>`;
+    if(!DG.url){const d=DG;dgImage().then(u=>{d.url=u;d.file=toFile(u)}).catch(()=>{})}}
+  $("quizArea").innerHTML=`${BACK}<p class="whint">${I.n} n.${dgDay()+1}</p>${body}${fondo}`;
+  if(id==="cover")dgCover(fine?99:s.g.length)}
+function dgCover(step){const cv=$("dgCv");if(!cv)return;const im=new Image();im.onload=()=>{const x=cv.getContext("2d");
+  if(step>=5){x.imageSmoothingEnabled=true;x.drawImage(im,0,0,240,360);return}
+  const b=[5,8,13,21,34][step],t=document.createElement("canvas");t.width=b;t.height=Math.round(b*1.5);t.getContext("2d").drawImage(im,0,0,t.width,t.height);
+  x.imageSmoothingEnabled=false;x.drawImage(t,0,0,240,360)};im.src=DG.q.u}
+function dgSubmit(val){const s=DG.st,v=val.trim();if(!v&&val!=="")return;
+  s.g.push(v);dgSave();const ok=dgOk(v);dgDraw();
+  if(!dgDone()&&$("dgmsg"))$("dgmsg").textContent=v?"No, non sono io! Ecco un altro indizio.":"Ecco un altro indizio.";
+  if(dgDone())setTimeout(()=>$("quizArea").querySelector(".qres")?.scrollIntoView({behavior:"smooth",block:"center"}),150);
+  if(!dgDone())$("dgIn")?.focus()}
+async function dgImage(){const T=temaImg("parola"),R=dgRes(),I=DG_INFO[DG.on];
+  try{await document.fonts.load('80px "Playfair Display"');await document.fonts.load('700 40px Jost')}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");if(!x.roundRect)x.roundRect=function(a,b,w,h,r){this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
+  sfondo(x,W,H,T);
+  const box=(bx,by,w,h,r,fill,sh)=>{if(sh){x.beginPath();x.roundRect(bx+sh,by+sh,w,h,r);x.fillStyle=T.line;x.fill()}x.beginPath();x.roundRect(bx,by,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=sh?8:5;x.strokeStyle=T.line;x.stroke()};
+  box(90,380,900,1060,60,"#fff",18);x.textAlign="center";
+  const t=(s,y,size,font,col)=>{x.font=`${font} ${size}px ${font==="900"?'"Playfair Display"':"Jost"},sans-serif`;x.fillStyle=col;x.fillText(s,W/2,y)};
+  t(I.n.toUpperCase(),510,46,"700",T.hi);t("n."+(dgDay()+1),580,40,"700","#7a4470");
+  t(R.big,800,190,"900","#3b1f3a");
+  x.font='110px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';x.fillText(R.riga,W/2,1020);
+  t(R.win?"Ce l'ho fatta! E tu?":"Questa era difficile! E tu?",1300,50,"700","#3b1f3a");
+  box(190,1560,700,140,70,T.acc,18);t("@mrmontagner.tv",1655,64,"900",T.btxt);t("TikTok @mr.montagner",1800,42,"700",T.ink);
+  return c.toDataURL("image/jpeg",.9)}
+$("quizArea").addEventListener("click",async e=>{
+  const st=e.target.closest("[data-dg]");if(st){dgStart(st.dataset.dg);window.scrollTo(0,0);return}
+  if(!DG.on)return;
+  const be=e.target.closest("[data-dge]");if(be&&!DG.lock){const i=DG.st.a.length,q=DG.q[i],t=q.o[+be.dataset.dge];DG.lock=true;
+    document.querySelectorAll("#quizArea .qopt").forEach(b=>{b.disabled=true;if(b.textContent===q.t)b.classList.add("ok")});if(t!==q.t)be.classList.add("ko");
+    $("dgmsg").textContent=t===q.t?"Giusto!":"Era: "+q.t;
+    setTimeout(()=>{DG.st.a.push(t);dgSave();DG.lock=false;dgDraw();if(dgDone())setTimeout(()=>$("quizArea").querySelector(".qres")?.scrollIntoView({behavior:"smooth",block:"center"}),150)},1100);return}
+  const bc=e.target.closest("[data-dgc]");if(bc){const t=DG.q.o[+bc.dataset.dgc];DG.st.g.push(t);dgSave();dgDraw();if(dgDone())setTimeout(()=>$("quizArea").querySelector(".qres")?.scrollIntoView({behavior:"smooth",block:"center"}),150);return}
+  if(e.target.closest("#dgSkip")){dgSubmit("");return}
+  if(e.target.closest("#dgShare")){copy(DG.share+PAGE_URL+" @mrmontagner.tv","Risultato copiato: incollalo dove vuoi");return}
+  if(e.target.closest("#dgStory")){
+    if(!DG.url){try{DG.url=await dgImage()}catch(err){toast("Non riesco a creare l'immagine");return}}
+    const file=DG.file||(DG.file=toFile(DG.url));
+    try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});copy("@mrmontagner.tv","Ricordati di taggare @mrmontagner.tv");return}}catch(err){if(err&&err.name==="AbortError")return}
+    $("dgBox").innerHTML=`<div class="storyprev"><img src="${DG.url}" alt="Immagine del risultato per le storie"><p style="margin:0"><b>Come fare:</b> tieni premuto sull'immagine (dal PC: tasto destro) e salvala, poi caricala nelle storie di Instagram e tagga @mrmontagner.tv.</p></div>`}
+});
+$("quizArea").addEventListener("submit",e=>{if(e.target.id!=="dgForm")return;e.preventDefault();const v=$("dgIn").value;if(!v.trim()){$("dgmsg").textContent="Scrivi un nome, oppure chiedi un altro indizio.";return}dgSubmit(v)});
 
 let MODE="quiz";const BACK=`<button class="qback" type="button" data-back>← Tutti i giochi</button>`;
-function quizHome(){QS=null;WD.on=false;
+function quizHome(){QS=null;WD.on=false;DG.on=null;
   $("qTitle").textContent="Giochi";
   $("qSub").textContent="Quiz e podi da fare in un minuto. Alla fine condividi il risultato nelle storie e taggami!";
   const card=(z,i)=>`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n.replace("Il tuo podio: ",""))}</h3><p>${esc(z.d)}</p></button>`;
   const grp=pod=>QUIZ.map((z,i)=>(z.tipo==="podio")===pod?card(z,i):"").join("");
-  $("quizArea").innerHTML=`<button class="wdcard" type="button" data-wd><span class="wdmini" aria-hidden="true">${"<i></i>".repeat(9)}</span><span><h3>Parola del giorno</h3><p>Indovina la parola nerd di oggi in 6 tentativi. Ogni giorno una nuova!</p></span></button><h2 id="g-quiz" style="margin:0 0 16px">Quiz</h2><div class="qlist">${grp(false)}</div><h2 id="g-podi" style="margin:40px 0 8px">Il tuo podio</h2><p class="sub" style="margin:0 0 16px">Metti in ordine i tuoi 3 preferiti e condividi il podio.</p><div class="qlist">${grp(true)}</div>`;
+  $("quizArea").innerHTML=`<h2 id="g-oggi" style="margin:0 0 8px">Ogni giorno</h2><p class="sub" style="margin:0 0 16px">Una sfida nuova ogni giorno a mezzanotte. Torna domani!</p><div class="dglist"><button class="wdcard" type="button" data-wd><span class="wdmini" aria-hidden="true">${"<i></i>".repeat(9)}</span><span><h3>Parola del giorno</h3><p>Indovina la parola nerd di oggi in 6 tentativi.</p></span></button>${["emoji","pers","cover"].map(k=>`<button class="wdcard" type="button" data-dg="${k}"><span class="wdico" aria-hidden="true">${{emoji:"😀",pers:"🕵️",cover:"🖼️"}[k]}</span><span><h3>${DG_INFO[k].n}</h3><p>${DG_INFO[k].d}</p></span></button>`).join("")}</div><h2 id="g-quiz" style="margin:0 0 16px">Quiz</h2><div class="qlist">${grp(false)}</div><h2 id="g-podi" style="margin:40px 0 8px">Il tuo podio</h2><p class="sub" style="margin:0 0 16px">Metti in ordine i tuoi 3 preferiti e condividi il podio.</p><div class="qlist">${grp(true)}</div>`;
   if(MODE==="podi")setTimeout(()=>$("g-podi").scrollIntoView({block:"start"}),0)}
 function newQS(zi){const z=QUIZ[zi];let dom=z.dom;if(z.pesca){dom=[...dom].sort(()=>Math.random()-.5).slice(0,z.pesca)}return {z:zi,i:0,ans:[],punti:0,dom,sel:[]}}
 function podioDraw(){
