@@ -183,6 +183,20 @@ a.v{padding:10px 4px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .band h2::after{content:" ✦";color:var(--gold);font-size:.7em;vertical-align:.15em}nav .logo::before{content:"✦ ";color:var(--gold)}.sub{font-family:Jost,sans-serif}::selection{background:var(--lilac)}#toast{background:var(--ink)!important;color:var(--bg)!important}.pix{font-family:Silkscreen,monospace;font-size:12px;letter-spacing:.04em}
 .bollino{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--gold);color:#3b1f3a;font:600 12px Jost,sans-serif;vertical-align:middle;white-space:nowrap}
+.wdcard{display:flex;gap:18px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);border-radius:24px;padding:22px 24px;background:linear-gradient(135deg,var(--card),var(--soft));color:var(--ink);box-shadow:5px 5px 0 var(--gold);cursor:pointer;font:inherit;margin:0 0 34px}
+.wdcard h3{margin:0 0 4px}.wdcard p{margin:0}.wdmini{display:grid;grid-template-columns:repeat(3,18px);gap:4px;flex:none}.wdmini i{width:18px;height:18px;border-radius:4px;background:#3fa66b}.wdmini i:nth-child(2),.wdmini i:nth-child(6){background:#e0b040}.wdmini i:nth-child(n+7){background:#cfc3cb}
+.whint{text-align:center;margin:14px 0 10px;min-height:1.3em}
+.wgrid{display:grid;gap:7px;justify-content:center;margin:0 auto}
+.wrow{display:grid;grid-template-columns:repeat(5,min(58px,15vw));gap:7px}
+.wtile{aspect-ratio:1;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--line) 35%,transparent);border-radius:12px;font:700 clamp(22px,6vw,30px)/1 "Jost",sans-serif;text-transform:uppercase;background:var(--card);color:var(--ink)}
+.wtile.wfull{border-color:var(--line)}
+.wtile.wv,.wkey.wv{background:#3fa66b;border-color:#3fa66b;color:#fff}
+.wtile.wg,.wkey.wg{background:#e0b040;border-color:#e0b040;color:#fff}
+.wtile.wn{background:#9b8a96;border-color:#9b8a96;color:#fff}.wkey.wn{background:#9b8a96;color:#fff;opacity:.75}
+.wkb{margin:16px auto 0;max-width:520px;display:grid;gap:7px}
+.wkrow{display:flex;gap:5px;justify-content:center}
+.wkey{flex:1;min-width:0;max-width:46px;height:52px;border:2px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:700 16px "Jost",sans-serif;cursor:pointer;padding:0}
+.wkey.wwide{max-width:72px;flex:1.6;font-size:12px}
 </style>
 </head>
 <body>
@@ -946,13 +960,76 @@ showQuote();$("qNext").addEventListener("click",()=>{qi=(qi+1+Math.floor(Math.ra
 
 /* ---- quiz ---- */
 let QS=null;
+/* ===== Parola del giorno ===== */
+const PAROLE=[{"w": "GEMMA", "h": "Videogiochi", "s": "Pietra preziosa da collezionare."}, {"w": "REGIA", "h": "Teatro e cinema", "s": "Chi decide come va messa in scena la storia."}, {"w": "SPOSA", "h": "Romance", "s": "Vestito bianco e bouquet."}, {"w": "YOSHI", "h": "Videogiochi", "s": "Il dinosauro verde amico di Mario."}, {"w": "SERIE", "h": "Libri", "s": "Più libri con gli stessi personaggi."}, {"w": "OPERA", "h": "Teatro", "s": "Spettacolo tutto cantato, con l'orchestra."}, {"w": "PIXEL", "h": "Videogiochi", "s": "Il quadratino che compone la grafica retrò."}, {"w": "MONDO", "h": "Videogiochi", "s": "Il 1-1 di Super Mario si trova nel primo."}, {"w": "COMBO", "h": "Videogiochi", "s": "Colpi in sequenza senza fermarsi."}, {"w": "RETRO", "h": "Videogiochi", "s": "Giochi vecchio stile, ma sempre belli."}, {"w": "SHREK", "h": "Musical", "s": "L'orco verde, anche a Broadway."}, {"w": "PEACH", "h": "Videogiochi", "s": "La principessa del Regno dei Funghi."}, {"w": "DIANA", "h": "Musical", "s": "Diana: The Musical, la principessa del Galles."}, {"w": "FARSA", "h": "Teatro", "s": "Commedia brillante, piena di equivoci."}, {"w": "LUIGI", "h": "Videogiochi", "s": "Il fratello in verde."}, {"w": "MAPPA", "h": "Libri e videogiochi", "s": "Quella all'inizio di ogni fantasy che si rispetti."}, {"w": "SCUDO", "h": "Videogiochi", "s": "Para i colpi dei nemici."}, {"w": "KIRBY", "h": "Videogiochi", "s": "La pallina rosa che inghiotte tutto."}, {"w": "POEMA", "h": "Libri", "s": "Lungo racconto in versi."}, {"w": "PRIMA", "h": "Teatro", "s": "La prima sera di uno spettacolo."}, {"w": "BACIO", "h": "Romance", "s": "Il momento che ogni lettore aspetta."}, {"w": "DRAGO", "h": "Fantasy", "s": "Sputa fuoco e custodisce tesori."}, {"w": "ANIME", "h": "Mondo nerd", "s": "Cartone animato giapponese."}, {"w": "TORRE", "h": "Videogiochi", "s": "Quella che Ezio scala per la sincronizzazione."}, {"w": "SPADA", "h": "Videogiochi", "s": "L'arma di Link."}, {"w": "ROBOT", "h": "Mondo nerd", "s": "Macchina che si muove da sola."}, {"w": "CUORE", "h": "Videogiochi", "s": "Le vite di Link, e non solo."}, {"w": "ZELDA", "h": "Videogiochi", "s": "La principessa di Hyrule."}, {"w": "MARIO", "h": "Videogiochi", "s": "L'idraulico più famoso di Nintendo."}, {"w": "MAGIA", "h": "Fantasy", "s": "Bacchette, incantesimi e pozioni."}, {"w": "SALTO", "h": "Videogiochi", "s": "La mossa base di ogni platform."}, {"w": "RUOLO", "h": "Teatro", "s": "Il personaggio che interpreta un attore."}, {"w": "HARRY", "h": "Harry Potter", "s": "Il ragazzo sopravvissuto."}, {"w": "PROSA", "h": "Libri", "s": "Il contrario della poesia."}, {"w": "SCENA", "h": "Teatro", "s": "Il posto dove succede tutto, sul palco."}, {"w": "SNAPE", "h": "Harry Potter", "s": "Il professore di Pozioni. Always."}, {"w": "ARENA", "h": "Videogiochi", "s": "Dove si affronta il boss finale."}, {"w": "PALCO", "h": "Teatro", "s": "Dove gli attori recitano davanti al pubblico."}, {"w": "NOZZE", "h": "Romance", "s": "Come in Matrimonio di convenienza."}, {"w": "LIBRO", "h": "Libri", "s": "Il migliore amico di ogni lettore."}, {"w": "FUNGO", "h": "Videogiochi", "s": "Mario lo mangia e diventa più grande."}, {"w": "TRAMA", "h": "Libri", "s": "Ciò che succede in una storia."}, {"w": "CANTO", "h": "Musical", "s": "Nei musical la storia va avanti anche così."}, {"w": "TESTE", "h": "Ace Attorney", "s": "Chi testimonia in aula."}, {"w": "ALIBI", "h": "Ace Attorney", "s": "Prova che eri altrove quando è successo."}, {"w": "DOBBY", "h": "Harry Potter", "s": "Un elfo libero!"}, {"w": "BALLO", "h": "Musical", "s": "Coreografie e passi a tempo di musica."}, {"w": "OSCAR", "h": "Cinema", "s": "La statuetta d'oro più famosa."}, {"w": "FIABA", "h": "Libri", "s": "C'era una volta…"}, {"w": "CAMEO", "h": "Cinema", "s": "Breve apparizione di una persona famosa."}, {"w": "MAMMA", "h": "Musical", "s": "Mamma Mia!, il musical con le canzoni degli ABBA."}, {"w": "AMORE", "h": "Romance", "s": "Il motore di ogni romance."}, {"w": "MANGA", "h": "Mondo nerd", "s": "Fumetto giapponese."}, {"w": "VERSO", "h": "Libri", "s": "Una riga di una poesia."}, {"w": "PENNA", "h": "Libri", "s": "Lo strumento di ogni scrittore."}];
+const WD={on:false,max:6};
+const oggiRoma=()=>new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"});
+function wdParola(){const g=Math.round((Date.parse(oggiRoma())-Date.parse("2026-12-13"))/864e5);const n=PAROLE.length;return {num:g+1,...PAROLE[((g%n)+n)%n]}}
+function wdLoad(){try{return JSON.parse(localStorage.getItem("parola-"+oggiRoma()))||{g:[]}}catch(e){return {g:[]}}}
+function wdSave(){try{localStorage.setItem("parola-"+oggiRoma(),JSON.stringify({g:WD.g}))}catch(e){}}
+function wdEval(g,w){const r=Array(5).fill("n"),left={};
+  for(let i=0;i<5;i++){if(g[i]===w[i])r[i]="v";else left[w[i]]=(left[w[i]]||0)+1}
+  for(let i=0;i<5;i++){if(r[i]!=="v"&&left[g[i]]){r[i]="g";left[g[i]]--}}return r}
+function wdStart(){const p=wdParola();WD.on=true;WD.p=p;WD.g=wdLoad().g;WD.cur="";WD.url=null;WD.file=null;wdDraw()}
+function wdFine(){return WD.g.includes(WD.p.w)||WD.g.length>=WD.max}
+function wdDraw(){const p=WD.p,fine=wdFine(),vinto=WD.g.includes(p.w);
+  $("qTitle").textContent="Parola del giorno";
+  $("qSub").textContent="Indovina la parola nerd di oggi in 6 tentativi. Ogni giorno ce n'è una nuova!";
+  let rows="";
+  for(let r=0;r<WD.max;r++){const g=WD.g[r],ev=g?wdEval(g,p.w):null,t=g||(r===WD.g.length&&!fine?WD.cur:"");
+    rows+=`<div class="wrow">${[0,1,2,3,4].map(i=>`<span class="wtile ${ev?"w"+ev[i]:t[i]?"wfull":""}">${t[i]||""}</span>`).join("")}</div>`}
+  const st={};WD.g.forEach(g=>wdEval(g,p.w).forEach((e,i)=>{const k=g[i],o=st[k];if(e==="v"||(e==="g"&&o!=="v")||(!o))st[k]=e}));
+  const kb=["QWERTYUIOP","ASDFGHJKL","⏎ZXCVBNM⌫"].map(r=>`<div class="wkrow">${[...r].map(k=>`<button type="button" class="wkey ${k==="⏎"||k==="⌫"?"wwide":""} ${st[k]?"w"+st[k]:""}" data-wk="${k}" aria-label="${k==="⏎"?"Invio":k==="⌫"?"Cancella":k}">${k==="⏎"?"INVIO":k}</button>`).join("")}</div>`).join("");
+  let fondo="";
+  if(fine){WD.share=`Parola del giorno di Michael n.${p.num}: ${vinto?WD.g.length:"X"}/6\n${WD.g.map(g=>wdEval(g,p.w).map(e=>e==="v"?"🟩":e==="g"?"🟨":"⬜").join("")).join("\n")}\n`;
+    fondo=`<div class="qbox qres" style="margin-top:22px"><p class="note" style="margin:0 0 8px">Parola del giorno n.${p.num}</p><p class="big">${vinto?["Geniale!","Fantastico!","Bravissimo!","Ottimo!","Ce l'hai fatta!","Per un pelo!"][WD.g.length-1]:"Peccato!"}</p><p>La parola era <b>${p.w}</b>. ${esc(p.s)} Torna domani per una nuova parola.</p><div class="btns" style="margin-top:18px"><button class="btn ig" type="button" id="wStory">Condividi nelle storie</button><button class="btn" type="button" id="wShare">Copia il risultato</button><button class="btn" type="button" data-back>Altri giochi</button></div><div id="wBox"></div></div>`;
+    if(!WD.url){const q=WD;wdImage().then(u=>{q.url=u;q.file=toFile(u)}).catch(()=>{})}}
+  $("quizArea").innerHTML=`${BACK}<p class="whint">Parola n.${p.num} · Tema: <b>${esc(p.h)}</b></p><div class="wgrid">${rows}</div><p id="wmsg" class="whint" aria-live="polite"></p>${fine?"":`<div class="wkb">${kb}</div>`}${fondo}`}
+function wdKey(k){if(!WD.on||wdFine())return;
+  if(k==="⌫"||k==="BACKSPACE"){WD.cur=WD.cur.slice(0,-1);wdDraw();return}
+  if(k==="⏎"||k==="ENTER"){if(WD.cur.length<5){$("wmsg").textContent="Servono 5 lettere";return}
+    WD.g.push(WD.cur);WD.cur="";wdSave();wdDraw();
+    if(wdFine())setTimeout(()=>$("quizArea").querySelector(".qres")?.scrollIntoView({behavior:"smooth",block:"center"}),150);return}
+  if(/^[A-Z]$/.test(k)&&WD.cur.length<5){WD.cur+=k;wdDraw()}}
+document.addEventListener("keydown",e=>{if(!WD.on||e.ctrlKey||e.metaKey||e.altKey)return;if(!$("quizArea")||!$("quizArea").querySelector(".wgrid"))return;
+  const k=e.key.toUpperCase();if(k==="ENTER"||k==="BACKSPACE"||/^[A-Z]$/.test(k)){e.preventDefault();wdKey(k)}});
+async function wdImage(){const T=temaImg("parola"),p=WD.p,vinto=WD.g.includes(p.w);
+  try{await document.fonts.load('80px "Playfair Display"');await document.fonts.load('700 40px Jost')}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");if(!x.roundRect)x.roundRect=function(a,b,w,h,r){this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
+  sfondo(x,W,H,T);
+  const box=(bx,by,w,h,r,fill,sh)=>{if(sh){x.beginPath();x.roundRect(bx+sh,by+sh,w,h,r);x.fillStyle=T.line;x.fill()}x.beginPath();x.roundRect(bx,by,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=sh?8:5;x.strokeStyle=T.line;x.stroke()};
+  box(90,300,900,1180,60,"#fff",18);
+  x.textAlign="center";
+  const t=(s,y,size,font,col)=>{x.font=`${font} ${size}px ${font==="900"?'"Playfair Display"':"Jost"},sans-serif`;x.fillStyle=col;x.fillText(s,W/2,y)};
+  t("PAROLA DEL GIORNO",420,44,"700",T.hi);
+  t(`n.${p.num} · ${vinto?WD.g.length:"X"}/6`,530,96,"900","#3b1f3a");
+  const s=118,gap=18,x0=(W-(5*s+4*gap))/2,y0=600;
+  const col={v:"#3fa66b",g:"#e0b040",n:"#cfc3cb"};
+  for(let r=0;r<6;r++){const g=WD.g[r],ev=g?wdEval(g,p.w):null;
+    for(let i=0;i<5;i++)box(x0+i*(s+gap),y0+r*(s+gap),s,s,18,ev?col[ev[i]]:"#fff",0)}
+  t(vinto?"Ce l'ho fatta! E tu?":"Questa era difficile! E tu?",1420,46,"700","#3b1f3a");
+  box(190,1560,700,140,70,T.acc,18);
+  t("@mrmontagner.tv",1655,64,"900",T.btxt);
+  t("TikTok @mr.montagner",1800,42,"700",T.ink);
+  return c.toDataURL("image/jpeg",.9)}
+$("quizArea").addEventListener("click",async e=>{
+  if(e.target.closest("[data-wd]")){wdStart();window.scrollTo(0,0);return}
+  const k=e.target.closest("[data-wk]");if(k){wdKey(k.dataset.wk);return}
+  if(e.target.closest("#wShare")){copy(WD.share+PAGE_URL+" @mrmontagner.tv","Risultato copiato: incollalo dove vuoi");return}
+  if(e.target.closest("#wStory")){
+    if(!WD.url){try{WD.url=await wdImage()}catch(err){toast("Non riesco a creare l'immagine");return}}
+    const file=WD.file||(WD.file=toFile(WD.url));
+    try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});copy("@mrmontagner.tv","Ricordati di taggare @mrmontagner.tv");return}}catch(err){if(err&&err.name==="AbortError")return}
+    $("wBox").innerHTML=`<div class="storyprev"><img src="${WD.url}" alt="Immagine del risultato per le storie"><p style="margin:0"><b>Come fare:</b> tieni premuto sull'immagine (dal PC: tasto destro) e salvala, poi caricala nelle storie di Instagram e tagga @mrmontagner.tv.</p></div>`}
+});
+
 let MODE="quiz";const BACK=`<button class="qback" type="button" data-back>← Tutti i giochi</button>`;
-function quizHome(){QS=null;
+function quizHome(){QS=null;WD.on=false;
   $("qTitle").textContent="Giochi";
   $("qSub").textContent="Quiz e podi da fare in un minuto. Alla fine condividi il risultato nelle storie e taggami!";
   const card=(z,i)=>`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n.replace("Il tuo podio: ",""))}</h3><p>${esc(z.d)}</p></button>`;
   const grp=pod=>QUIZ.map((z,i)=>(z.tipo==="podio")===pod?card(z,i):"").join("");
-  $("quizArea").innerHTML=`<h2 id="g-quiz" style="margin:0 0 16px">Quiz</h2><div class="qlist">${grp(false)}</div><h2 id="g-podi" style="margin:40px 0 8px">Il tuo podio</h2><p class="sub" style="margin:0 0 16px">Metti in ordine i tuoi 3 preferiti e condividi il podio.</p><div class="qlist">${grp(true)}</div>`;
+  $("quizArea").innerHTML=`<button class="wdcard" type="button" data-wd><span class="wdmini" aria-hidden="true">${"<i></i>".repeat(9)}</span><span><h3>Parola del giorno</h3><p>Indovina la parola nerd di oggi in 6 tentativi. Ogni giorno una nuova!</p></span></button><h2 id="g-quiz" style="margin:0 0 16px">Quiz</h2><div class="qlist">${grp(false)}</div><h2 id="g-podi" style="margin:40px 0 8px">Il tuo podio</h2><p class="sub" style="margin:0 0 16px">Metti in ordine i tuoi 3 preferiti e condividi il podio.</p><div class="qlist">${grp(true)}</div>`;
   if(MODE==="podi")setTimeout(()=>$("g-podi").scrollIntoView({block:"start"}),0)}
 function newQS(zi){const z=QUIZ[zi];let dom=z.dom;if(z.pesca){dom=[...dom].sort(()=>Math.random()-.5).slice(0,z.pesca)}return {z:zi,i:0,ans:[],punti:0,dom,sel:[]}}
 function podioDraw(){
