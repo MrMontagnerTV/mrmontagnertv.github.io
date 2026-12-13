@@ -108,7 +108,7 @@ a.v{padding:10px 4px}
 .empty{padding:20px;border:2px dashed var(--line);border-radius:16px;text-align:center}
 .promo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
 .promo a{display:block;text-decoration:none;border:2px solid var(--line);border-radius:24px;padding:24px;background:var(--ink);color:var(--bg);box-shadow:5px 5px 0 var(--pink)}
-.promo a:nth-child(2),.promo a:nth-child(3),.promo a:nth-child(4){background:var(--card);color:var(--ink)}#kofiCard{background:#13c3ff;color:#141414}
+.promo a:nth-child(2),.promo a:nth-child(3),.promo a:nth-child(4){background:var(--card);color:var(--ink)}#kofiCard{background:#13c3ff;color:#141414}#podiCard{background:var(--card);color:var(--ink)}
 .promo a:nth-child(6){background:var(--pink);color:#fff;box-shadow:5px 5px 0 var(--line)}
 .promo h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
 .promo p{margin:0;font-size:16px}
@@ -178,12 +178,12 @@ a.v{padding:10px 4px}
 .cerr{margin:0;color:#c4155c;font-weight:700;min-height:1em}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#141414;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
-@media(max-width:760px){.hero .wrap,.about .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;order:-1}nav .links a[href="#top"],nav .links a[href="#collabora"],nav .links a[href="#giochiamo"],nav .links a[href="#consigliami"]{display:none}nav .links a{padding:10px 10px}}
+@media(max-width:760px){.hero .wrap,.about .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;order:-1}nav .links a[href="#top"],nav .links a[href="#collabora"],nav .links a[href="#giochiamo"],nav .links a[href="#podi"],nav .links a[href="#consigliami"]{display:none}nav .links a{padding:10px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav class="band"><div class="wrap"><a class="logo" href="#top" id="logo">@mr.montagner</a><div class="links"><a href="#top">Home</a><a href="#codici">Codici sconto</a><a href="#film">Le mie liste</a><a href="#quiz">Quiz</a><a href="#consigliami">Consigliami</a><a href="#giochiamo">Giochiamo</a><a href="#collabora">Collabora</a></div><div class="tools"><button class="ibtn" id="shareBtn" type="button" aria-label="Condividi la pagina" title="Condividi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="ibtn" id="themeBtn" type="button" aria-label="Cambia tema" title="Tema chiaro/scuro"></button></div></div></nav>
+<nav class="band"><div class="wrap"><a class="logo" href="#top" id="logo">@mr.montagner</a><div class="links"><a href="#top">Home</a><a href="#codici">Codici sconto</a><a href="#film">Le mie liste</a><a href="#quiz">Quiz</a><a href="#podi">Podi</a><a href="#consigliami">Consigliami</a><a href="#giochiamo">Giochiamo</a><a href="#collabora">Collabora</a></div><div class="tools"><button class="ibtn" id="shareBtn" type="button" aria-label="Condividi la pagina" title="Condividi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="ibtn" id="themeBtn" type="button" aria-label="Cambia tema" title="Tema chiaro/scuro"></button></div></div></nav>
 
 <main class="view" id="v-home">
 <header class="band hero" id="top"><div class="wrap">
@@ -248,6 +248,7 @@ a.v{padding:10px 4px}
   <a href="https://store.steampowered.com/wishlist/id/simplyash/" target="_blank" rel="noopener"><h3>Wishlist videogiochi</h3><p>I giochi che vorrei: apri la mia lista dei desideri su Steam.</p></a>
   <a href="https://ko-fi.com/mrmontagner" target="_blank" rel="noopener" id="kofiCard"><h3>Offrimi un caffè</h3><p>Se ti piacciono i miei contenuti puoi supportarmi su Ko-fi. Ogni caffè mi aiuta a crearne di nuovi!</p></a>
   <a href="#quiz" id="quizCard"><h3>Quiz</h3><p>Che tipo di nerd sei? Quale protagonista del Feliciaverso? Mettiti alla prova!</p></a>
+  <a href="#podi" id="podiCard"><h3>Il tuo podio</h3><p>I tuoi 3 Assassin's Creed, libri di Felicia o giochi Switch preferiti: crea il podio e condividilo!</p></a>
   <a href="https://t.me/mrmontagnernews" target="_blank" rel="noopener" id="tgCard"><h3>News e avvisi</h3><p>Il mio canale Telegram con tutte le novità su TikTok, Twitch e altro.</p></a>
 </div></section>
 
@@ -336,8 +337,8 @@ a.v{padding:10px 4px}
 
 <main class="view" id="v-quiz" hidden>
 <section class="band pagehead"><div class="wrap">
-  <h1>Quiz</h1>
-  <p>Scegli un quiz e mettiti alla prova. Alla fine puoi condividere il risultato!</p>
+  <h1 id="qTitle">Quiz</h1>
+  <p id="qSub">Scegli un quiz e mettiti alla prova. Alla fine puoi condividere il risultato!</p>
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap" id="quizArea"></div></section>
 </main>
@@ -713,13 +714,17 @@ showQuote();$("qNext").addEventListener("click",()=>{qi=(qi+1+Math.floor(Math.ra
 
 /* ---- quiz ---- */
 let QS=null;
-function quizHome(){QS=null;$("quizArea").innerHTML=`<div class="qlist">${QUIZ.map((z,i)=>`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n)}</h3><p>${esc(z.d)}</p></button>`).join("")}</div>`}
+let MODE="quiz";
+function quizHome(){QS=null;const podi=MODE==="podi";
+  $("qTitle").textContent=podi?"Il tuo podio":"Quiz";
+  $("qSub").textContent=podi?"Scegli una categoria, metti in ordine i tuoi 3 preferiti e condividi il podio nelle storie!":"Scegli un quiz e mettiti alla prova. Alla fine puoi condividere il risultato!";
+  $("quizArea").innerHTML=`<div class="qlist">${QUIZ.map((z,i)=>(z.tipo==="podio")!==podi?"":`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n.replace("Il tuo podio: ",""))}</h3><p>${esc(z.d)}</p></button>`).join("")}</div>`}
 function newQS(zi){const z=QUIZ[zi];let dom=z.dom;if(z.pesca){dom=[...dom].sort(()=>Math.random()-.5).slice(0,z.pesca)}return {z:zi,i:0,ans:[],punti:0,dom,sel:[]}}
 function podioDraw(){
   const z=QUIZ[QS.z],sel=QS.sel,done=sel.length===3;
   const items=z.items.map((t,k)=>{const p=sel.indexOf(k)+1,c=cover(z.cat,t);return `<button class="pitem${p?" on"+p:""}" type="button" data-pi="${k}" aria-pressed="${p?"true":"false"}">${p?`<b>${p}</b>`:""}${c?`<img src="${c}" alt="" loading="lazy">`:`<span class="ph" aria-hidden="true">${z.cat==="libri"?"📖":"🎮"}</span>`}${esc(t)}</button>`}).join("");
   const pod=done?`<div class="podium">${[1,0,2].map(i=>`<div class="pod p${i+1}"><div class="t">${esc(z.items[sel[i]])}</div><div class="col">${i+1}</div></div>`).join("")}</div>`:"";
-  $("quizArea").innerHTML=`<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p>${done?`<h3>Ecco il tuo podio!</h3>${pod}<div class="btns"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il podio</button><button class="btn" type="button" id="qAgain">Rifai il podio</button><button class="btn" type="button" id="qOther">Altri quiz</button></div><div id="storyBox"></div>`:`<h3>Tocca i tuoi 3 preferiti, in ordine</h3><p style="margin:0 0 6px">${sel.length?`Scelti ${sel.length} su 3. Tocca di nuovo un titolo per toglierlo.`:"Il primo che tocchi va sul gradino più alto."}</p><div class="pgrid">${items}</div>`}</div>`;
+  $("quizArea").innerHTML=`<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p>${done?`<h3>Ecco il tuo podio!</h3>${pod}<div class="btns"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il podio</button><button class="btn" type="button" id="qAgain">Rifai il podio</button><button class="btn" type="button" id="qOther">Altri podi</button></div><div id="storyBox"></div>`:`<h3>Tocca i tuoi 3 preferiti, in ordine</h3><p style="margin:0 0 6px">${sel.length?`Scelti ${sel.length} su 3. Tocca di nuovo un titolo per toglierlo.`:"Il primo che tocchi va sul gradino più alto."}</p><div class="pgrid">${items}</div>`}</div>`;
   if(done){QS.share=`Il mio podio "${z.n.replace("Il tuo podio: ","")}": 1. ${z.items[sel[0]]}, 2. ${z.items[sel[1]]}, 3. ${z.items[sel[2]]}. E il tuo?`;QS.url=null;const qs=QS;podioImage(z,sel).then(u=>{qs.url=u}).catch(()=>{})}
 }
 async function podioImage(z,sel){
@@ -808,9 +813,9 @@ async function storyImage(zi,img){
 /* ---- pagine ---- */
 function route(){
   const h=location.hash.slice(1);
-  const v=h==="codici"?"codici":h==="quiz"?"quiz":L[h]?"liste":"home";
+  const v=h==="codici"?"codici":(h==="quiz"||h==="podi")?"quiz":L[h]?"liste":"home";
   for(const x of ["home","codici","liste","quiz"])$("v-"+x).hidden=x!==v;
-  if(v==="quiz"&&!QS)quizHome();
+  if(v==="quiz"&&(!QS||MODE!==h)){MODE=h;quizHome()}
   if(v==="liste"){if(cur!==h){cur=h;filt="tutti";$("cerca").value=""}drawList()}
   if(v!=="home")window.scrollTo(0,0);
   else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}
