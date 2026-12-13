@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La mia pagina social</title>
+<meta name="claude:search" content="Pagina personale tipo link in bio per promuovere profili TikTok e Instagram di un creator tra recitazione, libri e mondo nerd. Mostra presentazione, pulsanti verso i profili, cosa sta leggendo, guardando e giocando, numeri, contatti, una pagina di codici sconto da copiare e checklist di film visti, libri letti e videogiochi giocati. Grafica a poster giallo e rosa con un telefono illustrato, funziona su telefono e computer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1b1530);--ink:light-dark(#141414,#fff6dc);--card:light-dark(#fff,#2a2148);--pink:#ff2e7e;--line:light-dark(#141414,#fff6dc);--soft:light-dark(#fff3c2,#241c3e)}
+html[data-tema=light]{color-scheme:light!important}html[data-tema=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding-block:10px}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav .logo{font-family:"Archivo Black",sans-serif;font-size:20px;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+nav .links a:hover{background:var(--soft)}
+.tools{display:flex;gap:8px}.ibtn{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;padding:0}.ibtn:hover{background:var(--soft)}.ibtn svg{width:20px;height:20px}@media(max-width:1000px){nav .links a[href="#top"]{display:none}}@media(max-width:760px){nav .wrap{gap:6px 10px}nav .tools{order:1}nav .links{order:2;width:100%}nav .links a{padding:6px 10px}.ibtn{width:38px;height:38px}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.handle{font-weight:700;font-size:18px;margin:14px 0 6px}
+.bio{font-size:18px;max-width:34em;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 22px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;background:var(--card);box-shadow:4px 4px 0 var(--line);transition:transform .12s,box-shadow .12s;cursor:pointer;color:var(--ink);font-family:inherit}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.btn.main{background:var(--pink);color:#fff}
+.btn.kofi{background:#13c3ff;color:#141414}
+.btn svg{width:22px;height:22px;flex:none}
+.note{font-size:13px;opacity:.75;margin-top:18px}
+.art{width:100%;max-width:440px;justify-self:center}
+.stats{border-block:2px solid var(--line);background:var(--card)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.stat b{display:block;font-family:"Archivo Black",sans-serif;font-size:clamp(32px,5vw,48px);line-height:1}
+.stat span{font-weight:600}
+.stat:first-child b{color:var(--pink)}
+h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:8px}
+.sub{margin:0 0 28px;max-width:40em;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.post{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:4px 4px 0 var(--line);transition:transform .12s}
+.post:hover{transform:translateY(-3px)}
+.thumb{aspect-ratio:9/12;display:grid;place-items:center;position:relative}
+.thumb .play{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.thumb .tag{position:absolute;top:12px;left:12px;background:#141414;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.post .txt{padding:14px 16px 18px}
+.post h3{font-size:19px;margin-bottom:4px}
+.post p{margin:0;font-size:15px;opacity:.85}
+.post .k{display:block;font-size:14px;font-weight:700;color:var(--pink);margin-bottom:6px}
+.post .big{aspect-ratio:auto;min-height:150px;padding:20px;color:#fff;align-content:end;justify-items:start}
+.post .big svg{width:56px;height:56px}
+.about{background:var(--pink);color:#fff;border-block:2px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.about ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.about li{background:rgba(0,0,0,.14);padding:14px 18px;border-radius:14px;font-weight:600;font-size:17px}
+.contact .box{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;box-shadow:6px 6px 0 var(--line)}
+.mail{font-family:"Archivo Black",sans-serif;font-size:clamp(13px,3.9vw,26px);white-space:nowrap;margin:6px 0 16px}
+footer{border-top:2px solid var(--line);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.view[hidden]{display:none}
+.pagehead h1{font-size:clamp(36px,5.5vw,56px);margin-bottom:10px}
+.pagehead p{font-size:18px;max-width:36em;margin:0}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.code{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(14px,4vw,20px);display:flex;flex-direction:column;gap:10px;box-shadow:4px 4px 0 var(--line)}
+.code .brand{font-weight:700;font-size:17px}
+.code .off{font-family:"Archivo Black",sans-serif;font-size:clamp(26px,3.5vw,34px);line-height:1.05;color:var(--pink)}
+.code .cbox{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;border:2px dashed var(--line);border-radius:14px;padding:8px 8px 8px 14px;background:var(--soft)}
+.code .cbox b{font-family:"Archivo Black",sans-serif;font-size:clamp(15px,4vw,19px);margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.code .small{font-size:14px;opacity:.8;margin:0}
+.code .btn{min-height:44px;padding:8px 14px;font-size:14px;box-shadow:3px 3px 0 var(--line);flex:none;white-space:nowrap}
+.code.old{opacity:.55;box-shadow:none}
+.tabs,.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tab{min-height:48px;padding:10px 20px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 16px Archivo,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.fbtn{min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.fbtn[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.tools{margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#cerca{font:16px Archivo,sans-serif;min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);width:min(100%,280px)}
+.prog{margin:4px 0 22px}
+.prog .bar{height:16px;border:2px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--pink)}
+.prog p{margin:8px 0 0;font-weight:700}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.chk{flex:none;width:30px;height:30px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center}
+.item.done .chk{background:var(--pink);border-color:var(--pink)}
+.item .t{font-weight:700;display:block}
+.item .m{font-size:14px;opacity:.8}
+.cov{position:relative;flex:none;width:52px}
+.cov img{width:52px;height:76px;object-fit:cover;border-radius:8px;border:2px solid var(--line);display:block;background:var(--soft)}
+.cov .chk{position:absolute;right:-9px;bottom:-7px;width:26px;height:26px;background:var(--card)}
+.thumb.withcov{align-content:center;justify-items:center;padding:16px}
+.thumb.withcov img{height:170px;width:auto;max-width:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.oghead{font-size:22px;margin:6px 0 12px}
+.ogrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 20px;margin-bottom:22px}
+.ogl{grid-template-columns:minmax(0,1fr)}
+.item.ogi{border-color:var(--pink);border-width:3px;box-shadow:4px 4px 0 var(--pink)}
+.item.ogi.pausa{border-color:var(--line);border-style:dashed;box-shadow:none}
+.item .v{margin-left:auto;flex:none;font-weight:700;color:var(--pink);font-size:15px}
+a.v{padding:10px 4px}
+.empty{padding:20px;border:2px dashed var(--line);border-radius:16px;text-align:center}
+.promo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.promo a{display:block;text-decoration:none;border:2px solid var(--line);border-radius:24px;padding:24px;background:var(--ink);color:var(--bg);box-shadow:5px 5px 0 var(--pink)}
+.promo a:nth-child(2),.promo a:nth-child(3),.promo a:nth-child(4){background:var(--card);color:var(--ink)}#kofiCard{background:#13c3ff;color:#141414}
+.promo a:nth-child(6){background:var(--pink);color:#fff;box-shadow:5px 5px 0 var(--line)}
+.promo h3{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.promo p{margin:0;font-size:16px}
+.year{background:var(--ink);color:var(--bg);border-block:2px solid var(--line)}
+.year h2{color:var(--bg)}
+.ybig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px;margin:18px 0 26px}
+.ybig b{display:block;font-family:"Archivo Black",sans-serif;font-size:clamp(48px,8vw,84px);line-height:1;color:var(--pink)}
+.ybig span{display:block;font-weight:700;font-size:18px}
+.ybig i{font-style:normal;opacity:.75;font-size:15px}
+.ytop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.ytop div{border:2px solid var(--bg);border-radius:16px;padding:14px 16px}
+.ytop small{display:block;font-size:14px;opacity:.75}
+.ytop strong{display:block;font-size:19px;line-height:1.2;margin:4px 0}
+.year .note{opacity:.7}
+.gam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.gcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:4px 4px 0 var(--line);display:flex;flex-direction:column;gap:8px}
+.gcard .pl{font-family:"Archivo Black",sans-serif;font-size:22px}
+.gcard .row{display:flex;align-items:center;gap:8px;border:2px dashed var(--line);border-radius:12px;padding:6px 6px 6px 12px;background:var(--soft)}
+.gcard .row b{margin-right:auto;font-size:18px;overflow-wrap:anywhere}
+.gcard .btn{min-height:44px;padding:8px 14px;font-size:14px;box-shadow:3px 3px 0 var(--line);flex:none}
+.gcard small{font-size:14px;opacity:.8}
+.favrow{margin-bottom:22px}
+.favrow h3{font-size:20px;margin-bottom:10px}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.strip a{flex:none;width:112px;scroll-snap-align:start;text-decoration:none}
+.strip img{width:112px;height:164px;object-fit:cover;border-radius:10px;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);display:block;background:var(--soft)}
+.strip span{display:block;font-size:13px;font-weight:700;line-height:1.25;margin-top:8px}
+.consiglia{background:var(--pink);color:#fff;border-block:2px solid var(--line)}
+.consiglia .sub,.consiglia .note{color:#fff}
+.cform{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:24px;padding:clamp(16px,4vw,32px);box-shadow:6px 6px 0 var(--line);max-width:720px;display:grid;gap:14px}
+.cform .note{color:var(--ink)}
+.quote{border:2px solid var(--line);border-radius:24px;background:var(--card);box-shadow:6px 6px 0 var(--pink);padding:clamp(20px,4vw,36px);max-width:820px;margin:0}
+.quote blockquote{margin:0;font-family:"Archivo Black",sans-serif;font-size:clamp(22px,3.4vw,34px);line-height:1.2}
+
+.quote figcaption{margin:14px 0 18px;font-weight:600}
+.qlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.qpick{display:block;text-align:left;border:2px solid var(--line);border-radius:24px;padding:24px;background:var(--card);color:var(--ink);box-shadow:5px 5px 0 var(--pink);cursor:pointer;font:inherit}
+.qpick:hover{transform:translate(-2px,-2px)}.qpick h3{font-size:clamp(22px,3vw,28px);margin:0 0 6px}.qpick p{margin:0}
+.qbox{border:2px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px);background:var(--card);box-shadow:6px 6px 0 var(--line);max-width:760px}
+.qbar{height:10px;border:2px solid var(--line);border-radius:99px;overflow:hidden;margin:0 0 18px}.qbar i{display:block;height:100%;background:var(--pink)}
+.qbox h3{font-size:clamp(22px,3.2vw,30px);margin:0 0 16px}
+.qopts{display:grid;gap:10px}.qopt{text-align:left;font:inherit;font-weight:600;font-size:17px;padding:14px 18px;border:2px solid var(--line);border-radius:16px;background:var(--soft);color:var(--ink);cursor:pointer}
+.qopt:hover{background:var(--bg)}.qopt.ok{background:#18b37e;color:#fff}.qopt.ko{background:var(--pink);color:#fff}.qopt:disabled{cursor:default}
+.qres .big{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,5vw,48px);color:var(--pink);margin:0 0 8px;line-height:1.1}
+.qfeed{min-height:1.4em;font-weight:700;margin:12px 0 0}
+.btn.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff}
+.storyprev{margin-top:20px;display:grid;gap:12px;justify-items:start}.storyprev img{width:min(260px,70vw);border:2px solid var(--line);border-radius:18px;box-shadow:5px 5px 0 var(--line)}
+.tipi{display:flex;flex-wrap:wrap;gap:10px}
+.tipi input{position:absolute;opacity:0}
+.tipi span{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:2px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer}
+.tipi input:checked+span{background:var(--ink);color:var(--bg)}
+.tipi input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
+.fld{display:grid;gap:6px;font-weight:700}
+.fld i{font-weight:400;font-style:normal;opacity:.7}
+.fld input,.fld textarea{font:16px Archivo,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.cerr{margin:0;color:#c4155c;font-weight:700;min-height:1em}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#141414;color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:760px){.hero .wrap,.about .wrap,.contact .box{grid-template-columns:minmax(0,1fr)}.art{max-width:200px;order:-1}nav .links a[href="#top"],nav .links a[href="#collabora"],nav .links a[href="#giochiamo"],nav .links a[href="#consigliami"]{display:none}nav .links a{padding:10px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="band"><div class="wrap"><a class="logo" href="#top" id="logo">@mr.montagner</a><div class="links"><a href="#top">Home</a><a href="#codici">Codici sconto</a><a href="#film">Le mie liste</a><a href="#quiz">Quiz</a><a href="#consigliami">Consigliami</a><a href="#giochiamo">Giochiamo</a><a href="#collabora">Collabora</a></div><div class="tools"><button class="ibtn" id="shareBtn" type="button" aria-label="Condividi la pagina" title="Condividi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button><button class="ibtn" id="themeBtn" type="button" aria-label="Cambia tema" title="Tema chiaro/scuro"></button></div></div></nav>
+
+<main class="view" id="v-home">
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1 id="name">Michael</h1>
+    <p class="handle" id="handle">@mr.montagner su TikTok, Instagram e Twitch</p>
+    <p class="bio" id="bio">Classe '99, attore amatoriale e amante dei libri e di tutto ciò che fa parte del mondo nerd!</p>
+    <div class="btns" id="social"></div>
+  </div>
+  <svg class="art" viewBox="0 0 400 460" role="img" aria-label="Illustrazione con un libro aperto, un controller, le maschere del teatro e un ciak">
+    <g style="stroke:var(--line);stroke-width:4;stroke-linejoin:round;stroke-linecap:round">
+      <!-- sfondo -->
+      <circle cx="200" cy="235" r="170" style="fill:var(--soft)"/>
+      <!-- ciak -->
+      <g transform="rotate(-10 290 110)">
+        <rect x="225" y="95" width="140" height="95" rx="8" style="fill:#262626"/>
+        <path d="M225 70 L365 70 L365 95 L225 95 Z" style="fill:#fff"/>
+        <path d="M245 70 L230 95 M275 70 L260 95 M305 70 L290 95 M335 70 L320 95 M365 70 L350 95" style="stroke-width:10;stroke:#262626"/>
+        <path d="M225 70 L365 70 L365 95 L225 95 Z" style="fill:none"/>
+        <line x1="240" y1="125" x2="350" y2="125" style="stroke:#fff;stroke-width:3"/>
+        <line x1="240" y1="155" x2="320" y2="155" style="stroke:#fff;stroke-width:3"/>
+      </g>
+      <!-- controller -->
+      <g transform="rotate(14 110 120)">
+        <path d="M45 110 Q50 80 85 80 L135 80 Q170 80 175 110 L185 160 Q188 185 165 185 Q150 185 140 165 L80 165 Q70 185 55 185 Q32 185 35 160 Z" style="fill:#13c3ff"/>
+        <path d="M72 112 v26 M59 125 h26" style="stroke-width:7"/>
+        <circle cx="148" cy="113" r="7" style="fill:#ff2e7e"/>
+        <circle cx="160" cy="132" r="7" style="fill:#ffd23f"/>
+        <circle cx="136" cy="132" r="7" style="fill:#18b37e"/>
+      </g>
+      <!-- maschere -->
+      <g transform="rotate(-8 300 280)">
+        <path d="M262 215 Q300 205 338 215 Q345 270 300 300 Q255 270 262 215 Z" style="fill:#ffd23f"/>
+        <path d="M280 240 q8 -8 16 0 M306 240 q8 -8 16 0" style="fill:none"/>
+        <path d="M280 262 Q301 285 322 262 Q301 272 280 262 Z" style="fill:#262626"/>
+      </g>
+      <g transform="rotate(14 330 320)">
+        <path d="M300 262 Q338 252 376 262 Q383 317 338 347 Q293 317 300 262 Z" style="fill:#ff2e7e"/>
+        <path d="M318 285 q8 8 16 0 M344 285 q8 8 16 0" style="fill:none"/>
+        <path d="M322 322 Q339 305 356 322" style="fill:none"/>
+      </g>
+      <!-- libro aperto -->
+      <path d="M60 330 Q125 300 195 330 L195 420 Q125 392 60 420 Z" style="fill:var(--card)"/>
+      <path d="M330 330 Q265 300 195 330 L195 420 Q265 392 330 420 Z" style="fill:var(--card)"/>
+      <path d="M50 340 L50 432 Q120 405 195 432 Q270 405 340 432 L340 340" style="fill:none"/>
+      <path d="M85 340 Q125 326 170 344 M85 360 Q125 346 170 364 M85 380 Q125 366 170 384" style="fill:none;stroke-width:3"/>
+      <path d="M220 344 Q265 326 305 340 M220 364 Q265 346 305 360 M220 384 Q265 366 305 380" style="fill:none;stroke-width:3"/>
+      <!-- scintille -->
+      <path d="M60 250 l6 -16 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 z" style="fill:#ffd23f"/>
+      <path d="M200 50 l4 -11 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 z" style="fill:#ff2e7e"/>
+      <path d="M215 250 l4 -11 l4 11 l11 4 l-11 4 l-4 11 l-4 -11 l-11 -4 z" style="fill:#13c3ff"/>
+    </g>
+  </svg>
+</div></header>
+
+<section class="band stats" aria-label="Numeri"><div class="wrap" id="stats"></div></section>
+
+<section class="band" aria-label="Pagine"><div class="wrap promo">
+  <a href="#codici"><h3>Codici sconto</h3><p id="promoCodes">I codici attivi da usare subito.</p></a>
+  <a href="#film"><h3>Le mie liste</h3><p id="promoLists">Film, libri e videogiochi: cosa ho visto, letto e giocato.</p></a>
+  <a href="https://www.amazon.it/hz/wishlist/ls/YP37H44SZG37?ref_=wl_share" target="_blank" rel="noopener" id="wishCard"><h3>La mia wishlist</h3><p>Le cose che desidero, su Amazon. Se vuoi farmi un regalo, parti da qui.</p></a>
+  <a href="https://store.steampowered.com/wishlist/id/simplyash/" target="_blank" rel="noopener"><h3>Wishlist videogiochi</h3><p>I giochi che vorrei: apri la mia lista dei desideri su Steam.</p></a>
+  <a href="https://ko-fi.com/mrmontagner" target="_blank" rel="noopener" id="kofiCard"><h3>Offrimi un caffè</h3><p>Se ti piacciono i miei contenuti puoi supportarmi su Ko-fi. Ogni caffè mi aiuta a crearne di nuovi!</p></a>
+  <a href="#quiz" id="quizCard"><h3>Quiz</h3><p>Che tipo di nerd sei? Quale protagonista del Feliciaverso? Mettiti alla prova!</p></a>
+  <a href="https://t.me/mrmontagnernews" target="_blank" rel="noopener" id="tgCard"><h3>News e avvisi</h3><p>Il mio canale Telegram con tutte le novità su TikTok, Twitch e altro.</p></a>
+</div></section>
+
+<section class="band" id="contenuti"><div class="wrap">
+  <h2>In questo periodo</h2>
+  <p class="sub">Cosa sto leggendo, guardando e giocando adesso. Tocca una scheda per vedere la lista completa.</p>
+  <div class="grid" id="now"></div>
+</div></section>
+
+<section class="band" id="preferiti"><div class="wrap">
+  <h2>I miei preferiti</h2>
+  <p class="sub">Tutto quello a cui ho dato 5 stelle.</p>
+  <div id="fav"></div>
+</div></section>
+
+<section class="band" id="citazioni"><div class="wrap">
+  <h2>Frasi dai miei libri</h2>
+  <p class="sub">Le frasi che ho sottolineato nei libri che ho letto. Ne trovi una diversa ogni volta.</p>
+  <figure class="quote"><blockquote id="qText"></blockquote><figcaption id="qBy"></figcaption>
+  <button class="btn" type="button" id="qNext">Un'altra frase</button></figure>
+</div></section>
+
+<section class="band consiglia" id="consigliami"><div class="wrap">
+  <h2>Consigliami qualcosa</h2>
+  <p class="sub">Un libro, un film o un gioco che secondo te devo provare? Scrivimelo qui: i consigli migliori finiscono nei miei video!</p>
+  <form id="cform" class="cform" novalidate>
+    <div class="tipi" role="radiogroup" aria-label="Cosa mi consigli">
+      <label><input type="radio" name="tipo" value="Libro" checked><span>Libro</span></label>
+      <label><input type="radio" name="tipo" value="Film" ><span>Film</span></label>
+      <label><input type="radio" name="tipo" value="Videogioco"><span>Videogioco</span></label>
+    </div>
+    <label class="fld">Titolo<input id="c-titolo" type="text" maxlength="120" placeholder="Es. Il nome della rosa" required></label>
+    <label class="fld">Perché dovrei provarlo? <i>(facoltativo)</i><textarea id="c-perche" rows="3" maxlength="500" placeholder="Raccontami in due righe"></textarea></label>
+    <label class="fld">Il tuo nome o @ <i>(facoltativo)</i><input id="c-nome" type="text" maxlength="60" placeholder="Così ti ringrazio nel video"></label>
+    <p class="cerr" id="cerr" role="alert"></p>
+    <div class="btns">
+      <button class="btn main" type="submit" id="c-ig">Invia su Instagram</button>
+      <a class="btn" id="c-mail" href="#">Invia per email</a>
+    </div>
+    <p class="note">"Invia su Instagram" copia il tuo consiglio e apre la chat con me: incollalo e invia.</p>
+  </form>
+</div></section>
+
+<section class="band year" id="anno"><div class="wrap">
+  <h2 id="annoT">Il mio 2026</h2>
+  <div class="ybig" id="ybig"></div>
+  <div class="ytop" id="ytop"></div>
+  <p class="note" id="annoNote"></p>
+</div></section>
+
+<section class="band" id="giochiamo"><div class="wrap">
+  <h2>Giochiamo insieme</h2>
+  <p class="sub">Aggiungimi come amico e facciamo una partita.</p>
+  <div class="gam" id="gam"></div>
+</div></section>
+
+<section class="band contact" id="collabora"><div class="wrap"><div class="box">
+  <div>
+    <h2>Collaboriamo</h2>
+    <p class="sub" style="margin-bottom:8px">Brand, locali e creator: scrivimi per collaborazioni, sponsorizzazioni o eventi.</p>
+    <p class="mail" id="mail">dipuortomichael45@gmail.com</p>
+    <div class="btns">
+      <button class="btn main" id="copyMail" type="button">Copia email</button>
+      <a class="btn" id="mailLink" href="mailto:dipuortomichael45@gmail.com">Scrivi una email</a>
+    </div>
+  </div>
+  <div>
+    <p style="font-weight:700;margin:0 0 12px">Condividi questa pagina</p>
+    <button class="btn" id="copyPage" type="button">Copia il link della pagina</button>
+    <p class="note">Mettilo nella bio di TikTok e Instagram: un solo link per tutto.</p>
+  </div>
+</div></div></section>
+
+</main>
+
+<main class="view" id="v-codici" hidden>
+<section class="band pagehead"><div class="wrap">
+  <h1>I miei codici sconto</h1>
+  <p>Tutti i codici attivi in un posto solo. Tocca il pulsante, il codice si copia e si apre il sito: incollalo al pagamento.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="codes" id="codes"></div>
+  
+</div></section>
+</main>
+
+<main class="view" id="v-quiz" hidden>
+<section class="band pagehead"><div class="wrap">
+  <h1>Quiz</h1>
+  <p>Scegli un quiz e mettiti alla prova. Alla fine puoi condividere il risultato!</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap" id="quizArea"></div></section>
+</main>
+
+<main class="view" id="v-liste" hidden>
+<section class="band pagehead"><div class="wrap">
+  <h1>Le mie liste</h1>
+  <p>Film visti, libri letti e videogiochi giocati, con quello che ho ancora in programma.</p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="ongoing"></div>
+  <div class="prog" id="prog"></div>
+  <div class="tools">
+    <div class="filters" id="filters"></div>
+    <label><span class="sr" style="position:absolute;left:-9999px">Cerca</span><input id="cerca" type="search" placeholder="Cerca un titolo"></label>
+  </div>
+  <ul class="list" id="list"></ul>
+  <p class="note"><span id="listNote">Film da Letterboxd, libri da Fable, videogiochi da Nintendo Switch, PlayStation e Steam.</span></p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap"><span id="foot">© Michael</span><span>Seguimi su TikTok, Instagram e Twitch</span></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* ===== MODIFICA QUI I TUOI DATI ===== */
+const DATI = {
+  nome: "Michael",
+  handle: "@mr.montagner",
+  bio: "Classe '99, attore amatoriale e amante dei libri e di tutto ciò che fa parte del mondo nerd!",
+  tiktok: "https://www.tiktok.com/@mr.montagner",
+  instagram: "https://www.instagram.com/mrmontagner.tv",
+  twitch: "https://www.twitch.tv/mrmontagner",
+  telegram: "https://t.me/mrmontagnernews",
+  kofi: "https://ko-fi.com/mrmontagner",
+  /* Profili gaming: aggiungi o togli righe. id = nome o codice da copiare, link facoltativo */
+  gaming: [
+    {p:"PlayStation",l:"ID PSN",id:"MichaelDiPuorto",link:"https://profile.playstation.com/MichaelDiPuorto"},
+    {p:"Nintendo Switch",l:"Codice amico",id:"SW-4997-1808-7568"},
+    {p:"Steam",l:"Codice amico",id:"221716294",nota:"Profilo SimplyAsh",link:"https://steamcommunity.com/id/simplyash/"}
+  ],
+  /* Il mio anno: aggiornato al 13/12/2026 da Fable e Letterboxd */
+  anno: {
+    y:2026, agg:"13 dicembre 2026",
+    big:[["8","libri letti","media 4,6 stelle"],["4","film visti","media 3,6 stelle"],["9","giorni di fila a leggere","la mia serie migliore"]],
+    top:[["Autrice più letta","Felicia Kingsley","4 libri"],["Genere preferito","Romance","5 libri su 8"],["Film migliori","Project Hail Mary e Nuremberg","★★★★½"],["Gioco del momento","Assassin's Creed Shadows","su PC"]]
+  },
+  email: "dipuortomichael45@gmail.com",
+  numeri: [["335","follower in totale"],["193","su TikTok"],["114","su Twitch"],["28","su Instagram"]],
+  temi: ["Recitazione e sketch","Libri e consigli di lettura","Il mondo nerd: film, serie, fumetti","Dietro le quinte"],
+  /* Codici sconto: scade nel formato AAAA-MM-GG, oppure "" se non scade. link "" se non c'è un sito */
+  codici: [
+    {brand:"Officina Studenti",sconto:"10% su tutto",codice:"26michaeld-10dic",scade:"2026-12-31",link:"https://www.appuntiofficinastudenti.com"}
+  ],
+  /* Importati il 12/12/2026: film da Letterboxd, libri da Fable (letti, in lettura con ora:true, da leggere), giochi da Nintendo Switch (attività di gioco, screenshot 13/12) e Steam (solo attività recente). Liste: fatto true = visto/letto/giocato, false = da fare. voto da 1 a 5, 0 se non c'è */
+  liste: {
+    film: [
+      {t:"Nuremberg",a:2025,fatto:true,voto:4.5},
+      {t:"No Place to Be Single",a:2026,fatto:true,voto:2},
+      {t:"The Devil Wears Prada 2",a:2026,fatto:true,voto:3.5},
+      {t:"Project Hail Mary",a:2026,fatto:true,voto:4.5},
+      {t:"The Voice of Hind Rajab",a:2025,fatto:true,voto:5},
+      {t:"Inside Out 2",a:2024,fatto:true,voto:4.5},
+      {t:"Diana: The Musical",a:2021,fatto:true,voto:4},
+      {t:"Where Is Anne Frank",a:2021,fatto:true,voto:5},
+      {t:"Mary Shelley",a:2017,fatto:true,voto:5},
+      {t:"Ponyo",a:2008,fatto:true,voto:4.5},
+      {t:"The Greatest Showman",a:2017,fatto:false,voto:0},
+      {t:"Barbie",a:2023,fatto:false,voto:0},
+      {t:"Wonka",a:2023,fatto:false,voto:0}
+    ],
+    libri: [
+      {t:"Ti aspetto a Central Park",a:"Felicia Kingsley",fatto:false,ora:true,voto:0},
+      {t:"Wicked",a:"Gregory Maguire",fatto:true,voto:4.5},
+      {t:"Non è un paese per single",a:"Felicia Kingsley",fatto:true,voto:5},
+      {t:"Cosa si prova",a:"Stefania Bertola, Sophie Kinsella",fatto:true,voto:5},
+      {t:"Miss Bee e il principe d'inverno",a:"Alessia Gazzola",fatto:true,voto:4.5},
+      {t:"Appuntamento in terrazzo",a:"Felicia Kingsley",fatto:true,voto:4},
+      {t:"La verità è che non ti odio abbastanza",a:"Felicia Kingsley",fatto:true,voto:4.5},
+      {t:"Miss Bee e il cadavere in biblioteca",a:"Alessia Gazzola",fatto:true,voto:4.75},
+      {t:"La fabbrica di cioccolato",a:"Roald Dahl",fatto:true,voto:3},
+      {t:"I Was Born for This",a:"Alice Oseman",fatto:true,voto:4.75},
+      {t:"Heartstopper: Volume 3",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Matrimonio di convenienza",a:"Felicia Kingsley",fatto:true,voto:4},
+      {t:"Solitaire. Senza nuvole",a:"Alice Oseman",fatto:true,voto:4},
+      {t:"Il Piccolo Principe",a:"Antoine de Saint-Exupéry",fatto:true,voto:5},
+      {t:"Canto di Natale",a:"Charles Dickens",fatto:true,voto:5},
+      {t:"Colpa delle stelle",a:"John Green",fatto:true,voto:0},
+      {t:"La lettera perduta",a:"Manuela Santoni",fatto:true,voto:4},
+      {t:"Il mio regalo inaspettato",a:"Felicia Kingsley",fatto:true,voto:4.5},
+      {t:"Bugiarde si diventa",a:"Felicia Kingsley",fatto:true,voto:4.75},
+      {t:"Prima regola: non innamorarsi",a:"Felicia Kingsley",fatto:true,voto:4.75},
+      {t:"Heartstopper #5",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Romeo e Giulietta",a:"William Shakespeare",fatto:true,voto:3.5},
+      {t:"Due cuori in affitto",a:"Felicia Kingsley",fatto:true,voto:5},
+      {t:"Una Cenerentola a Manhattan",a:"Felicia Kingsley",fatto:true,voto:5},
+      {t:"Heartstopper #4",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Stronze si nasce",a:"Felicia Kingsley",fatto:true,voto:3.5},
+      {t:"Nick e Charlie",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Milena insegnami la felicità",a:"Megi Bulla",fatto:true,voto:5},
+      {t:"Il Principe e la Sarta",a:"Jen Wang",fatto:true,voto:5},
+      {t:"La mia ciclotimia ha la coda rossa",a:"Lou Lubie",fatto:true,voto:5},
+      {t:"La casa sul mare celeste",a:"TJ Klune",fatto:false,voto:0},
+      {t:"La caccia alle streghe in Europa",a:"Brian P. Levack",fatto:false,voto:0},
+      {t:"Il giro del mondo in 80 giorni",a:"Jules Verne",fatto:false,voto:0},
+      {t:"Harry Potter and the Philosopher’s Stone",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"I dolori del giovane Werther",a:"Johann Wolfgang von Goethe",fatto:false,voto:0},
+      {t:"Il libro che la tua chiesa non ti farebbe mai leggere",a:"Tim C. Leedom",fatto:false,voto:0},
+      {t:"Storia di una gabbianella e del gatto che le insegnò a volare",a:"Luis Sepúlveda",fatto:false,voto:0},
+      {t:"Chiamami col tuo nome",a:"André Aciman",fatto:false,voto:0},
+      {t:"Frankenstein ovvero il moderno \"Prometeo\"",a:"Mary Wollstonecraft Shelley",fatto:false,voto:0},
+      {t:"Sei personaggi in cerca d'autore; Enrico IV",a:"Luigi Pirandello",fatto:false,voto:0},
+      {t:"Harry Potter e l'Ordine della Fenice",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Hunger Games",a:"Suzanne Collins",fatto:false,voto:0},
+      {t:"La ragazza di fuoco",a:"Suzanne Collins",fatto:false,voto:0},
+      {t:"Ragione e sentimento",a:"Jane Austen",fatto:false,voto:0},
+      {t:"David Copperfield",a:"Charles Dickens",fatto:false,voto:0},
+      {t:"La morte dei re",a:"Bernard Cornwell",fatto:false,voto:0},
+      {t:"Le avventure di Norvy",a:"Kiria Eternalove",fatto:false,voto:0},
+      {t:"Brotherhood (Assassin's Creed, #2)",a:"Oliver Bowden",fatto:false,voto:0},
+      {t:"La società segreta degli eretici",a:"Ilaria Beltramme",fatto:false,voto:0},
+      {t:"Orgoglio e pregiudizio",a:"Jane Austen",fatto:false,voto:0},
+      {t:"La coscienza di Zeno",a:"Italo Svevo",fatto:false,voto:0},
+      {t:"The Borgia Ring",a:"Michael White",fatto:false,voto:0},
+      {t:"Ai confini del fiume Stige",a:"Michelle Kulwicki",fatto:false,voto:0},
+      {t:"The Hunchback of Notre-Dame",a:"Victor Hugo",fatto:false,voto:0},
+      {t:"Il lavoro dell'attore sul personaggio",a:"Constantin Stanislavski",fatto:false,voto:0},
+      {t:"Il giardino segreto",a:"Frances Hodgson Burnett",fatto:false,voto:0},
+      {t:"The Danish Girl",a:"David Ebershoff",fatto:false,voto:0},
+      {t:"Gente di Dublino",a:"James Joyce",fatto:false,voto:0},
+      {t:"La signora delle camelie",a:"Alexandre Dumas fils",fatto:false,voto:0},
+      {t:"Storia segreta della Santa Inquisizione",a:"Claudio Rendina",fatto:false,voto:0},
+      {t:"Harry Potter e la pietra filosofale",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Harry Potter e i doni della morte",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Harry Potter e la camera dei segreti",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Il cavaliere inesistente",a:"Italo Calvino",fatto:false,voto:0},
+      {t:"Il canto della rivolta",a:"Suzanne Collins",fatto:false,voto:0},
+      {t:"Il castello di Otranto",a:"Horace Walpole",fatto:false,voto:0},
+      {t:"L'arciere di Azincourt",a:"Bernard Cornwell",fatto:false,voto:0},
+      {t:"Jeremy e la farfalla che volava in inverno",a:"Alessandro Chelo",fatto:false,voto:0},
+      {t:"Giulio Cesare",a:"William Shakespeare",fatto:false,voto:0},
+      {t:"Il ritratto di Dorian Gray",a:"Oscar Wilde",fatto:false,voto:0},
+      {t:"L'interpretazione dei sogni",a:"Sigmund Freud",fatto:false,voto:0},
+      {t:"Alice nel paese delle meraviglie e Attraverso lo specchio",a:"Lewis Carroll",fatto:false,voto:0},
+      {t:"Uno, nessuno e centomila",a:"Luigi Pirandello",fatto:false,voto:0},
+      {t:"PaperDante",a:"Walt Disney Company",fatto:false,voto:0}
+    ],
+    /* Wishlist videogiochi: t titolo, a piattaforma, link (facoltativo) alla pagina dello store */
+    desideri: [],
+    giochi: [
+      {t:"Assassin's Creed Shadows",a:"PC",fatto:false,ora:true,voto:0},
+      {t:"Super Smash Bros. Ultimate",a:"Switch · 7 ore",fatto:true,voto:0},
+      {t:"Tomodachi Life: Una vita da sogno",a:"Switch · 9 ore",fatto:true,voto:0},
+      {t:"Virtual Boy – Nintendo Classics",a:"Switch · poco tempo",fatto:true,voto:0},
+      {t:"SEGA Mega Drive – Nintendo Switch Online",a:"Switch · poco tempo",fatto:true,voto:0},
+      {t:"Game Boy – Nintendo Classics",a:"Switch · poco tempo",fatto:true,voto:0},
+      {t:"Animal Crossing: New Horizons",a:"Switch · 50 ore",fatto:true,voto:0},
+      {t:"Mario + Rabbids Sparks of Hope",a:"Switch · 3 ore",fatto:true,voto:0},
+      {t:"DreamWorks All-Star Kart Racing",a:"Switch · poco tempo",fatto:true,voto:0},
+      {t:"Tetris 99",a:"Switch · 1 ora",fatto:true,voto:0},
+      {t:"Palia",a:"Switch · poco tempo",fatto:true,voto:0},
+      {t:"Ring Fit Adventure",a:"Switch · 1 ora",fatto:true,voto:0},
+      {t:"Unpacking",a:"Switch · 2 ore",fatto:true,voto:0},
+      {t:"Two Point Campus",a:"Switch · poco tempo",fatto:true,voto:0},
+      {t:"Just Dance 2021",a:"Switch · 4 ore",fatto:true,voto:0},
+      {t:"Yakuza 3",a:"PlayStation",fatto:true,voto:0},
+      {t:"Assassin's Creed Mirage",a:"PlayStation",fatto:true,voto:0},
+      {t:"Marvel's Spider-Man 2",a:"PlayStation",fatto:true,voto:0},
+      {t:"Spyro Reignited Trilogy",a:"PlayStation",fatto:true,voto:0},
+      {t:"Heavy Rain",a:"PlayStation",fatto:true,voto:0},
+      {t:"Kingdom Hearts III",a:"PlayStation",fatto:true,voto:0},
+      {t:"Mask of Mists",a:"PlayStation",fatto:true,voto:0},
+      {t:"My Aunt is a Witch",a:"PlayStation",fatto:true,voto:0},
+      {t:"Watch Dogs",a:"PlayStation",fatto:true,voto:0},
+      {t:"Tomb Raider Definitive Edition",a:"PlayStation",fatto:true,voto:0},
+      {t:"King's Quest",a:"PlayStation",fatto:true,voto:0},
+      {t:"South Park: Il Bastone della Verit\u00e0",a:"PlayStation",fatto:true,voto:0},
+      {t:"Brawlhalla",a:"PlayStation",fatto:true,voto:0},
+      {t:"Minecraft",a:"PlayStation",fatto:true,voto:0},
+      {t:"WipEout Omega Collection",a:"PlayStation",fatto:true,voto:0},
+      {t:"Bloodborne",a:"PlayStation",fatto:true,voto:0},
+      {t:"Dragon Age: Inquisition",a:"PlayStation",fatto:true,voto:0},
+      {t:"The Last of Us Remastered",a:"PlayStation",fatto:true,voto:0},
+      {t:"Stories: The Path of Destinies",a:"PlayStation",fatto:true,voto:0},
+      {t:"Grand Theft Auto V",a:"PlayStation",fatto:true,voto:0},
+      {t:"Rayman Legends",a:"PlayStation",fatto:true,voto:0},
+      {t:"Assassin's Creed II",a:"PC",fatto:true,voto:0},
+      {t:"Assassin's Creed Brotherhood",a:"PC",fatto:true,voto:0},
+      {t:"Assassin's Creed Revelations",a:"PC",fatto:true,voto:0},
+      {t:"Kingdom Hearts HD 1.5 + 2.5 ReMIX",a:"Steam · 3,8 ore",fatto:false,pausa:true,voto:0},
+      {t:"Among Us",a:"Steam · 3,5 ore",fatto:true,voto:0}
+    ]
+  }
+};
+/* ==================================== */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ico={
+  TikTok:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.2a2.5 2.5 0 1 0 1.6 2.3V3h3.1z"/></svg>',
+  Twitch:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2 2.5 6v14H7v2.5h2.5L12 20h3.5l5-5V2zm15 12-3 3h-4l-2.5 2.5V17H6V4h13z"/><path d="M15.5 7.5h2v5h-2zm-5 0h2v5h-2z"/></svg>',
+  Kofi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M10.5 15.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z" fill="currentColor" stroke="none"/></svg>',
+  Telegram:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.4 4.7 3.5c.7.5 1.7.1 1.9-.7l3-15.3c.2-1-.8-1.9-1.8-1.5zM9.8 14.2l-.5 4-1.4-4.6 10.3-6.6z"/></svg>',
+  Instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'
+};
+const link=s=>s==="TikTok"?DATI.tiktok:s==="Twitch"?DATI.twitch:DATI.instagram;
+
+$("name").textContent=DATI.nome;
+$("logo").textContent=DATI.handle;
+$("handle").textContent=DATI.handle+" su TikTok, Instagram e Twitch";
+$("bio").textContent=DATI.bio;
+$("foot").textContent="© "+DATI.nome;
+$("mail").textContent=DATI.email;
+$("mailLink").href="mailto:"+DATI.email;
+$("social").innerHTML=["TikTok","Instagram","Twitch"].map((s,i)=>`<a class="btn${i?"":" main"}" href="${esc(link(s))}" target="_blank" rel="noopener">${ico[s]}Seguimi su ${s}</a>`).join("")+`<a class="btn" href="${esc(DATI.telegram)}" target="_blank" rel="noopener">${ico.Telegram}Canale Telegram</a><a class="btn kofi" href="${esc(DATI.kofi)}" target="_blank" rel="noopener">${ico.Kofi}Offrimi un caffè</a>`;
+$("stats").innerHTML=DATI.numeri.map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+
+/* ---- codici ---- */
+const oggi=new Date();oggi.setHours(0,0,0,0);
+const giorno=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fmt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+const cod=DATI.codici.map(c=>({...c,old:c.scade&&giorno(c.scade)<oggi})).sort((a,b)=>a.old-b.old);
+const attivi=cod.filter(c=>!c.old).length;
+$("promoCodes").textContent=attivi===0?"Nuovi codici in arrivo.":attivi===1?"1 codice attivo da usare subito.":attivi+" codici attivi da usare subito.";
+$("codes").innerHTML=cod.length?"":'<p class="empty">Al momento non ci sono codici attivi: torna a trovarmi presto!</p>';
+if(cod.length)$("codes").innerHTML=cod.map((c,i)=>`<article class="code${c.old?" old":""}">
+  <span class="brand">${esc(c.brand)}</span>
+  <span class="off">${esc(c.sconto)}</span>
+  <div class="cbox"><b>${esc(c.codice)}</b>${c.old?"":c.link?`<a class="btn main" href="${esc(c.link)}" target="_blank" rel="noopener" data-copy="${i}" aria-label="Copia il codice e apri il sito">Copia e apri</a>`:`<button class="btn main" type="button" data-copy="${i}">Copia codice</button>`}</div>
+  <p class="small">${c.old?"Scaduto il "+fmt(giorno(c.scade)):c.scade?"Valido fino al "+fmt(giorno(c.scade)):"Sempre valido"}</p>
+</article>`).join("");
+$("codes").addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b)copy(cod[b.dataset.copy].codice,"Codice copiato")});
+
+/* ---- liste ---- */
+const COVERS=new Set(/*COVERS*/["film-barbie","film-diana-the-musical","film-inside-out-2","film-mary-shelley","film-no-place-to-be-single","film-nuremberg","film-ponyo","film-project-hail-mary","film-the-devil-wears-prada-2","film-the-greatest-showman","film-the-voice-of-hind-rajab","film-where-is-anne-frank","film-wonka","giochi-among-us","giochi-animal-crossing-new-horizons","giochi-assassin-s-creed-brotherhood","giochi-assassin-s-creed-ii","giochi-assassin-s-creed-mirage","giochi-assassin-s-creed-revelations","giochi-assassin-s-creed-shadows","giochi-bloodborne","giochi-brawlhalla","giochi-dragon-age-inquisition","giochi-dreamworks-all-star-kart-racing","giochi-grand-theft-auto-v","giochi-heavy-rain","giochi-just-dance-2021","giochi-king-s-quest","giochi-kingdom-hearts-hd-1-5-2-5-remix","giochi-kingdom-hearts-iii","giochi-mario-rabbids-sparks-of-hope","giochi-marvel-s-spider-man-2","giochi-palia","giochi-rayman-legends","giochi-ring-fit-adventure","giochi-south-park-il-bastone-della-verita","giochi-spyro-reignited-trilogy","giochi-super-smash-bros-ultimate","giochi-tetris-99","giochi-the-last-of-us-remastered","giochi-tomb-raider-definitive-edition","giochi-tomodachi-life-una-vita-da-sogno","giochi-two-point-campus","giochi-unpacking","giochi-watch-dogs","giochi-wipeout-omega-collection","giochi-yakuza-3","libri-ai-confini-del-fiume-stige","libri-alice-nel-paese-delle-meraviglie-e-attraverso-lo-specchio","libri-appuntamento-in-terrazzo","libri-brotherhood-assassin-s-creed-2","libri-bugiarde-si-diventa","libri-canto-di-natale","libri-chiamami-col-tuo-nome","libri-cosa-si-prova","libri-david-copperfield","libri-due-cuori-in-affitto","libri-frankenstein-ovvero-il-moderno-prometeo","libri-gente-di-dublino","libri-giulio-cesare","libri-harry-potter-and-the-philosophers-stone","libri-harry-potter-e-i-doni-della-morte","libri-harry-potter-e-l-ordine-della-fenice","libri-harry-potter-e-la-camera-dei-segreti","libri-harry-potter-e-la-pietra-filosofale","libri-heartstopper-4","libri-heartstopper-5","libri-heartstopper-volume-3","libri-hunger-games","libri-i-dolori-del-giovane-werther","libri-i-was-born-for-this","libri-il-canto-della-rivolta","libri-il-castello-di-otranto","libri-il-cavaliere-inesistente","libri-il-giardino-segreto","libri-il-giro-del-mondo-in-80-giorni","libri-il-lavoro-dell-attore-sul-personaggio","libri-il-libro-che-la-tua-chiesa-non-ti-farebbe-mai-leggere","libri-il-mio-regalo-inaspettato","libri-il-piccolo-principe","libri-il-principe-e-la-sarta","libri-il-ritratto-di-dorian-gray","libri-jeremy-e-la-farfalla-che-volava-in-inverno","libri-l-arciere-di-azincourt","libri-l-interpretazione-dei-sogni","libri-la-caccia-alle-streghe-in-europa","libri-la-casa-sul-mare-celeste","libri-la-coscienza-di-zeno","libri-la-fabbrica-di-cioccolato","libri-la-lettera-perduta","libri-la-mia-ciclotimia-ha-la-coda-rossa","libri-la-morte-dei-re","libri-la-ragazza-di-fuoco","libri-la-signora-delle-camelie","libri-la-societa-segreta-degli-eretici","libri-la-verita-e-che-non-ti-odio-abbastanza","libri-le-avventure-di-norvy","libri-matrimonio-di-convenienza","libri-milena-insegnami-la-felicita","libri-miss-bee-e-il-cadavere-in-biblioteca","libri-miss-bee-e-il-principe-d-inverno","libri-nick-e-charlie","libri-non-e-un-paese-per-single","libri-orgoglio-e-pregiudizio","libri-paperdante","libri-prima-regola-non-innamorarsi","libri-ragione-e-sentimento","libri-romeo-e-giulietta","libri-sei-personaggi-in-cerca-d-autore-enrico-iv","libri-solitaire-senza-nuvole","libri-storia-di-una-gabbianella-e-del-gatto-che-le-insegno-a-volar","libri-storia-segreta-della-santa-inquisizione","libri-stronze-si-nasce","libri-the-borgia-ring","libri-the-danish-girl","libri-the-hunchback-of-notre-dame","libri-ti-aspetto-a-central-park","libri-una-cenerentola-a-manhattan","libri-uno-nessuno-e-centomila","libri-wicked"]);
+const slug=(c,t)=>c+"-"+String(t).normalize("NFKD").replace(/[^\x00-\x7f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60);
+const cover=(c,t)=>{const k=slug(c,t);return COVERS.has(k)?"covers/"+k+".jpg":""};
+const CITAZIONI=[
+  {f:"«Molto bene. Il mio nome è Graziana Armaroli Ricasoli, ma tutti mi chiamano Graziella». «Grazie al caz…»",l:"Non è un paese per single",a:"Felicia Kingsley"},
+  {f:"«Ve lo garantiscoooo! Capitoooo?»",l:"Non è un paese per single",a:"Felicia Kingsley"},
+  {f:"«Chi è ambizioso vive, chi non ha obiettivi esiste».",l:"Non è un paese per single",a:"Felicia Kingsley"},
+  {f:"«Bellissime, altissime, purissime e levissime».",l:"Non è un paese per single",a:"Felicia Kingsley"},
+  {f:"«La strada per il cuore di una donna passa dal sorriso. La bellezza sfiorisce, i soldi finiscono, ma se sai strappare un sorriso alla tua donna, non ti lascerà mai».",l:"Non è un paese per single",a:"Felicia Kingsley"},
+  {f:"«È normale, non puoi sapere quanto è duro finché non ci sei dentro».",l:"Non è un paese per single",a:"Felicia Kingsley"},
+  {f:"«Gioia, o questo, o entri nudo con un puntale infilato sul tuo alberello, chiaro?»",l:"Il mio regalo inaspettato",a:"Felicia Kingsley"},
+  {f:"«One more night, I wish we could stay together one more night. Alone is dark outside, shine on me from above with your light».",l:"Il mio regalo inaspettato",a:"Felicia Kingsley"},
+  {f:"licenzematrimonialiepompefunebri.com",l:"Il mio regalo inaspettato",a:"Felicia Kingsley"},
+  {f:"«McFlurry», sparo su due piedi. «Crispy McBacon», risponde Kyle.",l:"Il mio regalo inaspettato",a:"Felicia Kingsley"},
+  {f:"«Dopo stanotte mi sono reso conto che c’è tanto amore e tanta bellezza intorno a me, solo che io non la vedevo, concentrato com’ero a commiserarmi. Con voi ho imparato che da soli non siamo nulla, ma se siamo uniti, se facciamo le cose insieme, possiamo cambiare tutto quello che non va. Io voglio cambiare».",l:"Il mio regalo inaspettato",a:"Felicia Kingsley"},
+  {f:"«Questa è la casa di tutti: sia di chi lì, in quella mangiatoia, vede il figlio di Dio, sia di chi vede il figlio di una mamma single».",l:"Il mio regalo inaspettato",a:"Felicia Kingsley"}
+]
+const QUIZ=[
+  {id:"nerd",n:"Che tipo di nerd sei?",d:"5 domande per scoprire che nerd si nasconde in te.",tipo:"profilo",
+   dom:[
+    {q:"È sabato sera e piove. Cosa fai?",r:[["Mi butto sul divano con un libro","L"],["Accendo la console","G"],["Maratona di film","C"],["Prove per uno spettacolo con gli amici","A"]]},
+    {q:"Il regalo perfetto per te è…",r:[["Un'edizione speciale del mio libro preferito","L"],["Un gioco nuovo appena uscito","G"],["Un abbonamento al cinema","C"],["I biglietti per un musical","A"]]},
+    {q:"Un personaggio ti colpisce quando…",r:[["Ha una storia che mi fa piangere","L"],["Ha mosse e poteri fortissimi","G"],["Ha una scena che resta nella storia","C"],["Lo vorrei interpretare io","A"]]},
+    {q:"Il tuo posto ideale è…",r:[["Una libreria piena di scaffali","L"],["La mia postazione da gioco","G"],["L'ultima fila al cinema","C"],["Il palco, sotto le luci","A"]]},
+    {q:"Cosa ti fa dire \"ancora 5 minuti\"?",r:[["Ancora un capitolo","L"],["Ancora una partita","G"],["Ancora un episodio","C"],["Ancora una prova della scena","A"]]}],
+   esiti:{
+    L:{t:"Il Topo di Biblioteca",d:"Per te una storia vale più di mille notifiche. Dai un'occhiata ai libri che ho letto: magari trovi il prossimo!",h:"#libri",b:"Vedi i miei libri"},
+    G:{t:"Il Gamer Leggendario",d:"Controller in mano e via! Aggiungimi su PlayStation, Switch o Steam e giochiamo insieme.",h:"#giochiamo",b:"Giochiamo insieme"},
+    C:{t:"Il Cinefilo da Divano",d:"Popcorn pronti e luci spente. Guarda i film che ho visto e quelli che voglio vedere.",h:"#film",b:"Vedi i miei film"},
+    A:{t:"L'Artista da Palcoscenico",d:"Hai il teatro nel sangue, proprio come me! Seguimi su TikTok per vedermi recitare.",h:"tiktok",b:"Seguimi su TikTok"}}},
+  {id:"feliciaverso",n:"Quale protagonista del Feliciaverso sei?",d:"6 domande per scoprire chi saresti in un romanzo di Felicia Kingsley.",tipo:"profilo",
+   dom:[
+    {q:"Il tuo lavoro dei sogni?",r:[["Qualcosa di creativo: scrivere, truccare, inventare storie","JRSK"],["Fare carriera e arrivare in cima","WNAU"],["Scoprire la verità e i segreti degli altri","OXM"],["Qualcosa di concreto, con le mani e con la gente","EFU"]]},
+    {q:"Il tuo difetto più grande?",r:[["Sono testarda e devo sempre avere l'ultima parola","NSKW"],["Ogni tanto dico qualche bugia di troppo","CYM"],["Mi sento sempre la seconda scelta","ARC"],["Vivo con la testa in un altro secolo","BJE"]]},
+    {q:"La tua serata ideale?",r:[["Un gala elegante, tutti gli occhi su di me","XNJ"],["Una cena in un ristorante di famiglia","UEF"],["Divano, coperta e un buon libro","BRW"],["Un piano segreto da mettere in atto","YMO"]]},
+    {q:"Dove vorresti vivere?",r:[["A Manhattan, tra grattacieli e caffè","RXW"],["In una villa negli Hamptons","SK"],["In una tenuta tra le colline del Chianti","EU"],["Nella neve della Scozia o tra i castelli inglesi","FJB"],["Sotto i riflettori, tra Washington e Hollywood","NO"]]},
+    {q:"In amore sei…",r:[["Prima nemici, poi innamorati: adoro i battibecchi","SKWX"],["Da ritorno di fiamma: gli ex non si scordano mai","F"],["Pronta a fingere, pur di ottenere ciò che voglio","JC"],["Prima regola: non innamorarsi!","YMO"],["In attesa del mio principe azzurro","RABE"]]},
+    {q:"La tua arma segreta?",r:[["L'ironia","KSN"],["L'astuzia","YMC"],["Il cuore grande","AFER"],["L'ambizione","UWO"],["Lo stile e il fascino","XJB"]]}],
+   esiti:{
+    J:{t:"Jemma",d:"Truccatrice teatrale piena di fantasia, pronta a un matrimonio di convenienza pur di non perdere l'eredità. Da \"Matrimonio di convenienza\"."},
+    A:{t:"Allegra Hill",d:"Brillante, onesta e altruista, ma sempre la seconda. Finché non arriva la sua occasione. Da \"Stronze si nasce\"."},
+    R:{t:"Riley",d:"Sognatrice e tenace, tra lavori precari e una matrigna impossibile. Da \"Una Cenerentola a Manhattan\"."},
+    S:{t:"Summer",d:"Aspirante sceneggiatrice californiana che non si lascia mettere i piedi in testa da nessuno. Da \"Due cuori in affitto\"."},
+    X:{t:"Lexi Sloan",d:"Ereditiera dell'Upper East Side che perde tutto e deve ricominciare da capo. Da \"La verità è che non ti odio abbastanza\"."},
+    Y:{t:"Silvye",d:"Truffatrice di famiglia con due regole: niente carboidrati e niente amore. Da \"Prima regola: non innamorarsi\"."},
+    F:{t:"Freya",d:"Organizzatissima, finché la neve non la blocca con il suo ex proprio a Natale. Da \"Il mio regalo inaspettato\"."},
+    C:{t:"Charlotte Taylor",d:"Stanca di essere \"quella brava\", decide di fingersi un'altra. Da \"Bugiarde si diventa\"."},
+    E:{t:"Elisa",d:"Appassionata e legata alla sua terra, tra vigne e vino nel Chianti. Da \"Non è un paese per single\"."},
+    W:{t:"Victoria Wender",d:"Editor texana brillante e ambiziosa, pronta a sfidare il suo rivale. Da \"Ti aspetto a Central Park\"."},
+    B:{t:"Rebecca Sheridan",d:"Romantica d'altri tempi che sogna la Londra dell'Ottocento. E ci finisce davvero! Da \"Una ragazza d'altri tempi\"."},
+    U:{t:"Julia Villa",d:"Determinata a guidare il ristorante di famiglia, con o senza aiuto. Da \"Una conquista fuori menù\"."},
+    O:{t:"Sofia Cortez",d:"Sogna il giornalismo d'inchiesta ma si ritrova a scrivere gossip. Da \"Mezzanotte a Parigi\" e \"Scandalo a Hollywood\"."},
+    N:{t:"Nicole Clark",d:"Deputata con ideali chiari e la lingua tagliente. Da \"First Lady per caso\"."},
+    M:{t:"Nick Montecristo",d:"Ladro d'arte colto e affascinante, sempre un passo avanti. Da \"Prima regola: non innamorarsi\" e \"L'amante perduta di Shakespeare\"."},
+    K:{t:"Blake Avery",d:"Scrittore ribelle e caotico, autore di bestseller con un caratterino. Da \"Due cuori in affitto\", \"Innamorati pazzi\" e \"Lo Spezzacuori\"."}}},
+  {id:"cultura",n:"Quiz di cultura nerd",d:"6 domande tra libri, videogiochi e classici. Quante ne indovini?",tipo:"punti",
+   dom:[
+    {q:"Chi ha scritto Il Signore degli Anelli?",r:["J.R.R. Tolkien","C.S. Lewis","J.K. Rowling"],c:0},
+    {q:"Come si chiama l'eroe con la tunica verde di The Legend of Zelda?",r:["Zelda","Link","Ganon"],c:1},
+    {q:"In quale città è ambientato Romeo e Giulietta?",r:["Venezia","Firenze","Verona"],c:2},
+    {q:"Quale azienda ha creato Super Mario?",r:["Sega","Nintendo","Sony"],c:1},
+    {q:"In che anno è uscita la prima PlayStation in Giappone?",r:["1994","1998","2000"],c:0},
+    {q:"Chi ha scritto Heartstopper?",r:["John Green","Alice Oseman","Rick Riordan"],c:1}],
+   esiti:[[0,"Si ricomincia!","Niente paura: dai un'occhiata alle mie liste e riprova."],[3,"Niente male!","Hai una buona base nerd. Ancora un po' di allenamento!"],[5,"Nerd vero!","Quasi tutte giuste, complimenti!"],[6,"Leggenda nerd!","Tutte giuste! Fai uno screenshot e taggami."]]},
+  {id:"indovina",n:"Indovina il gioco",d:"5 indizi, 5 videogiochi. Riconosci quelli che ho giocato?",tipo:"punti",
+   dom:[
+    {q:"Un'isola deserta da sistemare e un tanuki a cui ripagare un debito.",r:["Animal Crossing: New Horizons","Minecraft","Palia"],c:0},
+    {q:"Assassini e samurai nel Giappone feudale.",r:["Ghost of Tsushima","Assassin's Creed Shadows","Sekiro"],c:1},
+    {q:"Blocchi che cadono e 98 avversari da battere.",r:["Puyo Puyo","Tetris 99","Fall Guys"],c:1},
+    {q:"Un idraulico baffuto e dei conigli pazzi in missione tra le galassie.",r:["Mario + Rabbids Sparks of Hope","Super Mario Galaxy","Rayman Legends"],c:0},
+    {q:"Un assassino fiorentino nell'Italia del Rinascimento.",r:["Assassin's Creed II","Dante's Inferno","Assassin's Creed Unity"],c:0}],
+   esiti:[[0,"Gioco da rifare!","Guarda la mia lista di videogiochi e riprova."],[3,"Bravo!","Riconosci un bel po' di giochi."],[5,"Gamer esperto!","Tutti indovinati! Aggiungimi e giochiamo insieme."]]}
+];
+const L={film:{n:"Film",si:"visti",no:"da vedere"},libri:{n:"Libri",si:"letti",no:"da leggere",ora:"In lettura ora"},giochi:{n:"Videogiochi",si:"giocati",no:"da giocare",ora:"In gioco ora"}};
+let cur="film",filt="tutti";
+const stelle=v=>v?"★".repeat(Math.floor(v))+(v%1?"½":""):"";
+function drawList(){
+  const all=DATI.liste[cur]||[],k=L[cur],q=$("cerca").value.trim().toLowerCase();
+  $("tabs").innerHTML=Object.keys(L).map(x=>`<button class="tab" role="tab" type="button" id="tab-${x}" aria-selected="${x===cur}" data-t="${x}">${L[x].n}</button>`).join("");
+  const done=all.filter(i=>i.fatto).length,pc=all.length?Math.round(done/all.length*100):0;
+  if(k.wish){
+    $("prog").innerHTML=!all.length?"":`<p>${all.length} ${all.length===1?"gioco che vorrei":"giochi che vorrei"}. Se vuoi farmi un regalo, parti da qui!</p><a class="btn main" href="https://store.steampowered.com/wishlist/id/simplyash/" target="_blank" rel="noopener" style="margin-top:8px">Apri la wishlist su Steam</a>`;
+    $("filters").innerHTML="";
+    const r2=all.filter(i=>!q||String(i.t).toLowerCase().includes(q));
+    $("list").innerHTML=r2.length?r2.map(i=>`<li class="item">${cover("desideri",i.t)?`<span class="cov"><img src="${cover("desideri",i.t)}" alt="" loading="lazy"></span>`:""}<span class="chk" aria-hidden="true" style="border-color:var(--pink)${cover("desideri",i.t)?";display:none":""}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="var(--pink)"/></svg></span><span><span class="t">${esc(i.t)}</span><span class="m">${esc(i.a??"")}</span></span>${i.link?`<a class="v" href="${esc(i.link)}" target="_blank" rel="noopener">Vedi</a>`:""}</li>`).join(""):'<li class="empty">La wishlist dei videogiochi è in preparazione: torna presto!</li>';
+    return;
+  }
+  $("prog").innerHTML=`<div class="bar" role="img" aria-label="${done} su ${all.length}"><i style="width:${pc}%"></i></div><p>${done} ${k.si} su ${all.length}</p>`;
+  $("filters").innerHTML=[["tutti","Tutti"],["si",k.si[0].toUpperCase()+k.si.slice(1)],["no",k.no[0].toUpperCase()+k.no.slice(1)]].map(([v,t])=>`<button class="fbtn" type="button" id="f-${v}" aria-pressed="${v===filt}" data-f="${v}">${t}</button>`).join("");
+  const card=i=>{const cv=cover(cur,i.t);return `<li class="item ogi${i.pausa?" pausa":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy"></span>`:""}<span><span class="t">${esc(i.t)}</span><span class="m">${esc(i.a??"")}</span></span></li>`};
+  const og=k.ora?all.filter(i=>i.ora):[],pa=k.ora?all.filter(i=>i.pausa):[];
+  $("ongoing").innerHTML=og.length||pa.length?`<div class="ogrow">${og.length?`<div><h3 class="oghead">${k.ora}</h3><ul class="list ogl">${og.map(card).join("")}</ul></div>`:""}${pa.length?`<div><h3 class="oghead">In pausa</h3><ul class="list ogl">${pa.map(card).join("")}</ul></div>`:""}</div>`:"";
+  const rows=all.filter(i=>!i.ora&&!i.pausa&&(filt==="tutti"||(filt==="si")===!!i.fatto)&&(!q||String(i.t).toLowerCase().includes(q)));
+  $("list").innerHTML=rows.length?rows.map(i=>{const ck=`<span class="chk" aria-label="${i.fatto?k.si:k.no}">${i.fatto?'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span>`,cv=cover(cur,i.t);return `<li class="item${i.fatto?" done":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy">${ck}</span>`:ck}<span><span class="t">${esc(i.t)}</span><span class="m">${i.ora?`<b style="color:var(--pink)">${cur==="giochi"?"Ci sto giocando ora":"In lettura ora"}</b> · `:""}${esc(i.a??"")}</span></span>${i.voto?`<span class="v" aria-label="voto ${i.voto} su 5">${stelle(i.voto)}</span>`:""}</li>`}).join(""):'<li class="empty">Nessun titolo trovato.</li>';
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){location.hash=b.dataset.t}});
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;drawList()}});
+$("cerca").addEventListener("input",drawList);
+const tot=["film","libri","giochi"].map(x=>(DATI.liste[x]||[]).filter(i=>i.fatto).length);
+$("promoLists").textContent=`${tot[0]} film visti, ${tot[1]} libri letti, ${tot[2]} videogiochi giocati.`;
+
+/* ---- citazioni ---- */
+let qi=Math.floor(Math.random()*CITAZIONI.length);
+const showQuote=()=>{const c=CITAZIONI[qi];$("qText").textContent=c.f;$("qBy").textContent=c.l?(c.a?c.l+" · "+c.a:c.l):"Dai libri che ho letto"};
+showQuote();$("qNext").addEventListener("click",()=>{qi=(qi+1+Math.floor(Math.random()*(CITAZIONI.length-1)))%CITAZIONI.length;showQuote()});
+
+/* ---- quiz ---- */
+let QS=null;
+function quizHome(){QS=null;$("quizArea").innerHTML=`<div class="qlist">${QUIZ.map((z,i)=>`<button class="qpick" type="button" data-qz="${i}"><h3>${esc(z.n)}</h3><p>${esc(z.d)}</p></button>`).join("")}</div>`}
+function quizDraw(){
+  const z=QUIZ[QS.z],n=z.dom.length;
+  if(QS.i>=n)return quizEnd();
+  const d=z.dom[QS.i];
+  const opts=z.tipo==="profilo"?d.r.map((r,k)=>`<button class="qopt" type="button" data-qa="${k}">${esc(r[0])}</button>`):d.r.map((r,k)=>`<button class="qopt" type="button" data-qa="${k}">${esc(r)}</button>`);
+  $("quizArea").innerHTML=`<div class="qbox"><p class="note" style="margin:0 0 8px">${esc(z.n)} · domanda ${QS.i+1} di ${n}</p><div class="qbar"><i style="width:${QS.i/n*100}%"></i></div><h3>${esc(d.q)}</h3><div class="qopts">${opts.join("")}</div><p class="qfeed" id="qfeed"></p></div>`;
+}
+function quizEnd(){
+  const z=QUIZ[QS.z];let titolo,testo,azione="";
+  if(z.tipo==="profilo"){
+    const cnt={};QS.ans.forEach(k=>cnt[k]=(cnt[k]||0)+1);
+    const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],e=z.esiti[best];
+    titolo=e.t;testo=e.d;
+    azione=!e.h?`<a class="btn main" href="#libri">Vedi i miei libri</a>`:e.h==="tiktok"?`<a class="btn main" href="${esc(DATI.tiktok)}" target="_blank" rel="noopener">${esc(e.b)}</a>`:`<a class="btn main" href="${e.h}">${esc(e.b)}</a>`;
+    QS.share=`Ho fatto il quiz di Michael "${z.n}" e sono: ${titolo}! Provalo anche tu:`;QS.img=["Sono…",titolo];
+  }else{
+    const p=QS.punti,n=z.dom.length,e=[...z.esiti].reverse().find(x=>p>=x[0]);
+    titolo=`${p} su ${n}. ${e[1]}`;testo=e[2];
+    QS.share=`Ho fatto ${p} su ${n} al quiz "${z.n}"! Riesci a fare meglio?`;QS.img=[`${p} su ${n}`,e[1]];
+  }
+  $("quizArea").innerHTML=`<div class="qbox qres"><p class="note" style="margin:0 0 8px">${esc(z.n)}</p><p class="big">${esc(titolo)}</p><p>${esc(testo)}</p><div class="btns" style="margin-top:18px"><button class="btn ig" type="button" id="qStory">Condividi nelle storie</button><button class="btn" type="button" id="qShare">Copia il risultato</button><button class="btn" type="button" id="qAgain">Rifai il quiz</button><button class="btn" type="button" id="qOther">Altri quiz</button>${azione}</div><div id="storyBox"></div></div>`;
+  QS.url=null;const zq=QS.z,iq=QS.img,qs=QS;storyImage(zq,iq).then(u=>{qs.url=u}).catch(()=>{});
+}
+$("quizArea").addEventListener("click",async e=>{
+  const pk=e.target.closest("[data-qz]");if(pk){QS={z:+pk.dataset.qz,i:0,ans:[],punti:0};quizDraw();return}
+  const a=e.target.closest("[data-qa]");
+  if(a&&!a.disabled){const z=QUIZ[QS.z],d=z.dom[QS.i],k=+a.dataset.qa;
+    if(z.tipo==="profilo"){QS.ans.push(...d.r[k][1]);QS.i++;quizDraw();return}
+    const bs=[...document.querySelectorAll("#quizArea .qopt")];bs.forEach(b=>b.disabled=true);
+    bs[d.c].classList.add("ok");if(k===d.c){QS.punti++;$("qfeed").textContent="Giusto!"}else{a.classList.add("ko");$("qfeed").textContent="Sbagliato! La risposta era: "+d.r[d.c]}
+    setTimeout(()=>{QS.i++;quizDraw()},1300);return}
+  if(e.target.closest("#qAgain")){QS={z:QS.z,i:0,ans:[],punti:0};quizDraw();return}
+  if(e.target.closest("#qOther")){quizHome();return}
+  if(e.target.closest("#qShare")){copy(QS.share+" "+PAGE_URL+" @mrmontagner.tv","Risultato copiato: incollalo dove vuoi");return}
+  if(e.target.closest("#qStory")){
+    const showPrev=()=>{if(!QS.url)return;$("storyBox").innerHTML=`<div class="storyprev"><img src="${QS.url}" alt="Immagine del risultato per le storie"><p style="margin:0"><b>Come fare:</b> tieni premuto sull'immagine (dal PC: tasto destro) e salvala, poi caricala nelle storie di Instagram e tagga <b>@mrmontagner.tv</b>.</p><button class="btn" type="button" id="qTag">Copia il tag @mrmontagner.tv</button></div>`;$("storyBox").scrollIntoView({behavior:"smooth",block:"nearest"})};
+    if(!QS.url){try{QS.url=await storyImage(QS.z,QS.img)}catch(err){toast("Non riesco a creare l'immagine");return}}
+    let file=null;try{const b=atob(QS.url.split(",")[1]),u=new Uint8Array(b.length);for(let j=0;j<b.length;j++)u[j]=b.charCodeAt(j);file=new File([u],"risultato-quiz-michael.png",{type:"image/png"})}catch(err){}
+    try{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});copy("@mrmontagner.tv","Ricordati di taggare @mrmontagner.tv");return}}catch(err){if(err&&err.name==="AbortError")return}
+    showPrev();return}
+  if(e.target.closest("#qTag")){copy("@mrmontagner.tv","Tag copiato")}
+});
+
+async function storyImage(zi,img){
+  try{await document.fonts.load('80px "Archivo Black"');await document.fonts.load('700 40px Archivo')}catch(e){}
+  const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");if(!x.roundRect)x.roundRect=function(a,b,w,h,r){this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
+  x.fillStyle="#ffd23f";x.fillRect(0,0,W,H);
+  x.fillStyle="#ff2e7e";for(let i=0;i<14;i++){x.beginPath();x.arc((i*173)%W,(i*311)%H,18+(i%4)*10,0,7);x.fill()}
+  const card=(cx,cy,w,h,r,fill)=>{x.beginPath();x.roundRect(cx,cy,w,h,r);x.fillStyle="#141414";x.save();x.translate(18,18);x.fill();x.restore();x.beginPath();x.roundRect(cx,cy,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=8;x.strokeStyle="#141414";x.stroke()};
+  card(90,420,900,1000,60,"#fff");
+  x.textAlign="center";x.fillStyle="#141414";
+  const wrap=(t,y,size,font,max,col)=>{x.font=`${font} ${size}px ${font.includes("900")?'"Archivo Black"':"Archivo"},sans-serif`;x.fillStyle=col||"#141414";const ws=t.split(" ");let line="",lines=[];for(const w of ws){const tt=line?line+" "+w:w;if(x.measureText(tt).width>max&&line){lines.push(line);line=w}else line=tt}lines.push(line);lines.forEach((l,i)=>x.fillText(l,W/2,y+i*size*1.15));return y+lines.length*size*1.15};
+  let y=wrap("IL MIO RISULTATO",590,44,"700",780,"#ff2e7e");
+  y=wrap(QUIZ[zi].n,y+30,50,"700",780);
+  y=wrap(img[0],y+170,84,"900",800,"#141414");
+  y=wrap(img[1],y+30,img[1].length>18?92:110,"900",800,"#ff2e7e");
+  wrap("Fai il quiz anche tu!",1320,46,"700",780);
+  card(190,1530,700,140,70,"#ff2e7e");
+  wrap("@mrmontagner.tv",1625,64,"900",660,"#fff");
+  wrap("TikTok @mr.montagner",1780,42,"700",900);
+  return c.toDataURL("image/png");
+}
+
+/* ---- pagine ---- */
+function route(){
+  const h=location.hash.slice(1);
+  const v=h==="codici"?"codici":h==="quiz"?"quiz":L[h]?"liste":"home";
+  for(const x of ["home","codici","liste","quiz"])$("v-"+x).hidden=x!==v;
+  if(v==="quiz"&&!QS)quizHome();
+  if(v==="liste"){if(cur!==h){cur=h;filt="tutti";$("cerca").value=""}drawList()}
+  if(v!=="home")window.scrollTo(0,0);
+  else if(h){const el=document.getElementById(h);if(el)el.scrollIntoView()}
+}
+window.addEventListener("hashchange",route);
+
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800)};
+const copy=async(txt,ok)=>{try{await navigator.clipboard.writeText(txt);toast(ok)}catch(e){toast("Copia non riuscita: "+txt)}};
+$("copyMail").addEventListener("click",()=>copy(DATI.email,"Email copiata"));
+const PAGE_URL="https://claude.ai/artifact/VHHNef5aBygdZg6qsLTE9B";
+$("copyPage").addEventListener("click",()=>copy(PAGE_URL,"Link copiato"));
+$("shareBtn").addEventListener("click",async()=>{const d={title:"Michael (@mr.montagner)",text:"Scopri i profili di Michael: TikTok, Instagram, Twitch e le sue liste!",url:PAGE_URL};
+  if(navigator.share){try{await navigator.share(d);return}catch(e){if(e&&e.name==="AbortError")return}}
+  copy(PAGE_URL,"Link copiato: incollalo dove vuoi")});
+const themeBtn=$("themeBtn"),root=document.documentElement;
+let tema=null;
+const isDark=()=>tema?tema==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const applyTema=()=>{if(tema){root.dataset.tema=tema;root.style.setProperty("color-scheme",tema,"important")}};
+const paintTheme=()=>{const d=isDark();themeBtn.textContent=d?"☀":"☾";themeBtn.setAttribute("aria-label",d?"Passa al tema chiaro":"Passa al tema scuro")};
+try{tema=localStorage.getItem("tema")}catch(e){}applyTema();new MutationObserver(()=>{if(tema&&(root.dataset.tema!==tema||root.style.colorScheme!==tema))applyTema()}).observe(root,{attributes:true,attributeFilter:["style","data-tema"]});
+paintTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paintTheme);
+themeBtn.addEventListener("click",()=>{tema=isDark()?"light":"dark";applyTema();try{localStorage.setItem("tema",tema)}catch(e){}paintTheme()});
+const ico2={libri:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z M4 21V5 M8 7h7" fill="none" stroke="#fff" stroke-width="2"/>',film:'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 9v6l5-3z" fill="#fff"/>',giochi:'<rect x="2" y="7" width="20" height="11" rx="5" fill="none" stroke="#fff" stroke-width="2"/><path d="M7 10v5M4.5 12.5h5" stroke="#fff" stroke-width="2"/><circle cx="16" cy="11.5" r="1.3" fill="#fff"/><circle cx="18" cy="14" r="1.3" fill="#fff"/>',codici:'<path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="7.5" cy="8.5" r="1.5" fill="#fff"/>'};
+const L0=x=>DATI.liste[x]||[];
+const leggo=L0("libri").find(i=>i.ora)||L0("libri").find(i=>i.fatto);
+const film=L0("film").find(i=>i.fatto),gioco=L0("giochi").find(i=>i.ora)||L0("giochi").find(i=>i.fatto),cod0=cod.find(c=>!c.old);
+const now=[
+  leggo&&{h:"libri",k:leggo.ora?"Sto leggendo":"Ultimo libro letto",t:leggo.t,t0:leggo.t,d:leggo.a,c:"#ff2e7e,#c4155c"},
+  film&&{h:"film",k:"Ultimo film visto",t:film.t,t0:film.t,d:(film.voto?stelle(film.voto)+" · ":"")+film.a,c:"#4d7cff,#2a3fbf"},
+  gioco&&{h:"giochi",k:gioco.ora?"Sto giocando a":"Ultimo gioco",t:gioco.t,t0:gioco.t,d:gioco.a,c:"#18b37e,#0e7c86"},
+  cod0&&{h:"codici",k:"Codice sconto attivo",t:cod0.brand+": "+cod0.sconto,d:"Codice "+cod0.codice,c:"#ff9a3c,#e8551a"}
+].filter(Boolean);
+$("now").innerHTML=now.map(n=>{const cv=n.h==="codici"?"":cover(n.h,n.t0);return `<a class="post" href="#${n.h}"><div class="thumb big${cv?" withcov":""}" style="background:linear-gradient(160deg,${n.c})">${cv?`<img src="${cv}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${ico2[n.h]}</svg>`}</div><div class="txt"><span class="k">${esc(n.k)}</span><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p></div></a>`}).join("");
+{const A=DATI.anno;$("annoT").textContent="Il mio "+A.y;
+$("ybig").innerHTML=A.big.map(([n,l,d])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span><i>${esc(d)}</i></div>`).join("");
+$("ytop").innerHTML=A.top.map(([l,v,d])=>`<div><small>${esc(l)}</small><strong>${esc(v)}</strong><small>${esc(d)}</small></div>`).join("");
+$("annoNote").textContent="Dati da Fable e Letterboxd, aggiornati al "+A.agg+".";}
+$("gam").innerHTML=DATI.gaming.map((g,i)=>`<div class="gcard"><span class="pl">${esc(g.p)}</span><small>${esc(g.l)}</small><div class="row"><b>${esc(g.id)}</b><button class="btn main" type="button" data-gid="${i}">Copia</button></div>${g.nota?`<small>${esc(g.nota)}</small>`:""}${g.link?`<a href="${esc(g.link)}" target="_blank" rel="noopener" style="font-weight:700">Apri il profilo</a>`:""}</div>`).join("");
+$("gam").addEventListener("click",e=>{const b=e.target.closest("[data-gid]");if(b)copy(DATI.gaming[b.dataset.gid].id,"Copiato")});
+$("fav").innerHTML=[["libri","Libri"],["film","Film"],["giochi","Videogiochi"]].map(([c,n])=>{const f=(DATI.liste[c]||[]).filter(i=>i.voto>=5);return f.length?`<div class="favrow"><h3>${n}</h3><div class="strip">${f.map(i=>{const cv=cover(c,i.t);return `<a href="#${c}">${cv?`<img src="${cv}" alt="" loading="lazy">`:""}<span>${esc(i.t)}</span></a>`}).join("")}</div></div>`:""}).join("");
+{const IG="https://ig.me/m/mrmontagner.tv";
+const testo=()=>{const t=document.querySelector('input[name="tipo"]:checked').value,ti=$("c-titolo").value.trim(),pe=$("c-perche").value.trim(),no=$("c-nome").value.trim();return `Ciao Michael! Ti consiglio questo ${t.toLowerCase()}: ${ti}`+(pe?`\nPerché: ${pe}`:"")+(no?`\nDa: ${no}`:"")};
+const ok=()=>{if(!$("c-titolo").value.trim()){$("cerr").textContent="Scrivi almeno il titolo.";$("c-titolo").focus();return false}$("cerr").textContent="";return true};
+$("cform").addEventListener("submit",async e=>{e.preventDefault();if(!ok())return;try{await navigator.clipboard.writeText(testo());toast("Consiglio copiato: incollalo nella chat")}catch(_){toast("Copia non riuscita, scrivimi direttamente")}const a=document.createElement("a");a.href=IG;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()});
+$("c-mail").addEventListener("click",e=>{if(!ok()){e.preventDefault();return}$("c-mail").href="mailto:"+DATI.email+"?subject="+encodeURIComponent("Ti consiglio qualcosa")+"&body="+encodeURIComponent(testo())});}
+route();
+}
+</script>
+</body>
+</html>
