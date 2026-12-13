@@ -998,19 +998,19 @@ async function wdImage(){const T=temaImg("parola"),p=WD.p,vinto=WD.g.includes(p.
   const W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");if(!x.roundRect)x.roundRect=function(a,b,w,h,r){this.moveTo(a+r,b);this.arcTo(a+w,b,a+w,b+h,r);this.arcTo(a+w,b+h,a,b+h,r);this.arcTo(a,b+h,a,b,r);this.arcTo(a,b,a+w,b,r);this.closePath()};
   sfondo(x,W,H,T);
   const box=(bx,by,w,h,r,fill,sh)=>{if(sh){x.beginPath();x.roundRect(bx+sh,by+sh,w,h,r);x.fillStyle=T.line;x.fill()}x.beginPath();x.roundRect(bx,by,w,h,r);x.fillStyle=fill;x.fill();x.lineWidth=sh?8:5;x.strokeStyle=T.line;x.stroke()};
-  box(90,300,900,1180,60,"#fff",18);
+  box(90,280,900,1260,60,"#fff",18);
   x.textAlign="center";
   const t=(s,y,size,font,col)=>{x.font=`${font} ${size}px ${font==="900"?'"Playfair Display"':"Jost"},sans-serif`;x.fillStyle=col;x.fillText(s,W/2,y)};
-  t("PAROLA DEL GIORNO",420,44,"700",T.hi);
-  t(`n.${p.num} · ${vinto?WD.g.length:"X"}/6`,530,96,"900","#3b1f3a");
-  const s=118,gap=18,x0=(W-(5*s+4*gap))/2,y0=600;
+  t("PAROLA DEL GIORNO",400,44,"700",T.hi);
+  t(`n.${p.num} · ${vinto?WD.g.length:"X"}/6`,510,96,"900","#3b1f3a");
+  const s=118,gap=18,x0=(W-(5*s+4*gap))/2,y0=570;
   const col={v:"#3fa66b",g:"#e0b040",n:"#cfc3cb"};
   for(let r=0;r<6;r++){const g=WD.g[r],ev=g?wdEval(g,p.w):null;
     for(let i=0;i<5;i++)box(x0+i*(s+gap),y0+r*(s+gap),s,s,18,ev?col[ev[i]]:"#fff",0)}
-  t(vinto?"Ce l'ho fatta! E tu?":"Questa era difficile! E tu?",1420,46,"700","#3b1f3a");
-  box(190,1560,700,140,70,T.acc,18);
-  t("@mrmontagner.tv",1655,64,"900",T.btxt);
-  t("TikTok @mr.montagner",1800,42,"700",T.ink);
+  t(vinto?"Ce l'ho fatta! E tu?":"Questa era difficile! E tu?",1460,46,"700","#3b1f3a");
+  box(190,1600,700,140,70,T.acc,18);
+  t("@mrmontagner.tv",1695,64,"900",T.btxt);
+  t("TikTok @mr.montagner",1835,42,"700",T.ink);
   return c.toDataURL("image/jpeg",.9)}
 $("quizArea").addEventListener("click",async e=>{
   if(e.target.closest("[data-wd]")){wdStart();window.scrollTo(0,0);return}
