@@ -971,12 +971,13 @@ showQuote();$("qNext").addEventListener("click",()=>{qi=(qi+1+Math.floor(Math.ra
 /* ---- quiz ---- */
 let QS=null;
 /* ===== Condivisione immagine nelle storie (comune a tutti i giochi) ===== */
-const inApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|BytedanceWebview|Line\//i.test(navigator.userAgent||"");
+const inApp=/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|BytedanceWebview|Line\/|; wv\)/i.test(navigator.userAgent||"");
 let STORY={file:null,url:null,pl:null};
 const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||""),isAndroid=/Android/i.test(navigator.userAgent||"");
 function escapeLink(pl){const u=PAGE_URL+"?gioca="+encodeURIComponent(JSON.stringify({...pl,d:oggiRoma()}));
-  return isIOS?"x-safari-"+u:isAndroid?"intent://"+u.replace(/^https:\/\//,"")+"#Intent;scheme=https;end":u}
+  return isIOS?"x-safari-"+u:isAndroid?"intent://"+u.replace(/^https:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(u)+";end":u}
 async function storyShare(url,file,boxId,pl){STORY={file,url,pl};
+  if(inApp&&pl){storyPreview(boxId,false);try{location.href=escapeLink(pl)}catch(e){}return}
   if(!inApp&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
     try{await navigator.share({files:[file]});copy("@mrmontagner.tv","Ricordati di taggare @mrmontagner.tv");return}
     catch(err){if(err&&err.name==="AbortError")return;storyPreview(boxId,true);return}}
