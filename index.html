@@ -207,6 +207,8 @@ a.v{padding:10px 4px}
 .dgform{display:flex;flex-wrap:wrap;gap:10px;max-width:560px;margin:16px auto 0}.dgform input{flex:1 1 200px;font:inherit;font-size:17px;padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
 .dgcv{display:block;width:min(220px,60vw);height:auto;aspect-ratio:2/3;margin:0 auto 18px;border:2px solid var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--lilac);background:var(--soft)}
 .storywarn{margin:0;padding:12px 14px;border:2px dashed var(--pink);border-radius:14px;background:var(--soft)}
+.generi{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0}.generi:empty{display:none}.generi label{font-weight:600}.generi select{font:600 15px Jost,sans-serif;min-height:44px;padding:8px 38px 8px 16px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.genere{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--lilac);font-size:12px;font-weight:600;vertical-align:middle;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -382,6 +384,7 @@ a.v{padding:10px 4px}
   <div class="prog" id="prog"></div>
   <div class="tools">
     <div class="filters" id="filters"></div>
+    <div class="generi" id="generi"></div>
     <label><span class="sr" style="position:absolute;left:-9999px">Cerca</span><input id="cerca" type="search" placeholder="Cerca un titolo"></label>
   </div>
   <ul class="list" id="list"></ul>
@@ -459,81 +462,81 @@ const DATI = {
       {t:"Sister Act",a:2006,fatto:false}
     ],
     libri: [
-      {t:"Ti aspetto a Central Park",a:"Felicia Kingsley",fatto:false,ora:true,voto:0},
-      {t:"Wicked",d:"2026-07",a:"Gregory Maguire",fatto:true,voto:4.5},
-      {t:"Non è un paese per single",d:"2026-06",a:"Felicia Kingsley",fatto:true,voto:5},
-      {t:"Cosa si prova",d:"2026-03",a:"Stefania Bertola, Sophie Kinsella",fatto:true,voto:5},
-      {t:"Miss Bee e il principe d'inverno",d:"2026-03",a:"Alessia Gazzola",fatto:true,voto:4.5},
-      {t:"Appuntamento in terrazzo",d:"2025-12",a:"Felicia Kingsley",fatto:true,voto:4},
-      {t:"La verità è che non ti odio abbastanza",d:"2025-07",a:"Felicia Kingsley",fatto:true,voto:4.5},
-      {t:"Miss Bee e il cadavere in biblioteca",d:"2025-04",a:"Alessia Gazzola",fatto:true,voto:4.75},
-      {t:"La fabbrica di cioccolato",d:"2025-02",a:"Roald Dahl",fatto:true,voto:3},
-      {t:"I Was Born for This",d:"2025-01",a:"Alice Oseman",fatto:true,voto:4.75},
-      {t:"Heartstopper: Volume 3",d:"2024-12",a:"Alice Oseman",fatto:true,voto:5},
-      {t:"Matrimonio di convenienza",d:"2024-11",a:"Felicia Kingsley",fatto:true,voto:4},
-      {t:"Solitaire. Senza nuvole",d:"2024-10",a:"Alice Oseman",fatto:true,voto:4},
-      {t:"Il Piccolo Principe",d:"2023-02",a:"Antoine de Saint-Exupéry",fatto:true,voto:5},
-      {t:"Canto di Natale",d:"2023-10",a:"Charles Dickens",fatto:true,voto:5},
-      {t:"Colpa delle stelle",a:"John Green",fatto:true,voto:0},
-      {t:"La lettera perduta",d:"2026-06",a:"Manuela Santoni",fatto:true,voto:4},
-      {t:"Il mio regalo inaspettato",d:"2026-04",a:"Felicia Kingsley",fatto:true,voto:4.5},
-      {t:"Bugiarde si diventa",d:"2026-03",a:"Felicia Kingsley",fatto:true,voto:4.75},
-      {t:"Prima regola: non innamorarsi",d:"2026-01",a:"Felicia Kingsley",fatto:true,voto:4.75},
-      {t:"Heartstopper #5",d:"2025-11",a:"Alice Oseman",fatto:true,voto:5},
-      {t:"Romeo e Giulietta",d:"2025-04",a:"William Shakespeare",fatto:true,voto:3.5},
-      {t:"Due cuori in affitto",d:"2025-03",a:"Felicia Kingsley",fatto:true,voto:5},
-      {t:"Una Cenerentola a Manhattan",d:"2025-02",a:"Felicia Kingsley",fatto:true,voto:5},
-      {t:"Heartstopper #4",d:"2024-12",a:"Alice Oseman",fatto:true,voto:5},
-      {t:"Stronze si nasce",d:"2024-11",a:"Felicia Kingsley",fatto:true,voto:3.5},
-      {t:"Nick e Charlie",d:"2024-11",a:"Alice Oseman",fatto:true,voto:5},
-      {t:"Milena insegnami la felicità",d:"2023-10",a:"Megi Bulla",fatto:true,voto:5},
-      {t:"Il Principe e la Sarta",d:"2022-02",a:"Jen Wang",fatto:true,voto:5},
-      {t:"La mia ciclotimia ha la coda rossa",d:"2021-12",a:"Lou Lubie",fatto:true,voto:5},
-      {t:"La casa sul mare celeste",a:"TJ Klune",fatto:false,voto:0},
-      {t:"La caccia alle streghe in Europa",a:"Brian P. Levack",fatto:false,voto:0},
-      {t:"Il giro del mondo in 80 giorni",a:"Jules Verne",fatto:false,voto:0},
-      {t:"Harry Potter and the Philosopher’s Stone",a:"J.K. Rowling",fatto:false,voto:0},
-      {t:"I dolori del giovane Werther",a:"Johann Wolfgang von Goethe",fatto:false,voto:0},
-      {t:"Il libro che la tua chiesa non ti farebbe mai leggere",a:"Tim C. Leedom",fatto:false,voto:0},
-      {t:"Storia di una gabbianella e del gatto che le insegnò a volare",a:"Luis Sepúlveda",fatto:false,voto:0},
-      {t:"Chiamami col tuo nome",a:"André Aciman",fatto:false,voto:0},
-      {t:"Frankenstein ovvero il moderno \"Prometeo\"",a:"Mary Wollstonecraft Shelley",fatto:false,voto:0},
-      {t:"Sei personaggi in cerca d'autore; Enrico IV",a:"Luigi Pirandello",fatto:false,voto:0},
-      {t:"Harry Potter e l'Ordine della Fenice",a:"J.K. Rowling",fatto:false,voto:0},
-      {t:"Hunger Games",a:"Suzanne Collins",fatto:false,voto:0},
-      {t:"La ragazza di fuoco",a:"Suzanne Collins",fatto:false,voto:0},
-      {t:"Ragione e sentimento",a:"Jane Austen",fatto:false,voto:0},
-      {t:"David Copperfield",a:"Charles Dickens",fatto:false,voto:0},
-      {t:"La morte dei re",a:"Bernard Cornwell",fatto:false,voto:0},
-      {t:"Le avventure di Norvy",a:"Kiria Eternalove",fatto:false,voto:0},
-      {t:"Brotherhood (Assassin's Creed, #2)",a:"Oliver Bowden",fatto:false,voto:0},
-      {t:"La società segreta degli eretici",a:"Ilaria Beltramme",fatto:false,voto:0},
-      {t:"Orgoglio e pregiudizio",a:"Jane Austen",fatto:false,voto:0},
-      {t:"La coscienza di Zeno",a:"Italo Svevo",fatto:false,voto:0},
-      {t:"The Borgia Ring",a:"Michael White",fatto:false,voto:0},
-      {t:"Ai confini del fiume Stige",a:"Michelle Kulwicki",fatto:false,voto:0},
-      {t:"The Hunchback of Notre-Dame",a:"Victor Hugo",fatto:false,voto:0},
-      {t:"Il lavoro dell'attore sul personaggio",a:"Constantin Stanislavski",fatto:false,voto:0},
-      {t:"Il giardino segreto",a:"Frances Hodgson Burnett",fatto:false,voto:0},
-      {t:"The Danish Girl",a:"David Ebershoff",fatto:false,voto:0},
-      {t:"Gente di Dublino",a:"James Joyce",fatto:false,voto:0},
-      {t:"La signora delle camelie",a:"Alexandre Dumas fils",fatto:false,voto:0},
-      {t:"Storia segreta della Santa Inquisizione",a:"Claudio Rendina",fatto:false,voto:0},
-      {t:"Harry Potter e la pietra filosofale",a:"J.K. Rowling",fatto:false,voto:0},
-      {t:"Harry Potter e i doni della morte",a:"J.K. Rowling",fatto:false,voto:0},
-      {t:"Harry Potter e la camera dei segreti",a:"J.K. Rowling",fatto:false,voto:0},
-      {t:"Il cavaliere inesistente",a:"Italo Calvino",fatto:false,voto:0},
-      {t:"Il canto della rivolta",a:"Suzanne Collins",fatto:false,voto:0},
-      {t:"Il castello di Otranto",a:"Horace Walpole",fatto:false,voto:0},
-      {t:"L'arciere di Azincourt",a:"Bernard Cornwell",fatto:false,voto:0},
-      {t:"Jeremy e la farfalla che volava in inverno",a:"Alessandro Chelo",fatto:false,voto:0},
-      {t:"Giulio Cesare",a:"William Shakespeare",fatto:false,voto:0},
-      {t:"Il ritratto di Dorian Gray",a:"Oscar Wilde",fatto:false,voto:0},
-      {t:"L'interpretazione dei sogni",a:"Sigmund Freud",fatto:false,voto:0},
-      {t:"Alice nel paese delle meraviglie e Attraverso lo specchio",a:"Lewis Carroll",fatto:false,voto:0},
-      {t:"Uno, nessuno e centomila",a:"Luigi Pirandello",fatto:false,voto:0},
-      {t:"PaperDante",a:"Walt Disney Company",fatto:false,voto:0},
-      {t:"Niente",a:"Janne Teller",fatto:false,voto:0}
+      {t:"Ti aspetto a Central Park",g:"Romance",a:"Felicia Kingsley",fatto:false,ora:true,voto:0},
+      {t:"Wicked",g:"Fantasy",d:"2026-07",a:"Gregory Maguire",fatto:true,voto:4.5},
+      {t:"Non è un paese per single",g:"Romance",d:"2026-06",a:"Felicia Kingsley",fatto:true,voto:5},
+      {t:"Cosa si prova",g:"Narrativa",d:"2026-03",a:"Stefania Bertola, Sophie Kinsella",fatto:true,voto:5},
+      {t:"Miss Bee e il principe d'inverno",g:"Gialli e thriller",d:"2026-03",a:"Alessia Gazzola",fatto:true,voto:4.5},
+      {t:"Appuntamento in terrazzo",g:"Romance",d:"2025-12",a:"Felicia Kingsley",fatto:true,voto:4},
+      {t:"La verità è che non ti odio abbastanza",g:"Romance",d:"2025-07",a:"Felicia Kingsley",fatto:true,voto:4.5},
+      {t:"Miss Bee e il cadavere in biblioteca",g:"Gialli e thriller",d:"2025-04",a:"Alessia Gazzola",fatto:true,voto:4.75},
+      {t:"La fabbrica di cioccolato",g:"Per ragazzi",d:"2025-02",a:"Roald Dahl",fatto:true,voto:3},
+      {t:"I Was Born for This",g:"Young Adult",d:"2025-01",a:"Alice Oseman",fatto:true,voto:4.75},
+      {t:"Heartstopper: Volume 3",g:"Graphic novel",d:"2024-12",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Matrimonio di convenienza",g:"Romance",d:"2024-11",a:"Felicia Kingsley",fatto:true,voto:4},
+      {t:"Solitaire. Senza nuvole",g:"Young Adult",d:"2024-10",a:"Alice Oseman",fatto:true,voto:4},
+      {t:"Il Piccolo Principe",g:"Classici",d:"2023-02",a:"Antoine de Saint-Exupéry",fatto:true,voto:5},
+      {t:"Canto di Natale",g:"Classici",d:"2023-10",a:"Charles Dickens",fatto:true,voto:5},
+      {t:"Colpa delle stelle",g:"Young Adult",a:"John Green",fatto:true,voto:0},
+      {t:"La lettera perduta",g:"Graphic novel",d:"2026-06",a:"Manuela Santoni",fatto:true,voto:4},
+      {t:"Il mio regalo inaspettato",g:"Romance",d:"2026-04",a:"Felicia Kingsley",fatto:true,voto:4.5},
+      {t:"Bugiarde si diventa",g:"Romance",d:"2026-03",a:"Felicia Kingsley",fatto:true,voto:4.75},
+      {t:"Prima regola: non innamorarsi",g:"Romance",d:"2026-01",a:"Felicia Kingsley",fatto:true,voto:4.75},
+      {t:"Heartstopper #5",g:"Graphic novel",d:"2025-11",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Romeo e Giulietta",g:"Teatro",d:"2025-04",a:"William Shakespeare",fatto:true,voto:3.5},
+      {t:"Due cuori in affitto",g:"Romance",d:"2025-03",a:"Felicia Kingsley",fatto:true,voto:5},
+      {t:"Una Cenerentola a Manhattan",g:"Romance",d:"2025-02",a:"Felicia Kingsley",fatto:true,voto:5},
+      {t:"Heartstopper #4",g:"Graphic novel",d:"2024-12",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Stronze si nasce",g:"Romance",d:"2024-11",a:"Felicia Kingsley",fatto:true,voto:3.5},
+      {t:"Nick e Charlie",g:"Young Adult",d:"2024-11",a:"Alice Oseman",fatto:true,voto:5},
+      {t:"Milena insegnami la felicità",g:"Narrativa",d:"2023-10",a:"Megi Bulla",fatto:true,voto:5},
+      {t:"Il Principe e la Sarta",g:"Graphic novel",d:"2022-02",a:"Jen Wang",fatto:true,voto:5},
+      {t:"La mia ciclotimia ha la coda rossa",g:"Graphic novel",d:"2021-12",a:"Lou Lubie",fatto:true,voto:5},
+      {t:"La casa sul mare celeste",g:"Fantasy",a:"TJ Klune",fatto:false,voto:0},
+      {t:"La caccia alle streghe in Europa",g:"Saggi e storia",a:"Brian P. Levack",fatto:false,voto:0},
+      {t:"Il giro del mondo in 80 giorni",g:"Classici",a:"Jules Verne",fatto:false,voto:0},
+      {t:"Harry Potter and the Philosopher’s Stone",g:"Fantasy",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"I dolori del giovane Werther",g:"Classici",a:"Johann Wolfgang von Goethe",fatto:false,voto:0},
+      {t:"Il libro che la tua chiesa non ti farebbe mai leggere",g:"Saggi e storia",a:"Tim C. Leedom",fatto:false,voto:0},
+      {t:"Storia di una gabbianella e del gatto che le insegnò a volare",g:"Per ragazzi",a:"Luis Sepúlveda",fatto:false,voto:0},
+      {t:"Chiamami col tuo nome",g:"Narrativa",a:"André Aciman",fatto:false,voto:0},
+      {t:"Frankenstein ovvero il moderno \"Prometeo\"",g:"Classici",a:"Mary Wollstonecraft Shelley",fatto:false,voto:0},
+      {t:"Sei personaggi in cerca d'autore; Enrico IV",g:"Teatro",a:"Luigi Pirandello",fatto:false,voto:0},
+      {t:"Harry Potter e l'Ordine della Fenice",g:"Fantasy",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Hunger Games",g:"Distopici",a:"Suzanne Collins",fatto:false,voto:0},
+      {t:"La ragazza di fuoco",g:"Distopici",a:"Suzanne Collins",fatto:false,voto:0},
+      {t:"Ragione e sentimento",g:"Classici",a:"Jane Austen",fatto:false,voto:0},
+      {t:"David Copperfield",g:"Classici",a:"Charles Dickens",fatto:false,voto:0},
+      {t:"La morte dei re",g:"Romanzi storici",a:"Bernard Cornwell",fatto:false,voto:0},
+      {t:"Le avventure di Norvy",g:"Fantasy",a:"Kiria Eternalove",fatto:false,voto:0},
+      {t:"Brotherhood (Assassin's Creed, #2)",g:"Romanzi storici",a:"Oliver Bowden",fatto:false,voto:0},
+      {t:"La società segreta degli eretici",g:"Gialli e thriller",a:"Ilaria Beltramme",fatto:false,voto:0},
+      {t:"Orgoglio e pregiudizio",g:"Classici",a:"Jane Austen",fatto:false,voto:0},
+      {t:"La coscienza di Zeno",g:"Classici",a:"Italo Svevo",fatto:false,voto:0},
+      {t:"The Borgia Ring",g:"Gialli e thriller",a:"Michael White",fatto:false,voto:0},
+      {t:"Ai confini del fiume Stige",g:"Fantasy",a:"Michelle Kulwicki",fatto:false,voto:0},
+      {t:"The Hunchback of Notre-Dame",g:"Classici",a:"Victor Hugo",fatto:false,voto:0},
+      {t:"Il lavoro dell'attore sul personaggio",g:"Teatro",a:"Constantin Stanislavski",fatto:false,voto:0},
+      {t:"Il giardino segreto",g:"Classici",a:"Frances Hodgson Burnett",fatto:false,voto:0},
+      {t:"The Danish Girl",g:"Romanzi storici",a:"David Ebershoff",fatto:false,voto:0},
+      {t:"Gente di Dublino",g:"Classici",a:"James Joyce",fatto:false,voto:0},
+      {t:"La signora delle camelie",g:"Classici",a:"Alexandre Dumas fils",fatto:false,voto:0},
+      {t:"Storia segreta della Santa Inquisizione",g:"Saggi e storia",a:"Claudio Rendina",fatto:false,voto:0},
+      {t:"Harry Potter e la pietra filosofale",g:"Fantasy",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Harry Potter e i doni della morte",g:"Fantasy",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Harry Potter e la camera dei segreti",g:"Fantasy",a:"J.K. Rowling",fatto:false,voto:0},
+      {t:"Il cavaliere inesistente",g:"Classici",a:"Italo Calvino",fatto:false,voto:0},
+      {t:"Il canto della rivolta",g:"Distopici",a:"Suzanne Collins",fatto:false,voto:0},
+      {t:"Il castello di Otranto",g:"Classici",a:"Horace Walpole",fatto:false,voto:0},
+      {t:"L'arciere di Azincourt",g:"Romanzi storici",a:"Bernard Cornwell",fatto:false,voto:0},
+      {t:"Jeremy e la farfalla che volava in inverno",g:"Narrativa",a:"Alessandro Chelo",fatto:false,voto:0},
+      {t:"Giulio Cesare",g:"Teatro",a:"William Shakespeare",fatto:false,voto:0},
+      {t:"Il ritratto di Dorian Gray",g:"Classici",a:"Oscar Wilde",fatto:false,voto:0},
+      {t:"L'interpretazione dei sogni",g:"Saggi e storia",a:"Sigmund Freud",fatto:false,voto:0},
+      {t:"Alice nel paese delle meraviglie e Attraverso lo specchio",g:"Classici",a:"Lewis Carroll",fatto:false,voto:0},
+      {t:"Uno, nessuno e centomila",g:"Classici",a:"Luigi Pirandello",fatto:false,voto:0},
+      {t:"PaperDante",g:"Graphic novel",a:"Walt Disney Company",fatto:false,voto:0},
+      {t:"Niente",g:"Young Adult",a:"Janne Teller",fatto:false,voto:0}
     ],
     /* Wishlist videogiochi: t titolo, a piattaforma, link (facoltativo) alla pagina dello store */
     desideri: [],
@@ -940,7 +943,7 @@ const QUIZ=[
    esiti:[[0,"Gioco da rifare!","Guarda la mia lista di videogiochi e riprova."],[4,"Bravo!","Riconosci un bel po' di giochi."],[6,"Gamer esperto!","Quasi tutti indovinati! Aggiungimi e giochiamo insieme."],[8,"Leggenda dei videogiochi!","Tutti indovinati! Fai uno screenshot e taggami."]]}
 ];
 const L={film:{n:"Film",si:"visti",no:"da vedere"},libri:{n:"Libri",si:"letti",no:"da leggere",ora:"In lettura ora"},giochi:{n:"Videogiochi",si:"giocati",no:"da giocare",ora:"In gioco ora"},musical:{n:"Musical",si:"visti",no:"da vedere"}};
-let cur="film",filt="tutti";
+let cur="film",filt="tutti",gen="";
 const stelle=v=>v?"★".repeat(Math.floor(v))+(v%1?"½":""):"";
 function drawList(){
   const all=DATI.liste[cur]||[],k=L[cur],q=$("cerca").value.trim().toLowerCase();
@@ -955,13 +958,17 @@ function drawList(){
   }
   $("prog").innerHTML=`<div class="bar" role="img" aria-label="${done} su ${all.length}"><i style="width:${pc}%"></i></div><p>${done} ${k.si} su ${all.length}</p>`;
   $("filters").innerHTML=[["tutti","Tutti"],["si",k.si[0].toUpperCase()+k.si.slice(1)],["no",k.no[0].toUpperCase()+k.no.slice(1)]].map(([v,t])=>`<button class="fbtn" type="button" id="f-${v}" aria-pressed="${v===filt}" data-f="${v}">${t}</button>`).join("");
+  const gens=cur==="libri"?[...new Set(all.filter(i=>i.g&&(filt==="tutti"||(filt==="si")===!!i.fatto)).map(i=>i.g))].sort((a,b)=>a.localeCompare(b,"it")):[];
+  if(gen&&!gens.includes(gen))gen="";
+  $("generi").innerHTML=gens.length?`<label for="genSel">Genere</label><select id="genSel"><option value="">Tutti i generi</option>${gens.map(g=>`<option value="${esc(g)}"${g===gen?" selected":""}>${esc(g)} (${all.filter(i=>i.g===g&&!i.ora&&!i.pausa&&(filt==="tutti"||(filt==="si")===!!i.fatto)).length})</option>`).join("")}</select>`:"";
   const card=i=>{const cv=cover(cur,i.t);return `<li class="item ogi${i.pausa?" pausa":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy"></span>`:""}<span><span class="t">${esc(i.t)}</span><span class="m">${esc(i.a??"")}</span></span></li>`};
   const og=k.ora?all.filter(i=>i.ora):[],pa=k.ora?all.filter(i=>i.pausa):[];
   $("ongoing").innerHTML=og.length||pa.length?`<div class="ogrow">${og.length?`<div><h3 class="oghead">${k.ora}</h3><ul class="list ogl">${og.map(card).join("")}</ul></div>`:""}${pa.length?`<div><h3 class="oghead">In pausa</h3><ul class="list ogl">${pa.map(card).join("")}</ul></div>`:""}</div>`:"";
-  const rows=all.filter(i=>!i.ora&&!i.pausa&&(filt==="tutti"||(filt==="si")===!!i.fatto)&&(!q||String(i.t).toLowerCase().includes(q))).map((i,n)=>[i,n]).sort((x,y)=>(y[0].d||"").localeCompare(x[0].d||"")||x[1]-y[1]).map(x=>x[0]);
-  $("list").innerHTML=rows.length?rows.map(i=>{const ck=`<span class="chk" aria-label="${i.fatto?k.si:k.no}">${i.fatto?'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span>`,cv=cover(cur,i.t);return `<li class="item${i.fatto?" done":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy">${ck}</span>`:ck}<span><span class="t">${esc(i.t)}${i.top?'<span class="bollino" title="Uno dei miei preferiti">✦ Preferito</span>':""}</span><span class="m">${i.ora?`<b style="color:var(--pink)">${cur==="giochi"?"Ci sto giocando ora":"In lettura ora"}</b> · `:""}${esc(i.a??"")}${i.d?(i.d.length===7?` · letto a ${new Date(i.d+"-15T12:00").toLocaleDateString("it-IT",{month:"long",year:"numeric"})}`:` · visto il ${new Date(i.d+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}`):""}</span></span>${i.voto?`<span class="v" aria-label="voto ${i.voto} su 5">${stelle(i.voto)}</span>`:""}</li>`}).join(""):`<li class="empty">${!all.length&&cur==="musical"?"La lista dei musical sta arrivando: torna presto!":"Nessun titolo trovato."}</li>`;
+  const rows=all.filter(i=>!i.ora&&!i.pausa&&(filt==="tutti"||(filt==="si")===!!i.fatto)&&(!gen||i.g===gen)&&(!q||String(i.t).toLowerCase().includes(q))).map((i,n)=>[i,n]).sort((x,y)=>(y[0].d||"").localeCompare(x[0].d||"")||x[1]-y[1]).map(x=>x[0]);
+  $("list").innerHTML=rows.length?rows.map(i=>{const ck=`<span class="chk" aria-label="${i.fatto?k.si:k.no}">${i.fatto?'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':""}</span>`,cv=cover(cur,i.t);return `<li class="item${i.fatto?" done":""}">${cv?`<span class="cov"><img src="${cv}" alt="" loading="lazy">${ck}</span>`:ck}<span><span class="t">${esc(i.t)}${i.top?'<span class="bollino" title="Uno dei miei preferiti">✦ Preferito</span>':""}${i.g?`<span class="genere">${esc(i.g)}</span>`:""}</span><span class="m">${i.ora?`<b style="color:var(--pink)">${cur==="giochi"?"Ci sto giocando ora":"In lettura ora"}</b> · `:""}${esc(i.a??"")}${i.d?(i.d.length===7?` · letto a ${new Date(i.d+"-15T12:00").toLocaleDateString("it-IT",{month:"long",year:"numeric"})}`:` · visto il ${new Date(i.d+"T12:00").toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}`):""}</span></span>${i.voto?`<span class="v" aria-label="voto ${i.voto} su 5">${stelle(i.voto)}</span>`:""}</li>`}).join(""):`<li class="empty">${!all.length&&cur==="musical"?"La lista dei musical sta arrivando: torna presto!":"Nessun titolo trovato."}</li>`;
 }
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){location.hash=b.dataset.t}});
+$("generi").addEventListener("change",e=>{if(e.target.id==="genSel"){gen=e.target.value;drawList()}});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;drawList()}});
 $("cerca").addEventListener("input",drawList);
 const tot=["film","libri","giochi"].map(x=>(DATI.liste[x]||[]).filter(i=>i.fatto).length);
